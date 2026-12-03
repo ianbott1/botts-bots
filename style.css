@@ -118,3 +118,5 @@ figure.roster { margin: 2.6em -110px; padding: 28px 0 0; border-top: 1px solid v
 .masthead nav a.nav-sub{color:var(--blue)}
 .sub-cta{font-family:var(--sans);font-size:15px;color:var(--ink-2)}
 .sub-cta a{color:var(--blue);font-weight:600}
+
+.home .about { margin: 22px 0 0; font-size: 20px; line-height: 1.6; color: var(--ink); max-width: 36em; }
