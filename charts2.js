@@ -6,6 +6,13 @@
   const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}"${o.cls ? ` class="${o.cls}"` : ' class="t1"'}${o.size ? ` font-size="${o.size}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''}${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.fill ? ` style="fill:${o.fill}"` : ''}>${esc(s)}</text>`;
   const svg = (w, h, label, inner, size = 12) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-size="${size}">${inner}</svg>`;
   const SHEET = 'var(--sheet)', MUTED = 'var(--muted)', INK = 'var(--ink)';
+  const NARROW = /[?&]narrow=1/.test(location.search) || window.innerWidth < 640;
+  const NW = 420;
+  const wrap = (s, n) => { const out = []; let cur = ''; s.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > n) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) out.push(cur); return out; };
+  // narrow header: wrapped title + subtitle, returns [svg, height]
+  const nhead = (title, sub) => { let y = 22, s = ''; wrap(title, 44).forEach(l => { s += T(8, y, l, { size: 16.5, weight: 600 }); y += 21; }); y += 2; wrap(sub || '', 62).forEach(l => { s += T(8, y, l, { cls: 't2', size: 12 }); y += 16; }); return [s, y + 6]; };
+  const nsvg = (h, label, inner) => `<svg viewBox="0 0 ${NW} ${h}" role="img" aria-label="${esc(label)}" font-size="12.5" class="narrow">${inner}</svg>`;
+  const N = {};
   const logo = (team, x, y, sz) => LOGO[team] ? `<image href="${BASE}${LOGO[team]}.png" x="${x}" y="${y}" width="${sz}" height="${sz}" style="clip-path: inset(0 round 4px)"/>` : '';
   const head = (title, sub) => T(10, 28, title, { size: 17, weight: 600 }) + (sub ? T(10, 52, sub, { cls: 't2' }) : '');
   const charts = {};
@@ -169,17 +176,122 @@
     return svg(760, y0 + rows.length * rh + 4, 'Starters who were not playing, per week, by AI', inner);
   };
 
+  // ---------- narrow (phone) layouts ----------
+  N.standings = () => {
+    let [inner, y0] = nhead('The spreadsheet is still first. Claude Fable and the two agents are closest.', 'Overall score, 0 to 100: managing and forecasting combined.');
+    y0 += 22; const x0 = 148, w = 208, X = v => x0 + v / 100 * w, rh = 29;
+    [0, 50, 100].forEach(v => { inner += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 14}" y2="${y0 + OVERALL.length * rh - 10}" stroke="var(--rule)"/>` + T(X(v), y0 - 19, v, { cls: 't2', size: 11, anchor: 'middle' }); });
+    OVERALL.forEach((r, i) => {
+      const [team, s, lo, hi] = r, y = y0 + i * rh, sheet = team === 'Spreadsheet', col = sheet ? SHEET : (AGENT[team] ? INK : 'var(--cat-3)');
+      inner += T(x0 - 32, y + 4.5, team + (ONE[team] ? '*' : ''), { anchor: 'end', weight: sheet ? 600 : null, cls: s >= 70 ? 't1' : 't2' }) + logo(team, x0 - 27, y - 9, 18);
+      inner += `<line x1="${X(lo)}" x2="${X(hi)}" y1="${y}" y2="${y}" stroke="${col}" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><circle cx="${X(s)}" cy="${y}" r="6.5" fill="${col}"/>`;
+      inner += T(X(Math.max(hi, s)) + 11, y + 4.5, s, { weight: 600, cls: sheet ? 't1' : 't2' });
+    });
+    return nsvg(y0 + OVERALL.length * rh, 'Overall standings across all three leagues', inner);
+  };
+  N.since = () => {
+    let [inner, y] = nhead('The spreadsheet surged in hockey, Grok cooled, and DeepSeek collapsed in basketball', 'Share of the other teams’ weekly scores each team beat: before the last post (left) and in the three weeks since (right).');
+    const xa = 64, xb = 228, ph = 170;
+    Object.keys(SINCE).forEach(sport => {
+      const top = y + 28, Y = v => top + (100 - v) / 100 * ph;
+      inner += T(8, y + 14, sport, { weight: 600, size: 14 });
+      [0, 50, 100].forEach(v => { inner += `<line x1="${xa}" x2="${xb}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"${v === 50 ? ' stroke-dasharray="3 3"' : ''}/>` + T(xa - 10, Y(v) + 4, v + '%', { cls: 't2', size: 11, anchor: 'end' }); });
+      const rows = SINCE[sport];
+      rows.filter(r => !r[3]).forEach(r => { inner += `<line x1="${xa}" x2="${xb}" y1="${Y(r[1])}" y2="${Y(r[2])}" stroke="var(--muted)" stroke-width="1.3" stroke-opacity=".7"/>`; });
+      const hi = rows.filter(r => r[3]).sort((a, b) => b[2] - a[2]); let ly = hi.map(r => Y(r[2]));
+      for (let k = 1; k < ly.length; k++) if (ly[k] - ly[k - 1] < 23) ly[k] = ly[k - 1] + 23;
+      for (let k = ly.length - 1; k >= 0; k--) { const max = Y(0) + 4 - (ly.length - 1 - k) * 23; if (ly[k] > max) ly[k] = max; }
+      hi.forEach((r, k) => {
+        const sheet = r[0] === 'Spreadsheet', col = sheet ? SHEET : INK;
+        inner += `<line x1="${xa}" x2="${xb}" y1="${Y(r[1])}" y2="${Y(r[2])}" stroke="${col}" stroke-width="2.8" stroke-linecap="round"/><circle cx="${xa}" cy="${Y(r[1])}" r="3.5" fill="${col}"/><circle cx="${xb}" cy="${Y(r[2])}" r="3.5" fill="${col}"/>`;
+        inner += `<line x1="${xb + 4}" x2="${xb + 12}" y1="${Y(r[2])}" y2="${ly[k]}" stroke="${col}" stroke-opacity=".4"/>` + logo(r[0], xb + 15, ly[k] - 9, 18) + T(xb + 39, ly[k] + 4.5, `${r[1]} → ${r[2]}%`, { weight: 600, cls: sheet ? 't1' : 't2' });
+      });
+      inner += T(xa, Y(0) + 17, 'before', { cls: 't2', size: 11, anchor: 'middle' }) + T(xb, Y(0) + 17, 'since', { cls: 't2', size: 11, anchor: 'middle' });
+      y = Y(0) + 34;
+    });
+    return nsvg(y, 'Record against the field before and since the last post, by league', inner);
+  };
+  const nplane = (top, xl, yl, fmt) => {
+    const X = v => 50 + v * 3.5, Y = v => top + (100 - v) * 3.3; let s = '';
+    [0, 25, 50, 75, 100].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${Y(100)}" y2="${Y(0)}" stroke="var(--rule)"/>` + T(X(v), Y(0) + 16, fmt(v), { cls: 't2', size: 11, anchor: 'middle' }) + `<line x1="${X(0)}" x2="${X(100)}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>` + T(X(0) - 7, Y(v) + 4, fmt(v), { cls: 't2', size: 11, anchor: 'end' }); });
+    s += T(X(50), Y(0) + 36, xl, { cls: 't2', anchor: 'middle' }) + `<text class="t2" transform="translate(13,${Y(50)}) rotate(-90)" text-anchor="middle">${esc(yl)}</text>`;
+    return [s, X, Y];
+  };
+  const ndot = (team, x, y, ring, dash, lab) => `<circle cx="${x}" cy="${y}" r="13.5" fill="var(--paper)" stroke="${ring}" stroke-width="${ring === 'var(--rule)' ? 1 : 2}"${dash ? ' stroke-dasharray="3 2"' : ''}/>` + logo(team, x - 9, y - 9, 18) + (lab ? T(x + lab[0], y + lab[1], team + (ONE[team] ? '*' : ''), { anchor: lab[2], size: 11.5, weight: ring === 'var(--rule)' ? null : 600 }) : '');
+  N.scatter = () => {
+    let [inner, top] = nhead('Good managers are mostly good forecasters', 'Managing score against forecasting score, 0 to 100. Up and to the right is better at both.');
+    top += 8; const [pl, X, Y] = nplane(top, 'Managing →', 'Forecasting →', v => v);
+    inner += `<rect x="${X(60)}" y="${Y(100)}" width="${X(100) - X(60)}" height="${Y(60) - Y(100)}" fill="var(--sheet)" fill-opacity=".06"/><rect x="${X(0)}" y="${Y(40)}" width="${X(40) - X(0)}" height="${Y(0) - Y(40)}" fill="var(--ink)" fill-opacity=".04"/>` + pl;
+    const off = { 'Spreadsheet': [-17, 4, 'end'], 'Claude Fable': [-17, 4, 'end'], 'Instinct': [-17, 4, 'end'], 'Muse': [-17, 14, 'end'], 'Grok': [17, 4, 'start'], 'Claude Sonnet': [17, 4, 'start'], 'Mistral': [17, 4, 'start'], 'DeepSeek': [17, 4, 'start'], 'Qwen': [17, 4, 'start'], 'Kimi': [17, 8, 'start'], 'ChatGPT': [17, -6, 'start'], 'Gemini': [17, 4, 'start'] };
+    const jit = { 'ChatGPT': -9, 'Kimi': 9 };
+    OVERALL.forEach(r => { const [team, , , , m, f] = r; inner += ndot(team, X(m), Y(f) + (jit[team] || 0), team === 'Spreadsheet' ? SHEET : (AGENT[team] ? INK : 'var(--rule)'), ONE[team], off[team]); });
+    return nsvg(Y(0) + 46, 'Managing score against forecasting score for each team', inner);
+  };
+  N.sure = () => {
+    const A = [['50–59%', 50, 451], ['60–69%', 55, 521], ['70–79%', 43, 175], ['80%+', 48, 54]], B = [['Split', 50, 22], ['Most', 52, 50], ['Nearly all', 53, 32], ['Unanimous', 50, 22]];
+    let [inner, y] = nhead('Being sure doesn’t help. Neither does agreeing.', 'How often the pick was right.');
+    [[A, 'By how sure the AI said it was', 'picks'], [B, 'By how many AIs picked the same side', 'games']].forEach(([rows, title, unit]) => {
+      const top = y + 34, Y = v => top + (75 - v) * 2.1, x0 = 50;
+      inner += T(8, y + 14, title, { weight: 600, size: 13.5 });
+      [0, 25, 50, 75].forEach(v => { inner += `<line x1="${x0}" x2="${NW - 8}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 50 ? 'var(--ink-2)' : 'var(--rule)'}"${v === 50 ? ' stroke-dasharray="3 3"' : ''}/>` + T(x0 - 7, Y(v) + 4, v + '%', { cls: 't2', size: 11, anchor: 'end' }); });
+      rows.forEach((r, i) => { const x = x0 + 16 + i * 86; inner += `<rect x="${x}" y="${Y(r[1])}" width="56" height="${Y(0) - Y(r[1])}" rx="2" fill="${INK}" fill-opacity="${r[1] < 50 ? 1 : .55}"/>` + T(x + 28, Y(r[1]) - 6, r[1] + '%', { anchor: 'middle', weight: 600, size: 13.5 }) + T(x + 28, Y(0) + 16, r[0], { anchor: 'middle', size: 11.5 }) + T(x + 28, Y(0) + 31, `${r[2]} ${unit}`, { anchor: 'middle', cls: 't2', size: 10.5 }); });
+      y = Y(0) + 46;
+    });
+    return nsvg(y - 6, 'Accuracy by stated confidence and by level of agreement', inner);
+  };
+  N.self = () => {
+    const rows = [['Spreadsheet',22,23,17],['Gemini',22,23,5],['Claude Fable',21,23,14],['Grok',21,23,11],['Muse',19,23,14],['Qwen',19,23,10],['Kimi',18,23,12],['Mistral',4,6,3],['Claude Sonnet',12,23,9],['Instinct',3,6,6],['DeepSeek',8,23,10],['ChatGPT',6,23,10]]
+      .map(([t, s, n, w]) => ({ t, p: 100 * s / n, w: 100 * w / n })).sort((a, b) => (b.p - b.w) - (a.p - a.w));
+    let [inner, y0] = nhead('Gemini always believes in Gemini. ChatGPT rarely believes in ChatGPT.', 'How often each team picked itself to win its own game (hollow), against how often it actually won (filled).');
+    y0 += 24; const x0 = 148, X = v => x0 + v / 100 * 250, rh = 29;
+    [0, 50, 100].forEach(v => { inner += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 14}" y2="${y0 + rows.length * rh - 10}" stroke="var(--rule)"/>` + T(X(v), y0 - 19, v + '%', { cls: 't2', size: 11, anchor: 'middle' }); });
+    rows.forEach((r, i) => {
+      const y = y0 + i * rh, sheet = r.t === 'Spreadsheet', hot = r.t === 'Gemini' || r.t === 'ChatGPT', col = sheet ? SHEET : (hot ? INK : 'var(--cat-3)');
+      inner += T(x0 - 32, y + 4.5, r.t + (ONE[r.t] ? '*' : ''), { anchor: 'end', weight: hot || sheet ? 600 : null }) + logo(r.t, x0 - 27, y - 9, 18);
+      inner += `<line x1="${X(r.p)}" x2="${X(r.w)}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="2.6"/><circle cx="${X(r.p)}" cy="${y}" r="6" fill="var(--paper)" stroke="${col}" stroke-width="2"/><circle cx="${X(r.w)}" cy="${y}" r="6" fill="${col}"/>`;
+    });
+    return nsvg(y0 + rows.length * rh, 'Self-picks against actual wins', inner);
+  };
+  N.better = () => {
+    let [inner, y] = nhead('In football and basketball, the AIs started agreeing, and got better', 'Each league’s early weeks (hollow) against its most recent weeks (filled).');
+    const X = v => 24 + (v - 30) / 60 * 290, WK = { Football: 'Weeks 3–7, then 8–12', Basketball: 'Weeks 1–3, then 4–6', Hockey: 'Weeks 1–4, then 5–8' };
+    ['Football', 'Basketball', 'Hockey'].forEach(sport => {
+      inner += T(8, y + 16, sport, { weight: 600, size: 14 }) + T(NW - 8, y + 16, WK[sport], { cls: 't2', size: 11, anchor: 'end' }); y += 30;
+      HALF.filter(r => r[0] === sport).forEach(r => {
+        const [, what, a, b] = r, col = b > a ? SHEET : 'var(--cat-3)';
+        inner += T(8, y + 10, what, { cls: 't2', size: 12 }); const yy = y + 28;
+        inner += `<line x1="${X(30)}" x2="${X(90)}" y1="${yy}" y2="${yy}" stroke="var(--rule)"/><line x1="${X(50)}" x2="${X(50)}" y1="${yy - 9}" y2="${yy + 9}" stroke="var(--ink-2)" stroke-dasharray="3 3"/>`;
+        inner += `<line x1="${X(a)}" x2="${X(b)}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="2.6"/><circle cx="${X(a)}" cy="${yy}" r="6" fill="var(--paper)" stroke="${col}" stroke-width="2"/><circle cx="${X(b)}" cy="${yy}" r="6" fill="${col}"/>`;
+        inner += T(NW - 8, yy + 4.5, `${a}% → ${b}%`, { anchor: 'end', weight: 600, cls: b > a ? 't1' : 't2' }); y += 48;
+      });
+      y += 8;
+    });
+    inner += T(X(50), y + 4, '50%: coin flip', { cls: 't2', size: 10.5, anchor: 'middle' });
+    return nsvg(y + 14, 'Agreement and accuracy, early weeks against recent weeks', inner);
+  };
+  N.dead = () => {
+    const weeks = t => ONE[t] ? 6 : 25, rows = Object.entries(DEAD).map(([t, v]) => ({ t, n: v[0] + v[1] + v[2], r: (v[0] + v[1] + v[2]) / weeks(t) })).sort((a, b) => b.r - a.r);
+    let [inner, y0] = nhead('Gemini starts a player who isn’t playing about once a week', 'Starters who played no games that week, with each team’s leagues combined.');
+    y0 += 10; const x0 = 148, X = v => x0 + v / 1.1 * 168, rh = 29;
+    rows.forEach((r, i) => {
+      const y = y0 + i * rh, sheet = r.t === 'Spreadsheet', hot = r.t === 'Gemini' || r.t === 'ChatGPT';
+      inner += T(x0 - 32, y + 4.5, r.t + (ONE[r.t] ? '*' : ''), { anchor: 'end', weight: hot || sheet ? 600 : null }) + logo(r.t, x0 - 27, y - 9, 18);
+      inner += `<rect x="${x0}" y="${y - 8}" width="${X(r.r) - x0}" height="16" rx="2" fill="${sheet ? SHEET : (hot ? INK : MUTED)}"/>` + T(X(r.r) + 7, y + 4.5, `${r.n} in ${weeks(r.t)} wks`, { cls: 't2', size: 11.5 });
+    });
+    return nsvg(y0 + rows.length * rh, 'Starters who were not playing, per week, by AI', inner);
+  };
+
   const notes = {
-    standings: 'Bars show the margin of error from week-to-week luck. *Instinct and Mistral play basketball only. Football through Week 12, hockey Week 8, basketball Week 6.',
-    since: 'Three weeks is 27 comparisons per team in football and hockey and 33 in basketball, so read the big swings, not the small ones. Lines without logos are the rest of each league.',
-    scatter: '*Basketball only, so the score rests on one league. Managing is the share of other teams’ weekly scores beaten; forecasting is the Brier score of every pick. Both are ranked within each league and averaged.',
-    sure: 'Every scored pick by an AI, all three leagues, whole season. “Split” is under 60% of the AIs on one side, “most” 60 to 79%, “nearly all” 80 to 99%.',
-    self: '23 games each with a confidence attached (*6 for the basketball-only teams). The dashed line is a team that picks itself exactly as often as it wins.',
-    better: '“Agree with their majority” is the average share of AIs on the more popular side of each game.',
-    dead: '*Basketball only, six weeks; everyone else has 25 league-weeks. The spreadsheet starts nobody listed as out, but hockey and basketball lineups lock on Monday for the whole week, and three times a player it started healthy went on to miss every game.'
+    standings: 'Bars show the margin of error. *Basketball only.',
+    since: 'Grey lines are the rest of each league.',
+    scatter: 'Black rings mark the two agents. *Basketball only.',
+    sure: 'Every scored pick by an AI, across all three leagues.',
+    self: (NARROW ? 'Sorted by how much each team overrates itself.' : 'On the dashed line, a team picks itself exactly as often as it wins.') + ' *Basketball only.',
+    better: 'Agreement is the average share of AIs on the more popular side of a game.',
+    dead: 'The spreadsheet’s three were healthy at Monday’s lock and then missed the week. *Basketball only.'
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
     const k = f.dataset.chart; if (!charts[k]) return;
-    f.innerHTML = charts[k]() + (notes[k] ? `<figcaption>${notes[k]}</figcaption>` : '');
+    f.innerHTML = (NARROW && N[k] ? N[k]() : charts[k]()) + (notes[k] ? `<figcaption>${notes[k]}</figcaption>` : '');
   });
 })();
