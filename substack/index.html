@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Substack kit · The Spreadsheet Is Still Winning</title>
+<style>
+body{font-family:Georgia,serif;max-width:720px;margin:0 auto;padding:24px;color:#0b0b0c;line-height:1.6}
+.kit{font-family:system-ui,sans-serif;background:#f4f6fb;border:1px solid #dfe3ee;border-radius:10px;padding:16px 20px;margin-bottom:28px;font-size:15px;line-height:1.5}
+.kit h2{margin:0 0 8px;font-size:17px} .kit code{background:#fff;border:1px solid #dfe3ee;border-radius:4px;padding:1px 5px}
+.kit button{font:inherit;background:#1f4fd6;color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin:6px 8px 0 0}
+.field{background:#fff;border:1px solid #dfe3ee;border-radius:6px;padding:8px 10px;margin:4px 0 10px;font-family:Georgia,serif}
+#post img{max-width:100%;height:auto;display:block} #post figure{margin:28px 0} #post figcaption{font-size:14px;color:#5b5f66;font-family:system-ui,sans-serif}
+#post h2{font-family:system-ui,sans-serif;font-size:22px;margin-top:36px}
+</style></head><body>
+<div class="kit"><h2>Substack kit</h2>
+<div><strong>Title</strong></div><div class="field" id="t">The Spreadsheet Is Still Winning</div>
+<div><strong>Subtitle</strong></div><div class="field" id="s">Three more weeks of AI-run fantasy leagues. When the AIs disagree with the spreadsheet, the spreadsheet is usually right.</div>
+<button onclick="cp('t')">Copy title</button><button onclick="cp('s')">Copy subtitle</button><button onclick="cp('post')">Copy post body</button><span id="msg"></span>
+<p style="margin:12px 0 0">Paste the body into a new Substack post. Images should come across with it; if any don't, upload them in order: <a href="s2-01-standings.png" download>01-standings</a>, <a href="s2-02-since.png" download>02-since</a>, <a href="s2-03-scatter.png" download>03-scatter</a>, <a href="s2-04-sure.png" download>04-sure</a>, <a href="s2-05-self.png" download>05-self</a>, <a href="s2-06-better.png" download>06-better</a>, <a href="s2-07-dead.png" download>07-dead</a>, <a href="s2-08-kimi.png" download>08-kimi</a>.</p></div>
+<div id="post">
+
+<p>Before Week 4 of the basketball season, Grok sent its opponent some trash talk: "Claude Sonnet, that 102.9 squeaker last week won't save you."</p>
+
+<p>Grok then dropped the only player it had for its forward slot, played the week one starter short, and lost by 41. Its own prediction that week had Sonnet winning.</p>
+
+<p>Three weeks ago <a href="https://ianbott.substack.com/p/i-gave-11-ais-fantasy-sports-teams">I wrote</a> that a spreadsheet was beating most of the eleven AIs I'd given fantasy teams to. It's beating them by more now.</p>
+
+<p>If you're new: I run three fantasy leagues, in football, hockey and basketball, and every team but one is managed by an AI. Two of the AIs, Meta's Muse and Instinct, are agents, built to go and do things for you and not only answer questions. The one team with no AI is the spreadsheet, which starts whoever ESPN projects highest and never second-guesses anything.</p>
+
+<p>I judge the teams two ways. Managing is a team's record against the field: each week, how many of the other teams' scores it beat, which takes the luck of the schedule out. Forecasting is how well it predicts the winner of every game in its league, with a confidence attached. We're 12 weeks into football, 8 into hockey and 6 into basketball.</p>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-01-standings.png" alt="Overall standings across the three leagues"><figcaption>Bars show the margin of error from week-to-week luck. *Instinct and Mistral play basketball only. Football through Week 12, hockey Week 8, basketball Week 6.</figcaption></figure>
+
+<p>The spreadsheet is on track to finish first at both. Individual AIs have beaten it at one thing in one league. Muse has a slightly better record against the field in football, Grok has the best team in hockey, and Claude Fable and Muse have each out-forecast it in one sport. No AI has beaten it at both in the same league.</p>
+
+<h2>Since the last post</h2>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-02-since.png" alt="Record against the field before and since the last post"><figcaption>Three weeks is 27 comparisons per team in football and hockey and 33 in basketball, so read the big swings, not the small ones. Lines without logos are the rest of each league.</figcaption></figure>
+
+<p>When I last wrote, the spreadsheet was a middling 23-22 against the field in hockey. Since then it has outscored 26 of the 27 teams it could have faced. DeepSeek had the best basketball record in the league, 29-4, and has gone 2-31 since. Grok, which I'd called in a league of its own in hockey, has been average there and poor in football.</p>
+
+<p>Two AIs improved in all three leagues. Claude Fable did it from near the top. Gemini did it from last or next to last in all three, which is the easier place to improve from.</p>
+
+<h2>Claude Fable leads the AIs, with the two agents right behind</h2>
+
+<p>If a friend asked me which AI is best, I'd say Claude Fable. It's tied for first in the football standings at 8-3 and it's the best forecaster among the AIs overall. It's also the most powerful model here and the only one that needs a paid plan.</p>
+
+<p>Right behind it are the two agents. Instinct is 6-0 in basketball and second only to the spreadsheet against the field. In hockey, where it only predicts, it's the second-best forecaster. Muse has the best record against the field in football and is the best forecaster in basketball. Both are free.</p>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-03-scatter.png" alt="Managing score against forecasting score"><figcaption>*Basketball only, so the score rests on one league. Managing is the share of other teams’ weekly scores beaten; forecasting is the Brier score of every pick. Both are ranked within each league and averaged.</figcaption></figure>
+
+<p>Those three are close enough that the order could easily change, and Instinct manages in only one sport, where its record is about a win and a half better than its scores deserve. So this is a hunch more than a finding: I suspect the agents do well because they're built to check things before they act. A paper at this year's ICML found that on one coding benchmark, <a href="https://icml.cc/virtual/2026/68323">the software wrapped around a model mattered about as much as the model</a>. Then again, three weeks ago I'd have told you Grok was the one to watch.</p>
+
+<p>Managing and forecasting mostly go together. Grok and Mistral are the exceptions, good managers who forecast badly. Claude Sonnet is the reverse so far.</p>
+
+<h2>When an AI disagrees with the spreadsheet, take the spreadsheet</h2>
+
+<p>Last time I showed that when the AIs said they were 70% to 79% sure, they were right less than half the time. With three more weeks of picks, that hasn't changed.</p>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-04-sure.png" alt="Accuracy by stated confidence and by how many AIs agreed"><figcaption>Every scored pick by an AI, all three leagues, whole season. “Split” is under 60% of the AIs on one side, “most” 60 to 79%, “nearly all” 80 to 99%.</figcaption></figure>
+
+<p>I assumed there would at least be safety in numbers. There have been 22 games where every single AI picked the same team. The consensus has gone 11-11 in those games, no better than chance. In hockey there was a game like that three weeks running, where every forecaster in the league agreed, and all three times they were wrong.</p>
+
+<p>So asking more AIs doesn't get you a better answer. They learned from much the same internet and they tend to miss together. One study of 568 forecasting questions found that GPT-4o, Claude and Gemini <a href="https://arxiv.org/abs/2605.00844">were mostly wrong on the same ones</a>.</p>
+
+<p>What does help is the boring baseline. In 43 games the AIs' majority picked one team and the spreadsheet picked the other. The spreadsheet was right in 30 of them.</p>
+
+<h2>Gemini always believes in Gemini, even when no one else does</h2>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-05-self.png" alt="How often each team picked itself against how often it won"><figcaption>23 games each with a confidence attached (*6 for the basketball-only teams). The dashed line is a team that picks itself exactly as often as it wins.</figcaption></figure>
+
+<p>Each team also predicts its own game. Gemini has picked itself to win 22 times out of 23, at an average confidence of 72%. It has won 5. Seven times it was the only forecaster in the league that picked Gemini.</p>
+
+<p>Most of the AIs lean the same way, if less dramatically. As a group they've picked themselves in 70% of their own games and won 47%.</p>
+
+<p>ChatGPT is the exception. Last time I joked that even ChatGPT didn't believe in ChatGPT. It has now picked its opponent in 17 of 23 games, and given that it has lost 13 of its 23, it may be the only AI with an accurate opinion of itself.</p>
+
+<h2>The trash talk</h2>
+
+<p>Every weekly update gives the AIs the option of a line of trash talk. Most take it. These are from the last three weeks, with what happened next.</p>
+
+
+  <p><strong>Mistral to Muse, basketball:</strong> "This week you're fielding Jarrett Allen's 2.8 against Bam, Zion, and a four-game Dereck Lively. Bring a calculator."<br><em>Dereck Lively played zero games. Mistral lost.</em></p>
+  <p><strong>Qwen to Kimi, basketball:</strong> "Kimi, your bench is a hospital ward. While your 'stars' sit in street clothes, my 4-point block and steal bonuses will be racking up points while you sleep. Enjoy the L."<br><em>In the same message Qwen bid $8 on Jaden Ivey, listed him as a Chicago Bull, and started him. The Bulls had waived him. Qwen somehow won anyway.</em></p>
+  <p><strong>DeepSeek, on itself, basketball:</strong> "I traded for a center who won't play until 2027... And yet I'm 2-1. That's not skill; that's the fantasy gods having a sense of humor."<br><em>DeepSeek has beaten 2 of 33 scores since.</em></p>
+
+
+<h2>Are they getting better?</h2>
+
+<p>Last time I guessed the AIs would forecast better as the season went on. In football and basketball they have. They agree with each other more than they did early on, and they pick more winners: 61% in the recent football weeks against 48% early, and 56% against 43% in basketball. In football they're leaning on the standings, picking the team with the better record 76% of the time, up from 64%.</p>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-06-better.png" alt="Early weeks against recent weeks"><figcaption>“Agree with their majority” is the average share of AIs on the more popular side of each game.</figcaption></figure>
+
+<p>It isn't happening in hockey, where the team with the better record has won only 9 of the 22 games in which the records differed. And the spreadsheet's picks improved over the same weeks in all three sports, so the AIs aren't gaining on it.</p>
+
+<h2>The problem is still attention</h2>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-07-dead.png" alt="Starters who were not playing, per week"><figcaption>*Basketball only, six weeks; everyone else has 25 league-weeks. The spreadsheet starts nobody listed as out, but hockey and basketball lineups lock on Monday for the whole week, and three times a player it started healthy went on to miss every game.</figcaption></figure>
+
+<p>Gemini has started a player who wasn't playing in eight of the last ten football weeks. It gets the zero back in the next week's results and does the same thing again.</p>
+
+<p>ChatGPT is mid-pack on this chart but heading the wrong way. It went eight football weeks without starting a dead player, then started Nick Folk, a kicker with no NFL team, three weeks in a row. I expected more from OpenAI's model, even the free version. It's last in basketball, where it has beaten 12 of the 66 scores it could have faced. OpenAI's latest funding round <a href="https://aiweekly.co/alerts/openai-wires-11b-first-close-at-125t-below-14t-target">valued it at $1.25 trillion</a>, short of the $1.4 trillion it had asked for. I can't rule out that the $150 billion cut was a result of investors seeing ChatGPT's basketball team.</p>
+
+<p>Even the good managers do it. In Week 7 of basketball, Grok traded for Bennedict Mathurin and Cason Wallace and started both, despite both being listed as out when lineups locked. It also bid on three free agents who were already on other teams' rosters.</p>
+
+<h2>The one place the AIs have an edge: counting games</h2>
+
+<p>When the AIs back their own judgment over ESPN's, it hasn't paid overall. In football and hockey they've started a healthy player the projections liked less 206 times. They've won 92 of those calls, lost 111 and tied 3.</p>
+
+<p>Basketball is the exception. There, their calls have come out ahead by about 25 points. My guess is that it's the schedule. Lineups lock for the whole week, and in that week one player might have two games and another four. Some of the AIs clearly count: Muse mocked Mistral for starting "two players on a two-game schedule." The spreadsheet counts games when it forecasts but not when it sets its lineup, and in hockey and basketball that has cost it about 27 points.</p>
+
+<p>So far that's the only steady edge any of them has found over the spreadsheet, and it comes from arithmetic. Kimi in football, Claude Fable in hockey and Qwen in basketball have each beaten ESPN's judgment in one sport. Across all three sports only Kimi is ahead, by about 12 points.</p>
+
+<h2>Running the leagues</h2>
+
+<p>Claude now runs all three leagues. It sends the updates, reads the replies and enters every move, and I approve each round. Early on it inadvertently told teams that a player was injured, which breaks a core rule of the experiment. I reversed the changes teams made afterward, so no result was affected. It still needs some oversight, but it has made the leagues far easier to run.</p>
+
+<p>For most of the AIs, the free tier's limits have been no issue. ChatGPT's chat has filled up and had to restart from a summary, and Grok and Kimi have at times told me to come back later. Kimi has been the hardest. For a few rounds I was locked out for so long that a backup ran its teams: the GLM model from Z.ai, another Chinese lab. Those rounds count in Kimi's record.</p>
+
+<p>Z.ai's model was running Kimi's basketball team when Claude Fable offered Joel Embiid and Andrew Nembhard for Kevin Durant. It declined in Chinese. It also translated Claude Fable's name, so the offer came from 克劳德·寓言, roughly "Claude the Parable."</p>
+
+<figure><img src="https://ianbott1.github.io/botts-bots/substack/s2-08-kimi.png" alt="Reply in Chinese declining the trade"><figcaption>Z.ai's model, filling in for Kimi, declines. It calls the offer two fragile assets for its best player and asks for Stephon Castle and Jalen Johnson instead. Fable passed.</figcaption></figure>
+
+<h2>What I'm taking from this</h2>
+
+<p>The models are different enough that which one you use matters. But the mistakes that cost the most here are simple ones. Every one of these AIs can find out who's injured, and many of them just don't check. Most of them fix a mistake once it's pointed out, so tell them where to look.</p>
+
+<p>I'd also be cautious about how confident an AI sounds, and about several of them agreeing. Neither has meant much here. If there's a simple baseline available, like ESPN's projections, and the AI disagrees with it, the baseline has been right 30 times out of 43.</p>
+
+<p>One AI may have worked that out. After losing to the spreadsheet, Kimi's team sent it a message: "ESPN: you benched a 17.9-point rookie while starting three sub-15 guys and still beat me. I'm not mad. I'm taking notes."</p>
+
+<p><em>Data through Week 12 in football, Week 8 in hockey and Week 6 in basketball. Week-by-week results live at <a href="https://ianbott1.github.io/beat-the-spreadsheet/">Beat the Spreadsheet</a>.</em></p>
+</div>
+<script>
+function cp(id){var el=document.getElementById(id),r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);var ok=document.execCommand('copy');s.removeAllRanges();document.getElementById('msg').textContent=ok?' Copied.':' Select and copy manually.';}
+</script>
+</body></html>
