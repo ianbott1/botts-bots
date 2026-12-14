@@ -1,0 +1,110 @@
+// Charts for "I Used AI to Build Seven Video Games". Source: the 4 December 2026 feedback round.
+(function () {
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const T = (x, y, s, o = {}) => `<text x="${x}" y="${y}"${o.cls ? ` class="${o.cls}"` : ' class="t1"'}${o.size ? ` font-size="${o.size}"` : ''}${o.weight ? ` font-weight="${o.weight}"` : ''}${o.anchor ? ` text-anchor="${o.anchor}"` : ''}${o.fill ? ` style="fill:${o.fill}"` : ''}>${esc(s)}</text>`;
+  const svg = (w, h, label, inner, size = 12) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-size="${size}">${inner}</svg>`;
+  const BLUE = 'var(--blue)', INK = 'var(--ink)', SOFT = 'var(--blue-soft)', GREY = 'var(--cat-3)', MUTED = 'var(--muted)';
+  const NARROW = /[?&]narrow=1/.test(location.search) || window.innerWidth < 640;
+  const NW = 420;
+  const nsvg = (h, label, inner) => `<svg viewBox="0 0 ${NW} ${h}" role="img" aria-label="${esc(label)}" font-size="12.5" class="narrow">${inner}</svg>`;
+  const wrap = (s, n) => { const out = []; let cur = ''; s.split(' ').forEach(w => { if ((cur + ' ' + w).trim().length > n) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }); if (cur) out.push(cur); return out; };
+  const nhead = (title, sub) => { let y = 22, s = ''; wrap(title, 44).forEach(l => { s += T(8, y, l, { size: 16.5, weight: 600 }); y += 21; }); y += 2; wrap(sub || '', 62).forEach(l => { s += T(8, y, l, { cls: 't2', size: 12 }); y += 16; }); return [s, y + 6]; };
+  const head = (title, sub) => T(10, 28, title, { size: 17, weight: 600 }) + (sub ? T(10, 52, sub, { cls: 't2' }) : '');
+  const charts = {}, N = {};
+
+  // What each agent found, 4 December round. 71 findings, sorted into kinds by hand from the triage files.
+  const KINDS = [['Broken or unreachable', INK], ['Numbers that disagree', BLUE], ['Wrong word or label', SOFT],
+    ['Wrong for the sport', GREY], ['Flat to play', MUTED]];
+  const FOUND = [['Grok Bot', 8, 9, 3, 6, 12], ['Muse', 1, 8, 3, 6, 4], ['Instinct', 0, 4, 1, 3, 8]];
+
+  charts.kinds = () => {
+    const x0 = 150, w = 520, rh = 60, y0 = 104;
+    let inner = head('Three agents, the same seven games, three different kinds of finding',
+      'Every finding from the 4 December round, 71 in all, sorted into one kind each. Bars are shares of that agent’s own list.');
+    FOUND.forEach((r, i) => {
+      const who = r[0], vals = r.slice(1), tot = vals.reduce((a, b) => a + b, 0), y = y0 + i * rh;
+      inner += T(x0 - 14, y + 16, who, { anchor: 'end', weight: 600 });
+      inner += T(x0 - 14, y + 34, tot + ' findings', { anchor: 'end', cls: 't2', size: 11 });
+      let x = x0;
+      vals.forEach((v, k) => {
+        if (!v) return;
+        const bw = v / tot * w;
+        inner += `<rect x="${x}" y="${y}" width="${bw - 1.5}" height="28" fill="${KINDS[k][1]}"><title>${esc(who)}: ${v} of ${tot}, ${esc(KINDS[k][0].toLowerCase())}</title></rect>`;
+        if (bw > 42) inner += T(x + bw / 2 - 1, y + 18, Math.round(100 * v / tot) + '%', { size: 11.5, weight: 600, anchor: 'middle', fill: k < 2 ? 'var(--paper)' : 'var(--ink)' });
+        x += bw;
+      });
+    });
+    let lx = 10, ly = y0 + FOUND.length * rh + 6;
+    KINDS.forEach(([k, c]) => {
+      inner += `<rect x="${lx}" y="${ly - 9}" width="11" height="11" fill="${c}"/>` + T(lx + 16, ly, k, { cls: 't2', size: 11.5 });
+      lx += k.length * 6.3 + 32;
+    });
+    return svg(760, ly + 16, 'Kinds of finding by agent', inner);
+  };
+  N.kinds = () => {
+    const [hd, y0] = nhead('Three agents, the same games, three different kinds of finding', 'Every finding from the 4 December round, 71 in all, one kind each.');
+    let inner = hd, y = y0 + 4;
+    FOUND.forEach(r => {
+      const who = r[0], vals = r.slice(1), tot = vals.reduce((a, b) => a + b, 0);
+      inner += T(8, y + 10, who, { weight: 600, size: 12.5 }) + T(NW - 8, y + 10, tot + ' findings', { anchor: 'end', cls: 't2', size: 11 });
+      let x = 8; const w = NW - 16;
+      vals.forEach((v, k) => { if (!v) return; const bw = v / tot * w; inner += `<rect x="${x}" y="${y + 16}" width="${bw - 1.5}" height="18" fill="${KINDS[k][1]}"/>`; x += bw; });
+      y += 48;
+    });
+    let ly = y + 14;
+    KINDS.forEach(([k, c]) => { inner += `<rect x="8" y="${ly - 9}" width="10" height="10" fill="${c}"/>` + T(23, ly, k, { cls: 't2', size: 11 }); ly += 16; });
+    return nsvg(ly + 6, 'Kinds of finding by agent', inner);
+  };
+
+  // Scores out of 10 from the three reports of 4 December 2026, round 136 build.
+  const RATE = [['Pro football', 7.5, 8.5, 6.1], ['College football', 7.0, 8.0, 6.1], ['Hockey', 8.0, 7.5, 6.0],
+    ['Soccer', 7.5, 7.5, 5.9], ['Pro basketball', 7.5, 7.0, 5.9], ['College basketball', 7.5, 6.0, 6.0],
+    ['Baseball', 7.0, 6.5, 6.2]];
+  const WHO = [['Instinct', INK], ['Muse', BLUE], ['Grok Bot', GREY]];
+
+  charts.ratings = () => {
+    const x0 = 160, w = 520, lo = 5.5, hi = 9, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 34, y0 = 108;
+    let inner = head('The same seven games, scored by three agents in the same week',
+      'Out of 10, from the reports of 4 December 2026, all on the round 136 build.');
+    for (let v = 6; v <= 9; v++) {
+      inner += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 16}" y2="${y0 + RATE.length * rh - 12}" stroke="var(--rule)"/>`;
+      inner += T(X(v), y0 - 22, v, { cls: 't2', size: 11, anchor: 'middle' });
+    }
+    RATE.forEach((r, i) => {
+      const y = y0 + i * rh, vals = [r[1], r[2], r[3]];
+      inner += T(x0 - 16, y + 4, r[0], { anchor: 'end', cls: 't2' });
+      inner += `<line x1="${X(Math.min(...vals))}" x2="${X(Math.max(...vals))}" y1="${y}" y2="${y}" stroke="${MUTED}" stroke-width="2"/>`;
+      vals.forEach((v, k) => { inner += `<circle cx="${X(v)}" cy="${y}" r="6.5" fill="${WHO[k][1]}"><title>${esc(WHO[k][0])} rated ${esc(r[0])} ${v} out of 10</title></circle>`; });
+    });
+    let lx = x0;
+    WHO.forEach(([k, c]) => {
+      const ly = y0 + RATE.length * rh + 14;
+      inner += `<circle cx="${lx + 6}" cy="${ly}" r="6" fill="${c}"/>` + T(lx + 20, ly + 4, k, { cls: 't2', size: 12 });
+      lx += 160;
+    });
+    return svg(760, y0 + RATE.length * rh + 40, 'Scores out of 10 from three agents on the same build', inner);
+  };
+  N.ratings = () => {
+    const x0 = 118, w = NW - x0 - 54, lo = 5.5, hi = 9, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 26;
+    const [hd, y0] = nhead('The same seven games, scored by three agents in the same week', 'Out of 10, from the reports of 4 December 2026.');
+    let inner = hd;
+    RATE.forEach((r, i) => {
+      const y = y0 + i * rh + 8, vals = [r[1], r[2], r[3]];
+      inner += T(x0 - 8, y + 4, r[0], { anchor: 'end', cls: 't2', size: 11 });
+      inner += `<line x1="${X(Math.min(...vals))}" x2="${X(Math.max(...vals))}" y1="${y}" y2="${y}" stroke="${MUTED}" stroke-width="2"/>`;
+      vals.forEach((v, k) => { inner += `<circle cx="${X(v)}" cy="${y}" r="5.5" fill="${WHO[k][1]}"/>`; });
+    });
+    let ly = y0 + RATE.length * rh + 24, lx = 8;
+    WHO.forEach(([k, c]) => { inner += `<circle cx="${lx + 5}" cy="${ly}" r="5.5" fill="${c}"/>` + T(lx + 15, ly + 4, k, { cls: 't2', size: 11 }); lx += 128; });
+    return nsvg(ly + 14, 'Scores out of 10 from three agents on the same build', inner);
+  };
+
+  const notes = {
+    kinds: 'One round, so read it as where each agent spent its attention, not as a fixed trait. The sorting into kinds is mine.',
+    ratings: 'Grok Bot marks against the genre on a stricter scale and gave no game a 7, so its 6 is not Muse’s 6.'
+  };
+  document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
+    const k = f.dataset.chart; if (!charts[k]) return;
+    f.innerHTML = (NARROW && N[k] ? N[k]() : charts[k]()) + (notes[k] ? `<figcaption>${notes[k]}</figcaption>` : '');
+  });
+})();

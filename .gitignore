@@ -1,0 +1,9 @@
+.claude/
+
+# Research notes and interview transcripts live outside this repo.
+# GitHub Pages serves everything here, so anything tracked is public.
+drafts/
+notes/
+
+# Working instructions, kept local so they never reach the published site.
+CLAUDE.md

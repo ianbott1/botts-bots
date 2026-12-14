@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Used AI to Build Seven Video Games. Here's What I Learned. · Bott's Bots</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- UNLISTED DRAFT: remove this robots tag and add the homepage entry when publishing for real. -->
+<meta name="description" content="Four months, seven sports-management games, three AI agents testing them. What the agents each caught, what none of them could, and the part I still had to do myself.">
+<meta property="og:title" content="I Used AI to Build Seven Video Games. Here’s What I Learned.">
+<meta property="og:description" content="Four months, seven sports-management games, three AI agents testing them. What the agents each caught, what none of them could, and the part I still had to do myself.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ianbott1.github.io/botts-bots/posts/seven-games-ai/">
+<meta property="og:site_name" content="Bott's Bots">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css?v=12">
+<style>
+figure.clip { margin: 2.4em -110px; padding: 28px 0 0; border-top: 1px solid var(--ink); }
+figure.clip video { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #0b0f1a; }
+figure.clip figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 14px; }
+@media (max-width: 960px) { figure.clip { margin-left: 0; margin-right: 0; } }
+figure.shot { margin: 2.4em -110px; padding: 28px 0 0; border-top: 1px solid var(--ink); }
+figure.shot img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 14px; }
+@media (max-width: 960px) { figure.shot { margin-left: 0; margin-right: 0; } }
+@media (max-width: 600px) { figure.chart { overflow-x: visible; } figure.chart svg.narrow { min-width: 0; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="../../">Bott's Bots<span>.</span></a>
+  <nav><a href="../../#writing">Writing</a><a href="../../#projects">Projects</a><a class="nav-sub" href="https://ianbott.substack.com/subscribe">Subscribe</a></nav>
+</header>
+
+<div class="article-head">
+  <h1>I Used AI to Build Seven Video Games. Here&rsquo;s What I Learned.</h1>
+  <div class="byline"><strong>Ian Bott</strong> &middot; December 14, 2026</div>
+  <hr class="divider">
+</div>
+
+<article>
+<p class="lede">I&rsquo;ve lost more hours to Championship Manager and Football Manager than I&rsquo;d care to total up.</p>
+
+<p>Not to the matches. To the squad list, the transfer budget, the argument with an assistant manager about a left back. Those games aren&rsquo;t really about football. They&rsquo;re about being responsible for something over a long stretch of time.</p>
+
+<p>There&rsquo;s been a lot of hype this year about AI building games, and most of it is justified. <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> leads its launch with the software it writes. Google&rsquo;s <a href="https://deepmind.google/models/genie/">Genie</a> generates a world you can walk around in from a sentence. People are posting playable racing games built from a single prompt in an afternoon.</p>
+
+<p>What gets shared is always a snapshot, though. A scene, a mechanic, thirty impressive seconds that nobody has to live inside. I wanted the opposite: a game you&rsquo;d still be playing in week nine of a season, with a squad, a budget, injuries, a draft, a board that judges you, and a match you can sit and watch. Comprehensive gameplay, not a clip.</p>
+
+<p>So over the last four months I built one with Claude, and then I built six more.</p>
+
+<h2>Seven sports, one engine, playable now</h2>
+
+<p>Pro football, college football, pro basketball, college basketball, hockey, soccer and baseball, all sharing <a href="https://ianbott1.github.io/coach/">one engine</a>. No sign-up, no install. You take a club, set a plan before each game, watch the match or skip it, run the draft and free agency, and try to finish the season still employed.</p>
+
+<figure class="shot">
+  <img src="rink.jpg" alt="A hockey match in progress: named players on the ice, a goal just scored, the run of play listed underneath.">
+  <figcaption>Second period, Boston one up. You can speed the match up, pause it, or skip ahead to the next decision.</figcaption>
+</figure>
+
+<h2>They&rsquo;re working games that nobody would stay up until two in the morning playing</h2>
+
+<p>Three AI agents play them and score them: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Each one starts a career, plays matches, runs a season, and writes up what&rsquo;s stopping each game being a 10. Here&rsquo;s the same build, scored by all three in the same week.</p>
+
+<figure class="chart" data-chart="ratings"></figure>
+
+<p>My own number is a 6, and I think that&rsquo;s the fair one. It&rsquo;s a real game: seasons that run, a match you can watch, a draft that works, numbers that mostly tie out. It&rsquo;s also a game I haven&rsquo;t seen anyone come back to twice.</p>
+
+<p>What&rsquo;s sobering is that the scores don&rsquo;t really climb. Grok Bot is the one tester marking against a fixed rubric, and when it came back and fully re-scored two of the games, both had dropped two points out of fifty. That&rsquo;s after a run of work that touched almost everything. Hundreds of fixes, and the needle sat still.</p>
+
+<p>The old <a href="https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule">ninety-ninety rule</a> says the first ninety percent of the code takes ninety percent of the time, and the last ten percent takes the other ninety. AI has flattened the first half of that, and a playable sports game in a few days is genuinely new in the world. It hasn&rsquo;t touched the second half, and the second half is where games are actually made: feel, pacing, the reason to open it again tomorrow.</p>
+
+<h2>Three agents, the same games, three different kinds of finding</h2>
+
+<p>This is the part I didn&rsquo;t expect. I&rsquo;d assumed more testers just meant more of the same list. It doesn&rsquo;t. I sorted every finding from one round into a single kind, and they separate cleanly.</p>
+
+<figure class="chart" data-chart="kinds"></figure>
+
+<p><strong>Grok Bot swept.</strong> It opened everything, including the screens you only reach once a season, and it was effectively the only one finding pages that simply didn&rsquo;t work: eight of them, against one for Muse and none at all for Instinct. Every postseason game page in every sport was broken, which is the sort of thing you only discover by clicking the row.</p>
+
+<p><strong>Muse checked the sport against the real sport.</strong> Nearly two thirds of its findings were numbers that disagreed with each other, or behaviour that was wrong for the game being simulated: blowout variance too wild, home-win targets no rebuilding side could reach, a box score that didn&rsquo;t match the live panel above it.</p>
+
+<p><strong>Instinct played like a fan.</strong> Half its list was about what makes a season dull, and fewer than a third of its findings were bugs of any kind. The offseason plan it was handed left seven million dollars unspent and signed nobody. There was no ending: no title night, no farewell for a player leaving. It was the only one asking why I&rsquo;d play a second season.</p>
+
+<p>The split tracks method rather than intelligence. Grok Bot clicks every row. Muse plays a match and holds it against what the sport actually does. Instinct plays the way a person does and notices the moment it stops caring. In a later round Grok Bot read the source instead of playing, and found no broken screens at all. It hadn&rsquo;t got worse. You just can&rsquo;t find a dead screen by reading about it.</p>
+
+<p>That&rsquo;s the whole argument for using more than one agent, and for making them work differently. Three copies of the same method would have handed me three copies of the same list.</p>
+
+<h2>Two of the three agreed on a change that would have made the game worse</h2>
+
+<p>Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it &ldquo;the single highest-impact factual fix in the suite&rdquo;. Grok Bot asked for the same cut, twice, in two separate rounds, and wrote a pass/fail test to enforce it.</p>
+
+<p>They were both wrong. The NHL moved to an 84-game regular season for 2026-27 under the new CBA, which is <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">exactly what the schedule says</a>, and it&rsquo;s why the game was built that way. Muse&rsquo;s own supporting arithmetic only works for an 84-game season. Taking the advice would have broken the one thing that was already right.</p>
+
+<p>What saved it wasn&rsquo;t me. Claude checked the claim against the league&rsquo;s own schedule and the line in the code that set it deliberately, and refused the change. That&rsquo;s the real argument for mixing agents: not that more of them are more likely to be right, but that two confident reports agreeing is not evidence, and somebody in the loop has to go and look.</p>
+
+<h2>Giving the builder an advisor changed more than any other setup choice</h2>
+
+<p>Claude Opus does the building. A second model, Claude Fable, is wired in as an advisor it has to consult (<code>/advisor fable</code>): before committing to an approach on the engine, whenever the same failure comes back twice, and before declaring anything done. It doesn&rsquo;t write code. It reads the plan and says whether the plan is kidding itself.</p>
+
+<p>The rule I&rsquo;d carry to any project came out of that loop: <em>a failing check is a claim about the check too. Verify the check before believing it.</em> A model that has just built something is the worst available judge of whether it works, because it grades against what it meant to build. In December alone, 22 commits credit the advisor with catching something before it shipped.</p>
+
+<p>So why not just build with Fable, if it&rsquo;s the sharper reviewer? Usage limits. The allowance goes in a hurry, and building burns far more of it than advising does. Putting the stronger model where the thinking happens and the faster one where the typing happens gets most of the benefit for a fraction of the budget.</p>
+
+<h2>Be ambitious in your directions</h2>
+
+<p>The plans I got back were consistently less ambitious than what the model could actually do. Not wrong, just small: a tidy version of what already existed.</p>
+
+<p>On 9 December, at twenty past eleven at night, I pushed back on one of them and asked for the bigger version. Forty-nine minutes later the work was committed, and European nights had gone from a fixture on a list to matches you could sit and watch. The capability was there the whole time. What was missing was somebody asking for it.</p>
+
+<h2>The agents can see what&rsquo;s wrong. They can&rsquo;t tell me what matters</h2>
+
+<p>The thing that bothers me most about these games is that I don&rsquo;t believe the players are people.</p>
+
+<figure class="clip">
+  <video src="hockey-clip.webm" autoplay loop muted playsinline></video>
+  <figcaption>Watch the players rather than the puck.</figcaption>
+</figure>
+
+<p>They&rsquo;re discs. They slide into position, resolve a play, and reset. Nothing in the movement suggests bodies with momentum and bad angles.</p>
+
+<p>Muse did see this. It described hockey as &ldquo;dots on a rink&rdquo;, watched &ldquo;dots drift across the field&rdquo; in football, and noticed that the soccer animation was running roughly seven attackers against five defenders rather than eleven a side. So the agents are not blind to it, and on the factual version of the complaint Muse was sharper than I was.</p>
+
+<p>But it filed all of that as presentation, one item among seventy, scored alongside a mislabelled column heading. It wanted something to decide during the quiet stretches. I think the movement is the thing that decides whether anyone believes the game at all, and that it outranks most of the list it sits in.</p>
+
+<p>That gap is the whole job that hasn&rsquo;t moved. The agents are good, and in places better than me, at whether a number is wrong or a word is misspelled. Ranking seventy true findings by how much each one will change how the game feels is taste and judgment, and four months in it hasn&rsquo;t shifted an inch toward the machine.</p>
+
+<h2>What I&rsquo;d do again</h2>
+
+<p><strong>Give the builder an advisor it has to consult.</strong> Stronger model on the thinking, faster model on the typing, and a standing rule to check before declaring anything done.</p>
+
+<p><strong>Test with agents that work differently.</strong> One that clicks everything, one that checks the domain, one that plays like a person who might leave.</p>
+
+<p><strong>Don&rsquo;t treat agreement as proof.</strong> Two reports asking for the same change can both be wrong, and checking the source costs minutes.</p>
+
+<p><strong>Ask for the ambitious version.</strong> The first plan is almost never it, and the gap often closes the moment you say so.</p>
+
+<p><strong>Keep the prioritising yourself.</strong> Everything above moves the build along. None of it tells you which of seventy true things matters most.</p>
+
+<p>Four months ago I couldn&rsquo;t have made any of this. I&rsquo;m not a game designer by training. There are now seven working games on the internet that anyone can play for free, which I still find slightly amazing. They&rsquo;re also a 6, and I have no illusions about the climb to an 8. The first part was the easy part.</p>
+
+<p><a href="https://ianbott1.github.io/coach/">Play them here.</a> Tell me what&rsquo;s dull.</p>
+
+</article>
+
+<script src="../../charts3.js?v=7"></script>
+</body>
+</html>
