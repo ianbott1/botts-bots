@@ -20,7 +20,7 @@
   charts.kinds = () => {
     const x0 = 150, w = 520, rh = 60, y0 = 104;
     let inner = head('Three agents, the same seven games, three different kinds of finding',
-      'Every finding from the 4 December round, 71 in all, sorted into one kind each. Bars are shares of that agent’s own list.');
+      'The 4 December round: 71 findings, five of them raised by two agents, so the three bars total 76. Shares are of each agent’s own list.');
     FOUND.forEach((r, i) => {
       const who = r[0], vals = r.slice(1), tot = vals.reduce((a, b) => a + b, 0), y = y0 + i * rh;
       inner += T(x0 - 14, y + 16, who, { anchor: 'end', weight: 600 });
@@ -42,7 +42,7 @@
     return svg(760, ly + 16, 'Kinds of finding by agent', inner);
   };
   N.kinds = () => {
-    const [hd, y0] = nhead('Three agents, the same games, three different kinds of finding', 'Every finding from the 4 December round, 71 in all, one kind each.');
+    const [hd, y0] = nhead('Three agents, the same games, three different kinds of finding', '4 December round: 71 findings, five raised by two agents, so the bars total 76.');
     let inner = hd, y = y0 + 4;
     FOUND.forEach(r => {
       const who = r[0], vals = r.slice(1), tot = vals.reduce((a, b) => a + b, 0);
@@ -100,8 +100,8 @@
   };
 
   const notes = {
-    kinds: 'One round, so read it as where each agent spent its attention, not as a fixed trait. The sorting into kinds is mine.',
-    ratings: 'Grok Bot marks against the genre on a stricter scale and gave no game a 7, so its 6 is not Muse’s 6.'
+    kinds: 'One round, so read it as where each agent spent its attention that week, not as a fixed trait. The sorting into kinds is mine.',
+    ratings: 'Each tester uses its own rubric, so a 6 from one is not a 6 from another. Read the spread within a row, not across testers.'
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
     const k = f.dataset.chart; if (!charts[k]) return;
