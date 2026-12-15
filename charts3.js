@@ -105,10 +105,11 @@
     ['Shoot threes', 2.1, 0.9], ['Pack the paint', 3.6, -1.3], ['Press', 2.1, 1.7], ['All six at once', 6.6, 0.9]];
 
   charts.tactics = () => {
-    const x0 = 190, w = 500, lo = -2, hi = 7, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 34, y0 = 108;
-    let inner = head('Every tactical option was a free win, and setting all six paid most',
+    const x0 = 190, w = 500, lo = -3, hi = 7, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 34, y0 = 108;
+    let inner = head('Stacking every tactic was worth 6.6 points. The fix took it to 0.9.',
       'Pro basketball: win rate above the balanced setting, at even strength.');
-    for (let v = -2; v <= 7; v++) {
+    inner += `<rect x="${X(-2.5)}" y="${y0 - 16}" width="${X(2.5) - X(-2.5)}" height="${TAC.length * rh + 6}" fill="${SOFT}" opacity="0.55"/>`;
+    for (let v = -3; v <= 7; v++) {
       const zero = v === 0;
       inner += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 16}" y2="${y0 + TAC.length * rh - 10}" stroke="${zero ? MUTED : 'var(--rule)'}"${zero ? ' stroke-width="1.4"' : ''}/>`;
       inner += T(X(v), y0 - 22, v > 0 ? '+' + v : v, { cls: 't2', size: 11, anchor: 'middle' });
@@ -128,13 +129,15 @@
     const ly = y0 + TAC.length * rh + 16;
     inner += `<circle cx="${x0 + 6}" cy="${ly}" r="6" fill="${INK}"/>` + T(x0 + 20, ly + 4, 'Before the fix', { cls: 't2', size: 12 });
     inner += `<circle cx="${x0 + 176}" cy="${ly}" r="6" fill="${BLUE}"/>` + T(x0 + 190, ly + 4, 'After', { cls: 't2', size: 12 });
+    inner += `<rect x="${x0 + 252}" y="${ly - 6}" width="13" height="13" fill="${SOFT}" opacity="0.55"/>` + T(x0 + 272, ly + 4, 'Inside the 2.5 points the test treats as fair', { cls: 't2', size: 12 });
     return svg(760, ly + 26, 'Win rate of each tactical option above the balanced setting, before and after the fix', inner);
   };
   N.tactics = () => {
-    const x0 = 128, w = NW - x0 - 30, lo = -2, hi = 7, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 27;
-    const [hd, y0] = nhead('Every tactical option was a free win, and setting all six paid most',
+    const x0 = 128, w = NW - x0 - 30, lo = -3, hi = 7, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 27;
+    const [hd, y0] = nhead('Stacking every tactic was worth 6.6 points. The fix took it to 0.9.',
       'Pro basketball: win rate above the balanced setting, at even strength.');
     let inner = hd;
+    inner += `<rect x="${X(-2.5)}" y="${y0}" width="${X(2.5) - X(-2.5)}" height="${TAC.length * rh + 4}" fill="${SOFT}" opacity="0.55"/>`;
     inner += `<line x1="${X(0)}" x2="${X(0)}" y1="${y0}" y2="${y0 + TAC.length * rh + 4}" stroke="${MUTED}"/>`;
     TAC.forEach((r, i) => {
       const y = y0 + i * rh + 14, big = i === TAC.length - 1;
@@ -147,7 +150,8 @@
     [['Before the fix', INK], ['After', BLUE]].forEach(([k, c]) => {
       inner += `<circle cx="${lx + 5}" cy="${ly}" r="5.5" fill="${c}"/>` + T(lx + 15, ly + 4, k, { cls: 't2', size: 11 }); lx += 128;
     });
-    return nsvg(ly + 14, 'Win rate of each tactical option above the balanced setting, before and after the fix', inner);
+    inner += `<rect x="2" y="${ly + 12}" width="11" height="11" fill="${SOFT}" opacity="0.55"/>` + T(18, ly + 21, 'Inside the 2.5 points the test treats as fair', { cls: 't2', size: 11 });
+    return nsvg(ly + 32, 'Win rate of each tactical option above the balanced setting, before and after the fix', inner);
   };
 
   // Goals by one team in one game. Real: 2025-26 NHL regular season, 1,312 games (Hockey-Reference game log).
@@ -207,7 +211,7 @@
     kinds: 'One round, so read it as where each agent spent its attention that week, not as a fixed trait. The sorting into kinds is mine.',
     ratings: 'Out of 10, 4 December 2026. Each tester scores on its own rubric, so the gap between testers is mostly method. Read the spread within a row.',
     goals: 'The NHL bars are the 1,312 games of the 2025-26 regular season, from the Hockey-Reference game log. The engine bars are ten simulated seasons, 13,358 games, run on 14 December 2026. Both count the goals one team scored in one game, so every game contributes twice. The means are 3.13 and 3.14.',
-    tactics: 'Re-run for this post on 14 December 2026: test/tac-fair.js against the build as it stood before the recalibration (engine 51) and against today’s (engine 54), four seeds and 2,400 games a cell. The balanced setting itself won 50.5% then and 49.5% now, so each dot is measured against its own run.'
+    tactics: 'Re-run for this post on 14 December 2026: test/tac-fair.js against the build as it stood before the recalibration (engine 51) and against the build of that day (engine 54). Four seeds and 19,200 games a cell at even strength, so the standard error on a difference is about half a point. The balanced setting itself won 50.5% then and 49.5% now, so each dot is measured against its own run. The recalibration did not take the edges to zero: it brought them inside the 2.5 points the test treats as fair, and press at +1.7 is the largest one left.'
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
     const k = f.dataset.chart; if (!charts[k]) return;

@@ -81,7 +81,7 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <p>Then transitions. Deep in its own end a side used to just stand back at centre ice, so there was no sense of a breakout against a forecheck. Now one side breaks out while the other forechecks, and the shapes turn on a change of possession the way skaters turn. That one is better and still wrong: the transitions route through centre ice more than they should.</p>
 
-<p>None of this is cheap. Every change to the gameplay engine means re-running the simulation tests across seven sports, and that can take hours. The engine is numbered in the commit log, and it has gone from version 22 on 24 November to version 53 today.</p>
+<p>None of this is cheap. Every change to the gameplay engine means re-running the simulation tests across seven sports, and that can take hours. The engine is numbered in the commit log, and it has gone from version 22 on 24 November to version 55 on 15 December.</p>
 
 <p>Plenty is still missing. Hockey already simulates icings, offsides and hits, and an icing correctly sends the draw back into the defensive zone. You just can&rsquo;t see any of it. There is no drawn faceoff, no hit you watch land on the boards, no fight. The game knows more about the sport than the screen shows, and that is the gap I keep running into. The movement still is not always clearly natural, and it is not 100%. There is a ways to go.</p>
 
@@ -89,17 +89,17 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
       <figure class="chart" data-chart="goals"></figure>
 
-      <p>Where it goes wrong is the ends. The engine throws about 45% more shutouts than the league and 43% more games of seven goals or more, and at nine and above it is more than double. It is a shade more dramatic than hockey.</p>
+      <p>Where it goes wrong is the ends. A team is held scoreless about 45% more often in the engine than in the league, and scores seven or more about 43% more often, and at nine and above it is more than double. It is a shade more dramatic than hockey.</p>
 
-      <p>Instinct raised that tail on 4 December, off ten games of ten goals or more in the eighty-three it had played. Eighty-three games cannot tell a real fault from a run of luck, and the mean it also queried turned out to be fine. But it was pointing at something: over 13,358 games the engine runs ten-goal games at 10.4% against the league&rsquo;s 7.1%. Narrow the tail, leave the mean alone. That is the kind of note a tester is good for, and it is also why I had to go and measure it myself before I believed it.</p>
+      <p>Instinct raised that tail on 4 December, off ten games of ten goals or more in the eighty-three it had played. Eighty-three games cannot tell a real fault from a run of luck, and the mean it also queried turned out to be fine. But it was pointing at something: over 13,358 games the engine produces games where the two teams together score ten or more at 10.4%, against the league&rsquo;s 7.1%. Narrow the tail, leave the mean alone. That is the kind of note a tester is good for, and it is also why I had to go and measure it myself before I believed it.</p>
 
       <p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
 
 <h2>1. Give the builder an advisor</h2>
 
-<p>This morning the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out that every cell of it was a single seeded sample. At 2,400 games the standard error on a 50% rate is about a percentage point, so a cell could sit well off the truth and still look level with the ones beside it.</p>
+<p>On 14 December the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out that every cell of it was a single seeded sample. At 2,400 games the standard error on a 50% rate is about a percentage point, so a cell could sit well off the truth and still look level with the ones beside it.</p>
 
-      <p>Running it over four seeds a cell changed the answer. I ran it again for this post, the same test against the build as it stood before the fix: every one of the six options beat the balanced setting, in both directions of all three axes, and setting all six at once was worth six and a half points. That is not a trade-off, it is a flat buff, and a passing test had been hiding it.</p>
+      <p>Running it over four seeds a cell changed the answer. I ran it again for this post, the same test against the build as it stood before the fix: all six of the options came out above the balanced setting, five of them by more than the sampling could explain, and setting all six at once was worth six and a half points. That is not a trade-off, it is a flat buff, and a passing test had been hiding it. The recalibration did not take those edges to zero. It brought them inside the two and a half points the test treats as fair, and the stack, which is the thing a coach can actually set, fell from six and a half points to one.</p>
 
       <figure class="chart" data-chart="tactics"></figure>
 
@@ -109,7 +109,7 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <p>Three testers is not three times one tester, and the useful part is not the second brand name. It is that each one can be sent to do a different job.</p>
 
-<p>On 4 December all three reviewed the same build and scored the seven games out of 10. Those scores are not comparable across testers, because each marks on its own rubric. What is comparable is what each one went looking for. Six days later the three of them reviewed a later build, four releases on, with all seven games changed since. Muse started seven fresh careers against a thirty-minute deadline and came back with what a brand new player sees. Instinct took one club deep into a season and was the only one that watched a European night. Grok Bot read the source rather than playing, and described my own implementation back to me correctly, which confirms the code says what I think it says and not that a player can find it.</p>
+<p>On 4 December all three reviewed the same build and scored the seven games out of 10. Those scores are not comparable across testers, because each marks on its own rubric. What is comparable is what each one went looking for. Six days later the three of them reviewed a later build, four releases on, with all seven games changed since. Muse started seven fresh careers against a thirty-minute deadline and came back with what a brand new player sees. Instinct took one club deep into a season and was the only one that watched a European night. Grok Bot, which had played the games live in earlier rounds, read the source instead of playing this one, and described my own implementation back to me correctly, which confirms the code says what I think it says and not that a player can find it.</p>
 
 <p>So assign the jobs rather than the models: one fresh career, one late-season save, one read of the source. Then judge each report by what that tester was actually in a position to see.</p>
 
@@ -149,6 +149,6 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 </article>
 
-<script src="../../charts3.js?v=11"></script>
+<script src="../../charts3.js?v=12"></script>
 </body>
 </html>
