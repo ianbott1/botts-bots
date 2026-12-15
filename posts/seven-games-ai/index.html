@@ -45,7 +45,7 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <p>What I liked was being in charge of a team. Not the arcade version of a sport, the simulation of one, where you pick the squad and the plan and then live with it for a season.</p>
 
-<p>There has been a lot of hype this year about AI building games, much of it earned. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt, and a survey of the field published in November, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, runs to 130 pages across six separate roles AI now plays in making a game. What I kept noticing is that the impressive examples are short. A scene, a mechanic, a minute of something. I wanted to find out whether the same tools could build a game with a season in it, so in late August I started, and four months later there are seven of them.</p>
+<p>There has been a lot of hype this year about AI building games, much of it earned. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. What I kept noticing is that the impressive examples are short. A scene, a mechanic, a minute of something. I wanted to find out whether the same tools could build a game with a season in it, so in late August I started, and four months later there are seven of them.</p>
 
 <h2>What they are</h2>
 
@@ -57,11 +57,11 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <h2>The setup: one model builds, one advises, three test</h2>
 
-<p>Claude Opus 5 does the building. It holds the whole codebase in a single change, which matters when one engine serves seven sports and a fix to hockey can quietly alter baseball.</p>
+<p>Claude Opus 5 does the building. One engine serves all seven sports, so a change made for hockey can quietly alter baseball, and most of the work is making a change in one place without breaking the other six.</p>
 
 <p>A second model, Claude Fable, is wired in as an advisor. It has to be consulted before the builder commits to an approach, whenever the same failure comes back twice, and before anything is declared done. It doesn&rsquo;t write code. It reads the plan and says whether the plan is kidding itself. I use the sharper model this way rather than as the builder for a boring reason: usage limits. Building burns the allowance far faster than advising does, so the stronger model goes where the judgement is needed.</p>
 
-<p>Then three agents play the games and write up what is stopping each one being a 10: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Three rather than one, because I wanted to see whether they would find the same things. They don&rsquo;t, and that turned out to be the point.</p>
+<p>Then three agents play the games and write up what is stopping each one being a 10: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Three rather than one, because I wanted to see whether they would find the same things.</p>
 
 <h2>Making hockey look like hockey is still not finished</h2>
 
@@ -73,34 +73,37 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <figure class="clip">
   <p class="clip-cap">Hockey as it currently plays. Watch the skaters rather than the puck.</p>
-  <video src="hockey-clip.webm" poster="rink.jpg" controls autoplay loop muted playsinline></video>
+  <video poster="rink.jpg" controls autoplay loop muted playsinline preload="metadata">
+    <source src="hockey-clip.webm" type="video/webm">
+    <p>Your browser can&rsquo;t play this clip. <a href="hockey-clip.webm">Download it here.</a></p>
+  </video>
 </figure>
 
-<p>Then transitions. Deep in its own end a side used to just stand back at centre ice, so there was no sense of a breakout against a forecheck. Now one side breaks out while the other forechecks, and the shapes follow the puck over its last 1.6 seconds rather than 0.72, turning on a change of possession the way skaters turn. That one is better and still wrong: the transitions route through centre ice more than they should.</p>
+<p>Then transitions. Deep in its own end a side used to just stand back at centre ice, so there was no sense of a breakout against a forecheck. Now one side breaks out while the other forechecks, and the shapes turn on a change of possession the way skaters turn. That one is better and still wrong: the transitions route through centre ice more than they should.</p>
 
-<p>None of this is cheap. Every change to the gameplay engine means re-running the simulation tests across seven sports, and that can take hours. The engine has gone through 31 versions since 24 November to get here.</p>
+<p>None of this is cheap. Every change to the gameplay engine means re-running the simulation tests across seven sports, and that can take hours. The engine is numbered in the commit log, and it has gone from version 22 on 24 November to version 53 today.</p>
 
-<p>Plenty is still missing. Hockey already simulates icings, offsides and hits at roughly NHL rates: about four icings, three and a half offsides and twenty-two hits a game. An icing correctly sends the draw back into the defensive zone. You just can&rsquo;t see any of it. There is no drawn faceoff, no hit you watch land on the boards, no fight. The game knows more about the sport than the screen shows, and that is the gap I keep running into. The movement still is not always clearly natural, and it is not 100%. There is a ways to go.</p>
+<p>Plenty is still missing. Hockey already simulates icings, offsides and hits, with their rates calibrated against NHL per-game averages of about four, three and a half, and twenty-two. An icing correctly sends the draw back into the defensive zone. You just can&rsquo;t see any of it. There is no drawn faceoff, no hit you watch land on the boards, no fight. The game knows more about the sport than the screen shows, and that is the gap I keep running into. The movement still is not always clearly natural, and it is not 100%. There is a ways to go.</p>
 
 <p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
 
 <h2>1. Give the builder an advisor</h2>
 
-<p>This was the single highest-leverage setup choice, and it is the one I would carry to any project.</p>
-
-<p>This morning the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out it was taking a single sample per option, so the noise in it was larger than the effect it was trying to measure. Run properly, the picture inverted: almost every option was quietly handing the player two or three extra percentage points. Not a trade-off at all. A passing test had been hiding it.</p>
+<p>This morning the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out that every cell of it was a single seeded sample. At 2,400 games the standard error on a 50% rate is about a point, so the baseline sat three points high and everything looked level with it. Re-run over four seeds a cell, the picture inverted: with no tactic set the engine won 49.2% at even strength, while nearly every option I had written sat at 52 to 53, in both directions of every axis. Set them all at once and it was seven points. Not a trade-off at all, a flat buff, and a passing test had been hiding it.</p>
 
 <p>A failing check is a claim about the check as much as about the code, and so is a passing one. A model that has just built something is the worst available judge of whether it works, because it grades against what it meant to build.</p>
 
-<h2>2. Get feedback from more than one model</h2>
+<h2>2. Give different models different jobs</h2>
 
-<p>On 10 December the three agents reviewed the same build. Muse gave it a 6, Instinct gave it an 8, and Grok Bot didn&rsquo;t play it at all, reading the source instead and recycling its score from the round before.</p>
+<p>Three testers is not three times one tester, and the useful part is not the second brand name. It is that each one can be sent to do a different job.</p>
 
-<p>That spread is about method, not quality. Muse started seven new careers against a thirty-minute deadline, so it is the only one that reports what a brand new player sees. Instinct took one club deep into a season, so it is the only one that watched a European night. Grok Bot read the code and described my implementation back to me correctly, which confirms the code says what I think it says, not that a player can find it.</p>
+<p>On 4 December all three reviewed the same build and scored the seven games.</p>
 
 <figure class="chart" data-chart="ratings"></figure>
 
-<p>One tester would have given me one of those three views and I would have mistaken it for the whole picture.</p>
+<p>Those scores are not comparable across testers, because each marks on its own rubric. What is comparable is what each one went looking for. Six days later, on the same build again, Muse started seven fresh careers against a thirty-minute deadline and came back with what a brand new player sees. Instinct took one club deep into a season and was the only one that watched a European night. Grok Bot read the source rather than playing, and described my own implementation back to me correctly, which confirms the code says what I think it says and not that a player can find it.</p>
+
+<p>So assign the jobs rather than the models: one fresh career, one late-season save, one read of the source. Then judge each report by what that tester was actually in a position to see. A second subscription running the same prompt gets you the same list twice.</p>
 
 <p>But variety is not a vote, and this is the trap. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, and wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test.</p>
 
@@ -110,19 +113,21 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <p>The plans I got back were consistently less ambitious than what the model could actually do. Not wrong, just small.</p>
 
-<p>Late on 9 December I pushed back on one and asked for the bigger version instead. The first commit landed at thirteen minutes past midnight, and by two in the morning European nights had gone from scorelines that appeared between weeks to matches you can sit and watch, played by the same engine as a league game, with the same highlights and the same box score. The capability was there the whole time. I had been asking for too little.</p>
+<p>Late on 9 December I pushed back on one and asked for the bigger version instead. The first commit landed at thirteen minutes past midnight, and by two in the morning European nights had gone from scorelines that appeared between weeks to matches you can sit and watch, played by the same engine as a league game, with the same highlights and the same box score.</p>
 
 <h2>4. Put your own judgment where the models can&rsquo;t reach</h2>
 
-<p>Initial progress is fast. A working season simulator in a few weeks is genuinely easy now in a way it was not a year ago. What is not fast is the part after that, and almost all of it is taste and judgment.</p>
+<p>Initial progress is fast. Getting a season simulator running at all took weeks. What is not fast is everything after that. Some of that is plain cost, hours of regression tests across seven sports for one change to the engine. But the part that actually decides where the next evening goes is judgment, and nothing has made that cheaper.</p>
 
 <p>The movement work is the clearest case. The agents are not blind to it. In its 10 December report Muse described hockey as dots on a rink, watched dots drift across the football field, and noticed the soccer animation was running about seven attackers against five defenders instead of eleven a side. On the factual version of the complaint it was sharper than I was.</p>
 
-<p>But it filed all of that as presentation, one item among seventy, scored next to a mislabelled column heading. I think it is closer to the thing that decides whether anyone believes the game at all. We were looking at the same screen and disagreeing about what it was worth, and no report was going to settle that for me. The sticks, the circling, the breakouts: all of that came from me watching the rink and deciding it looked wrong, not from a finding.</p>
+<p>But it filed all of that as presentation, one item among seventy, scored next to a mislabelled column heading. I think it is closer to the thing that decides whether anyone believes the game at all. We were looking at the same screen and disagreeing about what it was worth, and no report was going to settle that for me.</p>
 
-<p>That 130-page survey makes a version of the same point in drier language. Of everything AI now does across the lifecycle of a game, it puts representative automated testing among the least established, alongside repeated software revision. The parts that are working well are the bounded ones.</p>
+<p>A survey of the field published in November, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes a version of the same point in drier language. Across 130 pages on everything AI now does in making a game, it puts representative automated testing among the least established things on the list, alongside repeated software revision.</p>
 
-<p>That is where the time goes now. Generating the work got cheap this year. Deciding which of seventy true findings actually matters did not.</p>
+<p>What this looks like in practice is a question I ask at the end of every round, and it is not one the reports answer: of everything on this list, which one would change what a person does when they sit down with the game tonight? That is the one that gets the evening. Last week it was the skating, which was not in anybody&rsquo;s top three.</p>
+
+<p>Generating the work got cheap this year. Deciding which of seventy true findings actually matters did not.</p>
 
 <h2>What I would do differently</h2>
 
