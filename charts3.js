@@ -99,8 +99,9 @@
     return nsvg(ly + 14, 'Scores out of 10 from three agents on the same build', inner);
   };
 
-  // Re-run on 14 December 2026: test/tac-fair.js against the pre-recalibration build (engine 51) and today's
-  // (engine 54), four seeds and 2,400 games a cell. Values are win % above that run's own balanced setting.
+  // Re-run on 14 December 2026: test/tac-fair.js against the pre-recalibration build (engine 51) and the build
+  // of that day (engine 54), four seeds, 19,200 games a cell at even strength (mm = 2n a seed at gap 0, SEEDS=4,
+  // n=2400; the harness header prints n, not the cell). Values are win % above that run's own balanced setting.
   const TAC = [['Slow the pace', 0.9, 1.3], ['Run', 2.6, 0.7], ['Work the paint', 1.2, 1.0],
     ['Shoot threes', 2.1, 0.9], ['Pack the paint', 3.6, -1.3], ['Press', 2.1, 1.7], ['All six at once', 6.6, 0.9]];
 
@@ -211,7 +212,7 @@
     kinds: 'One round, so read it as where each agent spent its attention that week, not as a fixed trait. The sorting into kinds is mine.',
     ratings: 'Out of 10, 4 December 2026. Each tester scores on its own rubric, so the gap between testers is mostly method. Read the spread within a row.',
     goals: 'The NHL bars are the 1,312 games of the 2025-26 regular season, from the Hockey-Reference game log. The engine bars are ten simulated seasons, 13,358 games, run on 14 December 2026. Both count the goals one team scored in one game, so every game contributes twice. The means are 3.13 and 3.14.',
-    tactics: 'Re-run for this post on 14 December 2026: test/tac-fair.js against the build as it stood before the recalibration (engine 51) and against the build of that day (engine 54). Four seeds and 19,200 games a cell at even strength, so the standard error on a difference is about half a point. The balanced setting itself won 50.5% then and 49.5% now, so each dot is measured against its own run. The recalibration did not take the edges to zero: it brought them inside the 2.5 points the test treats as fair, and press at +1.7 is the largest one left.'
+    tactics: 'Re-run for this post on 14 December 2026: test/tac-fair.js against the build as it stood before the recalibration (engine 51) and against the build of that day (engine 54). Four seeds and 19,200 games a cell at even strength, so the standard error on a difference is about half a point. The balanced setting itself won 50.5% then and 49.5% now, so each dot is measured against its own run. The recalibration did not take the edges to zero: it brought them inside the 2.5 points the test treats as fair, and press at +1.7 is the largest one left. Three engine versions separate the two builds, so the after dots carry everything that landed with 52, 53 and 54 as well, including a change to how a tactics switch at a break carries through the rest of the match.'
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
     const k = f.dataset.chart; if (!charts[k]) return;

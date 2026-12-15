@@ -50,7 +50,8 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 <p>Pro football, college football, pro basketball, college basketball, hockey, soccer and baseball, all running on <a href="https://ianbott1.github.io/coach/">one engine</a>. You take a club, set a plan before each game, watch the match or skip it, run the draft and free agency, and try to finish the season still employed.</p>
 
 <figure class="shot">
-  <img src="rink.jpg" alt="A hockey match in progress: named players on the ice, a goal just scored, the run of play listed underneath.">
+  <img src="sports.jpg" alt="Four matches in progress: a college football field, a pro basketball court, a soccer pitch and a baseball diamond, each with named players and a running scoreboard.">
+  <figcaption>Four of the seven, mid-match. One engine draws all of them, which is why a change made for the pitch can turn up on the diamond.</figcaption>
 </figure>
 
 <h2>The setup: one model builds, one advises, three test</h2>
@@ -70,10 +71,10 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 <p>Before that the skaters had another problem: they kept going round in the same circle. The engine was moving them on a loop around their assigned spots, which reads as motion for about four seconds and then reads as a screensaver. That came out the same week. They now move between points of their own at hockey&rsquo;s pace, the wingers and the defence out toward the boards, and a motion test checks there is no repeating loop.</p>
 
 <figure class="clip">
-  <p class="clip-cap">Hockey as it currently plays. Watch the skaters rather than the puck.</p>
-  <video poster="rink.jpg" controls autoplay loop muted playsinline preload="metadata">
-    <source src="hockey-clip.webm" type="video/webm">
-    <p>Your browser can&rsquo;t play this clip. <a href="hockey-clip.webm">Download it here.</a></p>
+  <p class="clip-cap">Hockey as it currently plays: a power-play goal in the first period. Watch the skaters rather than the puck.</p>
+  <video poster="hockey-goal.jpg" controls autoplay loop muted playsinline preload="metadata">
+    <source src="hockey-goal.webm" type="video/webm">
+    <p>Your browser can&rsquo;t play this clip. <a href="hockey-goal.webm">Download it here.</a></p>
   </video>
 </figure>
 
@@ -97,7 +98,7 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <p>On 14 December the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out that every cell of it was a single seeded sample. At 2,400 games the standard error on a 50% rate is about a percentage point, so a cell could sit well off the truth and still look level with the ones beside it.</p>
 
-      <p>Running it over four seeds a cell changed the answer. I ran it again for this post, the same test against the build as it stood before the fix: all six of the options came out above the balanced setting, five of them by more than the sampling could explain, and setting all six at once was worth six and a half points. That is not a trade-off, it is a flat buff, and a passing test had been hiding it. The recalibration did not take those edges to zero. It brought them inside the two and a half points the test treats as fair, and the stack, which is the thing a coach can actually set, fell from six and a half points to one.</p>
+      <p>Running it over four seeds a cell changed the answer. I ran it again for this post, the same test against the build as it stood before the fix: all six individual estimates came out above the balanced setting, and with all six options on, the measured edge over balanced was six and a half points. That is not a trade-off, it is a flat buff, and a passing test had been hiding it. The recalibration did not take those edges to zero. It brought them inside the two and a half points the test treats as fair, and the stack, which is the thing a coach can actually set, fell from six and a half points to one.</p>
 
       <figure class="chart" data-chart="tactics"></figure>
 
@@ -147,6 +148,6 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 </article>
 
-<script src="../../charts3.js?v=12"></script>
+<script src="../../charts3.js?v=13"></script>
 </body>
 </html>
