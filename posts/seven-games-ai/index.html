@@ -76,10 +76,10 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>It is very easy to build working prototypes, and far less clear when the games have reached the point that they will sustain engagement. Many of the initial efforts still came across, and in some cases still come across, as blobs oscillating on the screen with a scoreline that moves. As I watch the games, I try to see whether I fully believe each player is mimicking human movement accurately on the pitch. You often see a jerkiness, or a predictability, that is not as complex or free-flowing as a human being.</p>
 
-<p>When hockey started out, for example, it looked like the same blobs as soccer and basketball transported onto an ice rink, with little else to differentiate it. I asked for the players to be given sticks, which helped make the player motion seem more lifelike, and for the skaters to stop running back and forth on a predetermined loop and move with more degrees of freedom. Even so, there are still limitations. The players in transition tend to run through the centre of the ice, probably because that is the simplest thing for the AI to build, but it is also the sort of thing that looks unrealistic. The agents never flag it or rank it highly, and a human playing the game notices straight away. The same goes for the little details still missing: the puck coming off the boards at odd angles, big hits, even the occasional fight breaking out, which is part of hockey culture too.</p>
+<p>When hockey started out, for example, it looked like the same blobs as soccer and basketball transported onto an ice rink, with little else to differentiate it. I asked for the players to be given sticks, which helped make the player motion seem more lifelike, and for the skaters to stop running back and forth on a predetermined loop and move with more degrees of freedom. Even so, there are still limitations. The players in transition tend to run through the centre of the ice, probably because that is the simplest thing for the AI to build, but it is also the sort of thing that looks unrealistic. The agents never flag it or rank it highly, and a human playing the game notices straight away. The same goes for the little details still missing: the puck coming off the boards at odd angles, big hits, even the occasional fight breaking out.</p>
 
 <figure class="clip">
-  <p class="clip-cap">Hockey as it currently plays: a power-play goal in the first period. Watch the skaters rather than the puck.</p>
+  <p class="clip-cap">Hockey as it currently plays.</p>
   <video poster="hockey-goal.jpg" controls autoplay loop muted playsinline preload="metadata">
     <source src="hockey-goal.webm" type="video/webm">
     <p>Your browser can&rsquo;t play this clip. <a href="hockey-goal.webm">Download it here.</a></p>
@@ -110,15 +110,15 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>In evaluating the feedback, I instruct Claude to look for agreement between the agents. When two or three of them surface the same bug, the same issue or the same feature priority, that is usually where to build next.</p>
 
-<p>That said, agreement is not always an indication that something needs changing, and it nearly caught me out. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, then wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test. They were both wrong, and most likely because their training data predates the change: the NHL has since moved to an <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">84-game regular season</a>. Taking the advice would have broken what was already right. What stopped it was the builder checking the claim and refusing. That is the value of instructing Claude to push back against unwarranted feedback.</p>
+<p>That said, agreement is not always an indication that something needs changing, and it nearly caught me out. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, then wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test. They were both wrong, and most likely because their training data predates the change: the NHL has since moved to an 84-game regular season. Taking the advice would have broken what was already right. What stopped it was the builder checking the claim and refusing. That is the value of instructing Claude to push back against unwarranted feedback.</p>
 
 <h3>3. Instruct the AIs to be more ambitious</h3>
 
-<p>Opus is consistently able to create a plan that is relevant to the project. It does not always give me the fastest, most efficient way to make progress, or prioritize the things that are highest value.</p>
+<p>Opus is consistently able to create a plan and execute on work that is relevant to the project. However, it does not always plan the fastest, most efficient way to make progress, or prioritize the things that are highest value.</p>
 
 <p>So when we are planning, and in my feedback, I continuously push it to be more ambitious, and to aim for a faster and more efficient way of doing things. It is amazing how often I tell Claude to go back and be ambitious and fit more building into a given timeline, and it does exactly that, reworking the plan with the advisor&rsquo;s help into one that accomplishes far more.</p>
 
-<p>Testing is where this pays most. Claude will run enormous suites that eat whole days and nights if you let it, and run redundant tests while I am making constant updates. Pushing it to be more efficient there buys back time that goes into building improvements instead.</p>
+<p>Testing is one area where this pays most. Claude will run enormous suites that eat whole days and nights if you let it, and run redundant tests while I am making constant updates. Pushing it to be more efficient there buys back time that goes into building improvements instead.</p>
 
 <p>So do not blindly accept the plan you are handed. Always question whether more can be done, and when pushed, the AI will often affirm that it can.</p>
 
@@ -128,7 +128,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>It is not always that they miss things. Muse did spot that a soccer animation was showing about seven attackers against five defenders instead of eleven a side, but it simply filed that under &ldquo;broken, in passing&rdquo;, in the same breath as a tiny bug about two cap figures that disagreed between screens. They see what I see, but they rank it differently.</p>
 
-<p>A survey of the field, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes the same point from the outside: it puts automated testing that genuinely represents a player among the least established things AI can currently do in making a game.</p>
+<p>A survey of the field, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes the same point: it puts automated testing that represents a player among the least established things AI can currently do in making a game.</p>
 
 <p>So I find it best to outsource the execution and stay in the loop, being very specific about what I want. Deciding what matters most is where my own judgment is still worth the most to these games.</p>
 
