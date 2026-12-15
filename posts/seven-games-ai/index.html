@@ -47,9 +47,9 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>I loved the feeling of building the perfect team. Finding the right players, setting the game plan, and seeing how it would play out, usually against my brother and friends.</p>
 
-<p>So when AI started building games this year, I paid attention. OpenAI launched <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> on 11 December, and its demo animates an underwater scene and then turns it into a playable game. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. And GTA 6 landed last month, with Ben Feder, who used to run Take-Two, writing in <a href="https://fortune.com/2026/11/10/grand-theft-auto-vi-last-blockbuster-video-game-before-ai/">Fortune</a> in the run-up that it would be remembered as the last pre-AI blockbuster of its kind.</p>
+<p>When AI capabilities reached the point where anyone could start to build games in natural language this year, I was eager to test it out. OpenAI launched <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> on 11 December; its demo animates an underwater scene and then turns it into a playable game. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. And when GTA 6 landed last month, Ben Feder, the former chief executive of the company that makes Grand Theft Auto, wrote in <a href="https://fortune.com/2026/11/10/grand-theft-auto-vi-last-blockbuster-video-game-before-ai/">Fortune</a> in the run-up that it would be remembered as the last pre-AI blockbuster of its kind.</p>
 
-<p>But the demos I kept seeing were snapshots, which, impressive as they are, are not a game. I wanted to know whether you could get something cohesive out of these tools, from start to finish: real mechanics, player development, progression, a full season, and the testing to back it up. So I set out to see whether I could build my own version of Football Manager, replicated across different sports.</p>
+<p>But the demos I kept seeing were snapshots, which, impressive as they are, are not a full game. I wanted to know whether you could get something cohesive out of these tools, from start to finish: real mechanics, player development, progression, a full season, and the testing to back it up. So I set out to see whether I could build my own version of Football Manager, replicated across different sports.</p>
 
 <h2>Building <a class="cta" href="https://ianbott1.github.io/coach/">Coach</a></h2>
 
@@ -62,21 +62,21 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <h2>Building the setup: one model builds, a stronger one advises, three agents test</h2>
 
-<p>I initially began building the games using Anthropic&rsquo;s Claude Fable, the strongest model I had access to. It proved very compute intensive and the usage limits got used up too quickly, so I moved the building over to Claude Opus 5, which is more compute efficient and still capable enough to do the work.</p>
+<p>I initially began building the games using Anthropic&rsquo;s Claude Fable, the strongest model I had access to. It proved very compute intensive and the usage limits got used up too quickly, so I moved the building over to Claude Opus 5, which is more compute efficient and still capable enough to do the vast majority of the work required.</p>
 
-<p>Opus was generally good, but it did face limitations working on its own, around planning in particular. When it struggled, it was instructed to check in with Fable. Having the advisor there redirected it regularly, when it got stuck or when it was pursuing a plan that was not going to be effective, and that meant it required less of my constant supervision.</p>
+<p>Opus was generally good at executing on tasks with clear instructions, but it did face limitations working on its own, particularly around planning. When it struggled, it was instructed to check in with Fable. Having the advisor there redirected it regularly, when it got stuck or when it was pursuing a plan that was not going to be effective, and that meant it required less of my constant supervision.</p>
 
-<p>I also provide a lot of feedback myself, from playing the games. And most days I ask three agents to play them: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Play the games, rate each one out of 10, and tell me specifically what is stopping it being a 10 out of 10. I send those reports to Claude along with my own notes, with an instruction to take all feedback with a grain of salt and to push back on anything infeasible or not a priority.</p>
+<p>Feedback and iteration have been essential to driving the games to this point. I provide a lot of feedback myself, from playing the games, and after each round, most days, I ask three agents to play them: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. I instruct them to play the games, rate each one out of 10, and tell me specifically what is stopping it being a 10 out of 10 world-class game. I send those reports to Claude along with my own notes, with an instruction to take all feedback with a grain of salt and to push back on anything infeasible or not a priority.</p>
 
-<p>The structure has settled into Opus as the workhorse, Fable as the supervisor, the three agents as the critics, and me there for the human taste and judgment.</p>
+<p>The structure has settled into Opus as the workhorse, Fable as the supervisor, the three agents as the critics, and me there for hopefully a dose of human taste and judgment.</p>
 
 <h2>Making the games feel real</h2>
 
-<p>These models can build code quickly and build strong foundations, taking a lot of features to 70 or 80%. What is missing after that is the complex part: making a game immersive and enjoyable enough to sustain engagement. That is where the bulk of my time and my iterating on the project has gone.</p>
+<p>Using the AI has supercharged my capacity to build quickly and to get strong foundations in place, with the shells of the games there and a lot of features at 70 or 80%. What is missing after that is the more complex part of making a game immersive and enjoyable enough to sustain engagement. That is where the bulk of my time and continuous iteration on the project has gone.</p>
 
-<p>It was very easy to build a foundation, and we got there quick, to a working prototype. But many of the initial efforts still came across as blobs oscillating on the screen with a scoreline that moves. As I watch the games, I try to see whether I fully believe each player is mimicking human movement on a pitch. You often see a jerkiness, or a predictability, that is not as complex or free-flowing as a human being, and that is the kind of thing that would get me to stop playing.</p>
+<p>It is very easy to build working prototypes, and far less clear when the games have reached the point that they will sustain engagement. Many of the initial efforts still came across, and in some cases still come across, as blobs oscillating on the screen with a scoreline that moves. As I watch the games, I try to see whether I fully believe each player is mimicking human movement accurately on the pitch. You often see a jerkiness, or a predictability, that is not as complex or free-flowing as a human being.</p>
 
-<p>When hockey started out, for example, it looked like the same blobs as soccer and basketball transported onto an ice rink, with little else to differentiate it. I asked for sticks, which helped the player motion, and for the skaters to stop running back and forth on a loop and move with more degrees of freedom. There are still limitations. The players in transition tend to run through the centre of the ice, perhaps because that is the simplest thing to build, but it is the sort of thing the agents never rank highly and a human playing the game notices straight away. The same goes for the little details still missing: the puck coming off the boards at odd angles, big hits, and even fights, which are part of hockey culture too.</p>
+<p>When hockey started out, for example, it looked like the same blobs as soccer and basketball transported onto an ice rink, with little else to differentiate it. I asked for the players to be given sticks, which helped make the player motion seem more lifelike, and for the skaters to stop running back and forth on a predetermined loop and move with more degrees of freedom. Even so, there are still limitations. The players in transition tend to run through the centre of the ice, probably because that is the simplest thing for the AI to build, but it is also the sort of thing that looks unrealistic. The agents never flag it or rank it highly, and a human playing the game notices straight away. The same goes for the little details still missing: the puck coming off the boards at odd angles, big hits, even the occasional fight breaking out, which is part of hockey culture too.</p>
 
 <figure class="clip">
   <p class="clip-cap">Hockey as it currently plays: a power-play goal in the first period. Watch the skaters rather than the puck.</p>
@@ -86,19 +86,19 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
   </video>
 </figure>
 
-<p>Continuous feedback and iteration loops have been at the heart of building more realism into the games. Opus builds what I ask for, but it requires a lot of direction when it comes to making the gameplay realistic. The engine actually knows more about the sport than it shows you: icings, offsides and hits are all simulated in the statistics, you just cannot see them on the screen yet.</p>
+<p>Opus builds what I ask for, but it requires a lot of direction when it comes to making the gameplay realistic. The engine actually knows more about the sport than it shows you: icings, offsides and hits are all simulated in the statistics, you just cannot see them on the screen yet.</p>
 
-<p>While aiming to move as quickly as possible, these iteration cycles can be compute intensive and time intensive. Every change to the gameplay engine means re-running simulations across all seven sports, which can take hours, and then checking how close the results are to real games: scoring rates, how often a team gets shut out, how often a game runs away from one side. Move one variable to fix the skating and the rest can move with it, which means more testing again. There is a standing tension there, because the AI always wants to test more than I have the patience for.</p>
+<p>While aiming to move as quickly as possible, these iteration cycles can be compute intensive and time intensive. Every change to the gameplay engine means re-running simulations across all seven sports, which can take hours, and then checking how close the results are to real games: scoring rates, how often a team gets shut out, how often a game runs away from one side. Move one variable to fix the skating and the rest can move with it, which means more testing again. The AI always defaults to testing more than I have the patience for.</p>
 
-<p>Several times I have left it running overnight and come back to find it frozen and stuck. In fairness, once that was my laptop running out of battery, so that one is on me.</p>
+<p>Several times I have run into blockers where I left the AI running with instructions overnight and came back to find it frozen or stuck. In fairness, one time that was my laptop running out of battery, and a night&rsquo;s work lost, so that one is on me.</p>
 
-<h2>What has worked best</h2>
+<h2>What has worked best so far</h2>
 
 <h3>1. Give the builder an advisor</h3>
 
 <p>Opus is good at executing on specific tasks, but it can struggle with planning, with prioritizing the right things, and with coming up with suggestions of its own. It can also get stuck. I take comfort in knowing Fable is there to provide advice where needed. (In Claude Code you pick the advisor with <code>/advisor fable</code>, or set <code>advisorModel</code> once in your settings file.)</p>
 
-<p>Write into your project instructions when it has to ask. Mine names three moments: before committing to an approach, whenever the same failure comes back twice, and before declaring any piece of work done. Plus an escape hatch, which is that if it is still stuck after asking, it stops and tells me to switch the main model over to Fable.</p>
+<p>It is worth writing into your project instructions when the advisor&rsquo;s help should be sought out. Mine names three moments: before committing to an approach, whenever the same failure comes back twice, and before declaring any piece of work done. Plus an escape hatch, which is that if it is still stuck after asking, it stops and tells me to switch the main model over to Fable.</p>
 
 <h3>2. Triangulate across models</h3>
 
@@ -110,37 +110,37 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>In evaluating the feedback, I instruct Claude to look for agreement between the agents. When two or three of them surface the same bug, the same issue or the same feature priority, that is usually where to build next.</p>
 
-<p>That said, agreement is not always an indication that something needs changing, and it nearly caught me out. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, then wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test. They were both wrong. The NHL moved to an <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">84-game regular season</a> for 2026-27. Taking the advice would have broken what was already right. What stopped it was the builder checking the claim against the league&rsquo;s schedule and refusing. That is the value of Claude being able to push back.</p>
+<p>That said, agreement is not always an indication that something needs changing, and it nearly caught me out. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, then wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test. They were both wrong, and most likely because their training data predates the change: the NHL has since moved to an <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">84-game regular season</a>. Taking the advice would have broken what was already right. What stopped it was the builder checking the claim and refusing. That is the value of instructing Claude to push back against unwarranted feedback.</p>
 
-<h3>3. Tell the AIs to be more ambitious</h3>
+<h3>3. Instruct the AIs to be more ambitious</h3>
 
-<p>Opus usually gives me a plan that works. It does not always give me the fastest way to get there, or prioritize the things that are highest value.</p>
+<p>Opus is consistently able to create a plan that is relevant to the project. It does not always give me the fastest, most efficient way to make progress, or prioritize the things that are highest value.</p>
 
-<p>So when we are planning, I push it to be more ambitious, to find a faster and more efficient way of doing things. It is amazing how often I tell Claude to go back and be ambitious and it does exactly that, reworking the plan with the advisor&rsquo;s help into one that accomplishes far more.</p>
+<p>So when we are planning, and in my feedback, I continuously push it to be more ambitious, and to aim for a faster and more efficient way of doing things. It is amazing how often I tell Claude to go back and be ambitious and fit more building into a given timeline, and it does exactly that, reworking the plan with the advisor&rsquo;s help into one that accomplishes far more.</p>
 
 <p>Testing is where this pays most. Claude will run enormous suites that eat whole days and nights if you let it, and run redundant tests while I am making constant updates. Pushing it to be more efficient there buys back time that goes into building improvements instead.</p>
 
-<p>So do not blindly accept the plan you are handed. Always question whether more can be done, and the AI will often affirm that you are right.</p>
+<p>So do not blindly accept the plan you are handed. Always question whether more can be done, and when pushed, the AI will often affirm that it can.</p>
 
 <h3>4. Put your own taste and judgment where the models cannot reach</h3>
 
-<p>Opus and Fable are both good at executing a specific task. What is still missing is knowing what to prioritize. As a human being you work out quite quickly what you are actually paying attention to, and what keeps you playing.</p>
+<p>The testers are able to identify bugs and areas of improvement, and Opus and Fable collaborate to execute on specific tasks well. What is missing is the intuition around what is most important: not just what can be built, but what is most worth building. As a human being playing the games, you work out quite quickly what you are actually paying attention to, and what keeps you playing. I suspect my own instinct there is far closer to what a user would experience than theirs is.</p>
 
-<p>It is not that they miss things. Muse did spot that the soccer animation was running about seven attackers against five defenders instead of eleven a side. But it filed that under &ldquo;broken, in passing&rdquo;, in the same breath as two cap figures that disagreed between screens. They see what I see. They rank it differently, and they do not reach for the big picture unless you ask them to.</p>
+<p>It is not always that they miss things. Muse did spot that a soccer animation was showing about seven attackers against five defenders instead of eleven a side, but it simply filed that under &ldquo;broken, in passing&rdquo;, in the same breath as a tiny bug about two cap figures that disagreed between screens. They see what I see, but they rank it differently.</p>
 
-<p>A survey of the field, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes a version of the same point. It puts representative automated testing among the least established things AI currently does in making a game.</p>
+<p>A survey of the field, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes the same point from the outside: it puts automated testing that genuinely represents a player among the least established things AI can currently do in making a game.</p>
 
-<p>So I find it best to outsource the execution and stay in the loop, being very specific about what I want.</p>
+<p>So I find it best to outsource the execution and stay in the loop, being very specific about what I want. Deciding what matters most is where my own judgment is still worth the most to these games.</p>
 
 <h2>Upcoming plans</h2>
 
-<p><a href="https://ianbott1.github.io/coach/">The current versions of the games are here.</a> I would love any feedback, and one thing in particular: if you play a season, tell me where you wanted to stop.</p>
+<p><a href="https://ianbott1.github.io/coach/">The current versions of the games are here.</a> I would love any feedback, and in particular, if you play a season, tell me where you wanted to stop.</p>
 
-<p>And although there is much I still want to improve in the games, I know my own read will only go so far, because I am the only human who has played them until now. The combined effort of me plus the AI models has built a foundation. I do not believe we are at a point where someone would consistently get glued to them. The agents score the games anywhere from about 6 out of 10 at the hardest marker to 8.5 at the most generous, and I think the generous end is too generous. Call them 6/10 games in my book right now, with a long way to go to keep people coming back for a second season.</p>
+<p>The combined effort of me plus the AI models has built a foundation, although I do not believe we are at a point where someone would consistently get glued to the games. I am also still the only human who has played them, so my own read will only go so far. The agents score them anywhere from about 6 out of 10, with Grok Bot the hardest marker, to 8.5 at the most generous, which was Muse. I think the generous end is too generous. Call them 6/10 games in my book right now, with a long way to go to keep people coming back for a second season.</p>
 
-<p>So my next plan is to show these games to some people for feedback, and I may even have the agents take on some of the outreach to help me find testers. There are diminishing returns in relying on the AIs alone, certainly at their current capability. What comes next has to integrate a lot more signal about what actually sustains human engagement.</p>
+<p>My next plan is to show these games to some people for feedback, and I may even have the agents take on some of the outreach to help me find testers, and see how that goes. There are diminishing returns in relying on the AIs alone, certainly at their current capability. What comes next has to integrate a lot more signal about what actually sustains human engagement.</p>
 
-<p>That said, twelve months ago this would have been completely impossible for me, and given the pace of progress it is quite amazing that it is at this scale at all. I expect that a year from now these games will be much faster to build, with the models able to take on far more independently, and perhaps even picking up enough of that signal to make something like the current versions one-shottable. But for now I am excited to still be very much in the loop, and to keep improving them.</p>
+<p>That said, twelve months ago this would have been completely impossible for me to envisage creating on my own, so thank you to my AI collaborators. I expect a year from now these games will be much faster to build, with the models able to take on far more independently, and perhaps even picking up enough of that signal to make something like the current versions one-shottable. But for now I am excited to be very much in the loop, and to keep improving them.</p>
 
 </article>
 </body>
