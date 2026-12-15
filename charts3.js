@@ -150,9 +150,63 @@
     return nsvg(ly + 14, 'Win rate of each tactical option above the balanced setting, before and after the fix', inner);
   };
 
+  // Goals by one team in one game. Real: 2025-26 NHL regular season, 1,312 games (Hockey-Reference game log).
+  // Engine: ten simulated seasons on engine 54, 13,358 games, run 14 December 2026 via test/realism.js nhl 10.
+  const GOALS = [['0', 4.27, 6.18], ['1', 14.37, 14.50], ['2', 19.74, 19.01], ['3', 22.29, 20.41],
+    ['4', 18.48, 17.73], ['5', 11.59, 11.29], ['6', 6.06, 6.32], ['7', 2.21, 2.87],
+    ['8', 0.69, 1.03], ['9+', 0.30, 0.67]];
+
+  charts.goals = () => {
+    const x0 = 64, w = 660, y0 = 96, h = 210, hi = 24, bw = w / GOALS.length, bar = 19;
+    const Y = v => y0 + h - v / hi * h;
+    let inner = head('The average is right to a hundredth of a goal. The extremes are not.',
+      'Goals by one team in one game: the real NHL season against ten simulated ones.');
+    for (let v = 0; v <= 20; v += 5) {
+      inner += `<line x1="${x0}" x2="${x0 + w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`;
+      inner += T(x0 - 10, Y(v) + 4, v + '%', { cls: 't2', size: 11, anchor: 'end' });
+    }
+    GOALS.forEach((g, i) => {
+      const cx = x0 + i * bw + bw / 2;
+      [[g[1], INK, 'the NHL'], [g[2], BLUE, 'the engine']].forEach((d, k) => {
+        const bx = cx - bar - 1 + k * (bar + 2);
+        inner += `<rect x="${bx}" y="${Y(d[0])}" width="${bar}" height="${y0 + h - Y(d[0])}" fill="${d[1]}"><title>${esc(g[0])} goals: ${d[0]}% of team-games in ${esc(d[2])}</title></rect>`;
+      });
+      inner += T(cx, y0 + h + 18, g[0], { cls: 't2', size: 12, anchor: 'middle' });
+    });
+    inner += T(x0 + w / 2, y0 + h + 40, 'Goals scored by one team in one game', { cls: 't2', size: 12, anchor: 'middle' });
+    const ly = y0 + h + 66;
+    inner += `<rect x="${x0}" y="${ly - 10}" width="13" height="13" fill="${INK}"/>` + T(x0 + 21, ly + 1, 'NHL, 2025-26 regular season', { cls: 't2', size: 12 });
+    inner += `<rect x="${x0 + 240}" y="${ly - 10}" width="13" height="13" fill="${BLUE}"/>` + T(x0 + 261, ly + 1, 'The engine, ten seasons', { cls: 't2', size: 12 });
+    return svg(760, ly + 22, 'Distribution of goals per team per game, the real NHL against the engine', inner);
+  };
+  N.goals = () => {
+    const x0 = 42, w = NW - x0 - 16, h = 150, hi = 24, bw = w / GOALS.length, bar = 9;
+    const [hd, yh] = nhead('The average is right to a hundredth of a goal. The extremes are not.',
+      'Goals by one team in one game: the real NHL season against ten simulated ones.');
+    const y0 = yh + 8, Y = v => y0 + h - v / hi * h;
+    let inner = hd;
+    for (let v = 0; v <= 20; v += 10) {
+      inner += `<line x1="${x0}" x2="${x0 + w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`;
+      inner += T(x0 - 6, Y(v) + 4, v + '%', { cls: 't2', size: 10, anchor: 'end' });
+    }
+    GOALS.forEach((g, i) => {
+      const cx = x0 + i * bw + bw / 2;
+      [[g[1], INK], [g[2], BLUE]].forEach((d, k) => {
+        const bx = cx - bar - 0.5 + k * (bar + 1);
+        inner += `<rect x="${bx}" y="${Y(d[0])}" width="${bar}" height="${y0 + h - Y(d[0])}" fill="${d[1]}"/>`;
+      });
+      inner += T(cx, y0 + h + 14, g[0], { cls: 't2', size: 10, anchor: 'middle' });
+    });
+    const ly = y0 + h + 36;
+    inner += `<rect x="${x0}" y="${ly - 9}" width="11" height="11" fill="${INK}"/>` + T(x0 + 17, ly, 'NHL 2025-26', { cls: 't2', size: 11 });
+    inner += `<rect x="${x0 + 130}" y="${ly - 9}" width="11" height="11" fill="${BLUE}"/>` + T(x0 + 147, ly, 'The engine', { cls: 't2', size: 11 });
+    return nsvg(ly + 16, 'Distribution of goals per team per game, the real NHL against the engine', inner);
+  };
+
   const notes = {
     kinds: 'One round, so read it as where each agent spent its attention that week, not as a fixed trait. The sorting into kinds is mine.',
     ratings: 'Out of 10, 4 December 2026. Each tester scores on its own rubric, so the gap between testers is mostly method. Read the spread within a row.',
+    goals: 'The NHL bars are the 1,312 games of the 2025-26 regular season, from the Hockey-Reference game log. The engine bars are ten simulated seasons, 13,358 games, run on 14 December 2026. Both count the goals one team scored in one game, so every game contributes twice. The means are 3.13 and 3.14.',
     tactics: 'Re-run for this post on 14 December 2026: test/tac-fair.js against the build as it stood before the recalibration (engine 51) and against today’s (engine 54), four seeds and 2,400 games a cell. The balanced setting itself won 50.5% then and 49.5% now, so each dot is measured against its own run.'
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {

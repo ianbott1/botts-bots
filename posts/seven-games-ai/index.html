@@ -85,7 +85,15 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <p>Plenty is still missing. Hockey already simulates icings, offsides and hits, and an icing correctly sends the draw back into the defensive zone. You just can&rsquo;t see any of it. There is no drawn faceoff, no hit you watch land on the boards, no fight. The game knows more about the sport than the screen shows, and that is the gap I keep running into. The movement still is not always clearly natural, and it is not 100%. There is a ways to go.</p>
 
-<p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
+<p>It is worth being concrete about what the engine does know, because the gap is not everywhere. I ran ten simulated seasons for this post, 13,358 games, and set the scorelines against the 1,312 games of the real 2025-26 NHL season. The engine averages 3.14 goals a side against the league&rsquo;s 3.13, and the shape of the distribution sits close to it all the way across.</p>
+
+      <figure class="chart" data-chart="goals"></figure>
+
+      <p>Where it goes wrong is the ends. The engine throws about 45% more shutouts than the league and 43% more games of seven goals or more, and at nine and above it is more than double. It is a shade more dramatic than hockey.</p>
+
+      <p>Instinct raised that tail on 4 December, off ten games of ten goals or more in the eighty-three it had played. Eighty-three games cannot tell a real fault from a run of luck, and the mean it also queried turned out to be fine. But it was pointing at something: over 13,358 games the engine runs ten-goal games at 10.4% against the league&rsquo;s 7.1%. Narrow the tail, leave the mean alone. That is the kind of note a tester is good for, and it is also why I had to go and measure it myself before I believed it.</p>
+
+      <p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
 
 <h2>1. Give the builder an advisor</h2>
 
@@ -141,6 +149,6 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 </article>
 
-<script src="../../charts3.js?v=10"></script>
+<script src="../../charts3.js?v=11"></script>
 </body>
 </html>
