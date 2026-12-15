@@ -99,9 +99,61 @@
     return nsvg(ly + 14, 'Scores out of 10 from three agents on the same build', inner);
   };
 
+  // Re-run on 14 December 2026: test/tac-fair.js against the pre-recalibration build (engine 51) and today's
+  // (engine 54), four seeds and 2,400 games a cell. Values are win % above that run's own balanced setting.
+  const TAC = [['Slow the pace', 0.9, 1.3], ['Run', 2.6, 0.7], ['Work the paint', 1.2, 1.0],
+    ['Shoot threes', 2.1, 0.9], ['Pack the paint', 3.6, -1.3], ['Press', 2.1, 1.7], ['All six at once', 6.6, 0.9]];
+
+  charts.tactics = () => {
+    const x0 = 190, w = 500, lo = -2, hi = 7, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 34, y0 = 108;
+    let inner = head('Every tactical option was a free win, and setting all six paid most',
+      'Pro basketball: win rate above the balanced setting, at even strength.');
+    for (let v = -2; v <= 7; v++) {
+      const zero = v === 0;
+      inner += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 16}" y2="${y0 + TAC.length * rh - 10}" stroke="${zero ? MUTED : 'var(--rule)'}"${zero ? ' stroke-width="1.4"' : ''}/>`;
+      inner += T(X(v), y0 - 22, v > 0 ? '+' + v : v, { cls: 't2', size: 11, anchor: 'middle' });
+    }
+    TAC.forEach((r, i) => {
+      const y = y0 + i * rh, big = i === TAC.length - 1;
+      if (big) inner += `<line x1="10" x2="750" y1="${y - 17}" y2="${y - 17}" stroke="var(--rule)"/>`;
+      inner += T(x0 - 16, y + 4, r[0], { anchor: 'end', cls: big ? 't1' : 't2', weight: big ? 600 : null });
+      inner += `<line x1="${X(r[1])}" x2="${X(r[2])}" y1="${y}" y2="${y}" stroke="${MUTED}" stroke-width="2"/>`;
+      inner += `<circle cx="${X(r[1])}" cy="${y}" r="6.5" fill="${INK}"><title>${esc(r[0])}: ${r[1] > 0 ? '+' : ''}${r[1]} points before the fix</title></circle>`;
+      inner += `<circle cx="${X(r[2])}" cy="${y}" r="6.5" fill="${BLUE}"><title>${esc(r[0])}: ${r[2] > 0 ? '+' : ''}${r[2]} points after</title></circle>`;
+      if (big) {
+        inner += T(X(r[1]), y - 13, '+' + r[1], { size: 11.5, weight: 600, anchor: 'middle' });
+        inner += T(X(r[2]), y - 13, '+' + r[2], { size: 11.5, weight: 600, anchor: 'middle', fill: BLUE });
+      }
+    });
+    const ly = y0 + TAC.length * rh + 16;
+    inner += `<circle cx="${x0 + 6}" cy="${ly}" r="6" fill="${INK}"/>` + T(x0 + 20, ly + 4, 'Before the fix', { cls: 't2', size: 12 });
+    inner += `<circle cx="${x0 + 176}" cy="${ly}" r="6" fill="${BLUE}"/>` + T(x0 + 190, ly + 4, 'After', { cls: 't2', size: 12 });
+    return svg(760, ly + 26, 'Win rate of each tactical option above the balanced setting, before and after the fix', inner);
+  };
+  N.tactics = () => {
+    const x0 = 128, w = NW - x0 - 30, lo = -2, hi = 7, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 27;
+    const [hd, y0] = nhead('Every tactical option was a free win, and setting all six paid most',
+      'Pro basketball: win rate above the balanced setting, at even strength.');
+    let inner = hd;
+    inner += `<line x1="${X(0)}" x2="${X(0)}" y1="${y0}" y2="${y0 + TAC.length * rh + 4}" stroke="${MUTED}"/>`;
+    TAC.forEach((r, i) => {
+      const y = y0 + i * rh + 14, big = i === TAC.length - 1;
+      inner += T(x0 - 8, y + 4, r[0], { anchor: 'end', cls: 't2', size: 11, weight: big ? 600 : null });
+      inner += `<line x1="${X(r[1])}" x2="${X(r[2])}" y1="${y}" y2="${y}" stroke="${MUTED}" stroke-width="2"/>`;
+      inner += `<circle cx="${X(r[1])}" cy="${y}" r="5.5" fill="${INK}"/>`;
+      inner += `<circle cx="${X(r[2])}" cy="${y}" r="5.5" fill="${BLUE}"/>`;
+    });
+    let ly = y0 + TAC.length * rh + 34, lx = 8;
+    [['Before the fix', INK], ['After', BLUE]].forEach(([k, c]) => {
+      inner += `<circle cx="${lx + 5}" cy="${ly}" r="5.5" fill="${c}"/>` + T(lx + 15, ly + 4, k, { cls: 't2', size: 11 }); lx += 128;
+    });
+    return nsvg(ly + 14, 'Win rate of each tactical option above the balanced setting, before and after the fix', inner);
+  };
+
   const notes = {
     kinds: 'One round, so read it as where each agent spent its attention that week, not as a fixed trait. The sorting into kinds is mine.',
-    ratings: 'Out of 10, 4 December 2026. Each tester scores on its own rubric, so the gap between testers is mostly method. Read the spread within a row.'
+    ratings: 'Out of 10, 4 December 2026. Each tester scores on its own rubric, so the gap between testers is mostly method. Read the spread within a row.',
+    tactics: 'Re-run for this post on 14 December 2026: test/tac-fair.js against the build as it stood before the recalibration (engine 51) and against today’s (engine 54), four seeds and 2,400 games a cell. The balanced setting itself won 50.5% then and 49.5% now, so each dot is measured against its own run.'
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
     const k = f.dataset.chart; if (!charts[k]) return;

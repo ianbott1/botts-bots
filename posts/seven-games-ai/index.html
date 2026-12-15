@@ -89,7 +89,11 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <h2>1. Give the builder an advisor</h2>
 
-<p>This morning the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out that every cell of it was a single seeded sample. At 2,400 games the standard error on a 50% rate is about a percentage point, so the baseline sat three points high and everything looked level with it. Re-run over four seeds a cell, the picture inverted: with no tactic set the engine won 49.2% at even strength, while nearly every option I had written sat at 52 to 53, in both directions of every axis. Set them all at once and it was seven percentage points. In this test they were not a trade-off at all but a flat buff, and a passing test had been hiding it.</p>
+<p>This morning the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out that every cell of it was a single seeded sample. At 2,400 games the standard error on a 50% rate is about a percentage point, so a cell could sit well off the truth and still look level with the ones beside it.</p>
+
+      <p>Running it over four seeds a cell changed the answer. I ran it again for this post, the same test against the build as it stood before the fix: every one of the six options beat the balanced setting, in both directions of all three axes, and setting all six at once was worth six and a half points. That is not a trade-off, it is a flat buff, and a passing test had been hiding it.</p>
+
+      <figure class="chart" data-chart="tactics"></figure>
 
 <p>A failing check is a claim about the check as much as about the code, and so is a passing one. A model that has just built something is the worst available judge of whether it works, because it grades against what it meant to build.</p>
 
@@ -97,11 +101,7 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 <p>Three testers is not three times one tester, and the useful part is not the second brand name. It is that each one can be sent to do a different job.</p>
 
-<p>On 4 December all three reviewed the same build and scored the seven games.</p>
-
-<figure class="chart" data-chart="ratings"></figure>
-
-<p>Those scores are not comparable across testers, because each marks on its own rubric. What is comparable is what each one went looking for. Six days later the three of them reviewed a later build, four releases on, with all seven games changed since. Muse started seven fresh careers against a thirty-minute deadline and came back with what a brand new player sees. Instinct took one club deep into a season and was the only one that watched a European night. Grok Bot read the source rather than playing, and described my own implementation back to me correctly, which confirms the code says what I think it says and not that a player can find it.</p>
+<p>On 4 December all three reviewed the same build and scored the seven games out of 10. Those scores are not comparable across testers, because each marks on its own rubric. What is comparable is what each one went looking for. Six days later the three of them reviewed a later build, four releases on, with all seven games changed since. Muse started seven fresh careers against a thirty-minute deadline and came back with what a brand new player sees. Instinct took one club deep into a season and was the only one that watched a European night. Grok Bot read the source rather than playing, and described my own implementation back to me correctly, which confirms the code says what I think it says and not that a player can find it.</p>
 
 <p>So assign the jobs rather than the models: one fresh career, one late-season save, one read of the source. Then judge each report by what that tester was actually in a position to see.</p>
 
@@ -141,6 +141,6 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 
 </article>
 
-<script src="../../charts3.js?v=9"></script>
+<script src="../../charts3.js?v=10"></script>
 </body>
 </html>
