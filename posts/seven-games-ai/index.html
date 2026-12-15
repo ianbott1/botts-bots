@@ -74,7 +74,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>It was very easy to build a foundation, and we got there quick, to a working prototype. But ultimately that is still blobs oscillating on the screen with a scoreline that moves. As I watch the games, I try to see whether I fully believe each player is mimicking human movement on a pitch. You often see a jerkiness, or a predictability, that is not as complex or free-flowing as a human being, and that is the kind of thing that would get me to stop playing.</p>
 
-<p>When hockey started out, for example, it looked like the same blobs as soccer and basketball transported onto an ice rink. I asked for sticks, which helped the player motion, and for the skaters to stop running back and forth on a loop and move with more degrees of freedom. There are still limitations. They tend to run through the centre. That is the sort of thing the agents do not raise and a human playing the game notices straight away, and the same goes for the little details still missing: the puck coming off the boards at odd angles, big hits, and even fights, which are part of hockey culture too.</p>
+<p>When hockey started out, for example, it looked like the same blobs as soccer and basketball transported onto an ice rink. I asked for sticks, which helped the player motion, and for the skaters to stop running back and forth on a loop and move with more degrees of freedom. There are still limitations. They tend to run through the centre. That is the sort of thing the agents never rank highly and a human playing the game notices straight away, and the same goes for the little details still missing: the puck coming off the boards at odd angles, big hits, and even fights, which are part of hockey culture too.</p>
 
 <figure class="clip">
   <p class="clip-cap">Hockey as it currently plays: a power-play goal in the first period. Watch the skaters rather than the puck.</p>
@@ -86,7 +86,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>All of that came out of feedback and iteration. Opus builds what I ask for, but it has never once proposed the skating work itself. The engine actually knows more about the sport than it shows you: icings, offsides and hits are all simulated, you just cannot see them on screen yet.</p>
 
-<p>Getting from a foundation to gameplay that actually sustains your engagement is the intensive part, and it can be compute intensive. Every change to the gameplay engine means re-running simulations across all seven sports, which can take hours, and then checking the results still match reality: scoring rates, how often a team gets shut out, how often a game runs away from one side, all of it holding at once. Move one variable to fix the skating and the rest can move with it, which means more testing again. There is a standing tension there, because the AI always wants to test more than I have the patience for.</p>
+<p>The hard part is making a game you would actually keep playing, and that is where the compute goes. Every change to the gameplay engine means re-running simulations across all seven sports, which can take hours, and then checking how close the results are to real games: scoring rates, how often a team gets shut out, how often a game runs away from one side. Move one variable to fix the skating and the rest can move with it, which means more testing again. There is a standing tension there, because the AI always wants to test more than I have the patience for.</p>
 
 <p>Several times I have left it running overnight and come back to find it frozen and stuck. Once that was my laptop running out of battery, so that one is on me. But the delays are the frustrating part.</p>
 
@@ -126,7 +126,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>Opus and Fable are both good at executing a specific task. What is still missing is knowing what to prioritize. As a human being you work out quite quickly what you are actually paying attention to, and what sustains your engagement. I kept watching the skating. None of the agents put it in their top three.</p>
 
-<p>It is not that they miss things. Muse did notice the soccer animation was running about seven attackers against five defenders instead of eleven a side, and on the facts it was sharper than I was. But it filed that as presentation, one item among seventy, scored next to a mislabelled column heading. They see what I see. They rank it differently, and they do not reach for the big picture unless you ask them to.</p>
+<p>It is not that they miss things. Muse did notice the soccer animation was running about seven attackers against five defenders instead of eleven a side, and on the facts it was sharper than I was. But it filed that under &ldquo;broken, in passing&rdquo;, in the same breath as two cap figures that disagreed between screens. They see what I see. They rank it differently, and they do not reach for the big picture unless you ask them to.</p>
 
 <p>A survey of the field, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes a version of the same point. It puts representative automated testing among the least established things AI currently does in making a game.</p>
 
