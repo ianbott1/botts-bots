@@ -64,7 +64,7 @@
 
   charts.ratings = () => {
     const x0 = 160, w = 520, lo = 5.5, hi = 9, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 34, y0 = 108;
-    let inner = head('The same seven games, scored by three agents in the same week',
+    let inner = head('The same seven games, three testers, three different pictures',
       'Out of 10, from the reports of 4 December 2026, all on the round 136 build.');
     for (let v = 6; v <= 9; v++) {
       inner += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 16}" y2="${y0 + RATE.length * rh - 12}" stroke="var(--rule)"/>`;
@@ -86,7 +86,7 @@
   };
   N.ratings = () => {
     const x0 = 118, w = NW - x0 - 54, lo = 5.5, hi = 9, X = v => x0 + (v - lo) / (hi - lo) * w, rh = 26;
-    const [hd, y0] = nhead('The same seven games, scored by three agents in the same week', 'Out of 10, from the reports of 4 December 2026.');
+    const [hd, y0] = nhead('The same seven games, three testers, three different pictures', 'Out of 10, from the reports of 4 December 2026.');
     let inner = hd;
     RATE.forEach((r, i) => {
       const y = y0 + i * rh + 8, vals = [r[1], r[2], r[3]];
@@ -101,7 +101,7 @@
 
   const notes = {
     kinds: 'One round, so read it as where each agent spent its attention that week, not as a fixed trait. The sorting into kinds is mine.',
-    ratings: 'Each tester uses its own rubric, so a 6 from one is not a 6 from another. Read the spread within a row, not across testers.'
+    ratings: 'Out of 10, 4 December 2026. Each tester scores on its own rubric, so the gap between testers is mostly method. Read the spread within a row.'
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
     const k = f.dataset.chart; if (!charts[k]) return;

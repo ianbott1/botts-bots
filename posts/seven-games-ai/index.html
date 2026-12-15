@@ -41,98 +41,97 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 </div>
 
 <article>
-<p class="lede">I&rsquo;ve lost more hours to Championship Manager and Football Manager than I&rsquo;d care to total up.</p>
+<p class="lede">As a teenager I lost a ridiculous number of hours to Championship Manager and Football Manager, and to Backyard Baseball before that.</p>
 
-<p>Not to the matches. To the squad list and the transfer budget, to decisions whose consequences arrive three months later. Those games aren&rsquo;t really about football. They&rsquo;re about being responsible for something over a long stretch of time.</p>
+<p>What I liked was being in charge of a team. Not the arcade version of a sport, the simulation of one, where you pick the squad and the plan and then live with it for a season.</p>
 
-<p>There&rsquo;s been a lot of hype this year about AI building games, and most of it is earned. What gets shared is always a snapshot though: a scene, a mechanic, thirty impressive seconds that nobody has to live inside. I wanted the opposite. A game you&rsquo;d still be playing in week nine of a season, with a squad, a budget, injuries, a draft, a board that judges you, and a match you can sit and watch.</p>
+<p>There has been a lot of hype this year about AI building games, much of it earned. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. <!-- GAP: Ian's paper citation goes here --> What I kept noticing is that the impressive examples are short. A scene, a mechanic, a minute of something. I wanted to find out whether the same tools could build a game with a season in it, so in late August I started, and four months later there are seven of them.</p>
 
-<p>So over the last four months I built one with Claude, and then I built six more.</p>
+<h2>What they are</h2>
 
-<h2>Seven sports, one engine, playable now</h2>
-
-<p>Pro football, college football, pro basketball, college basketball, hockey, soccer and baseball, all sharing <a href="https://ianbott1.github.io/coach/">one engine</a>. No sign-up, no install. You take a club, set a plan before each game, watch the match or skip it, run the draft and free agency, and try to finish the season still employed.</p>
+<p>Pro football, college football, pro basketball, college basketball, hockey, soccer and baseball, all running on <a href="https://ianbott1.github.io/coach/">one engine</a>. You take a club, set a plan before each game, watch the match or skip it, run the draft and free agency, and try to finish the season still employed.</p>
 
 <figure class="shot">
   <img src="rink.jpg" alt="A hockey match in progress: named players on the ice, a goal just scored, the run of play listed underneath.">
-  <figcaption>Second period, Boston one up. You can speed the match up, pause it, or skip ahead to the next decision.</figcaption>
 </figure>
 
-<h2>They&rsquo;re working games, and the scores barely move</h2>
+<h2>The setup: one model builds, one advises, three test</h2>
 
-<p>Three AI agents play them and score them: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Each one starts a career, plays matches, runs a season, and writes up what&rsquo;s stopping each game being a 10.</p>
+<p>Claude Opus 5 does the building. It holds the whole codebase in a single change, which matters when one engine serves seven sports and a fix to hockey can quietly alter baseball.</p>
 
-<figure class="chart" data-chart="ratings"></figure>
+<p>A second model, Claude Fable, is wired in as an advisor. It has to be consulted before the builder commits to an approach, whenever the same failure comes back twice, and before anything is declared done. It doesn&rsquo;t write code. It reads the plan and says whether the plan is kidding itself. I use the sharper model this way rather than as the builder for a boring reason: usage limits. Building burns the allowance far faster than advising does, so the stronger model goes where the judgement is needed.</p>
 
-<p>My own number is a 6, and I think that&rsquo;s the fair one. It&rsquo;s a real game: seasons that run, a match you can watch, a draft that works, numbers that mostly tie out. What it isn&rsquo;t yet is a game anyone would lose an evening to.</p>
+<p>Then three agents play the games and write up what is stopping each one being a 10: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Three rather than one, because I wanted to see whether they would find the same things. They don&rsquo;t, and that turned out to be the point.</p>
 
-<p>Worth saying plainly, because it shapes everything below: every score in this post was given by a machine. Four months, seven games, three testers, and the only human who has played them is me.</p>
+<h2>Four months on hockey&rsquo;s movement, and it&rsquo;s still not right</h2>
 
-<p>The uncomfortable part is what happens when you fix things. Instinct scored the seven games on 3 December and again on 4 December, and its average both times was 7.4. Grok Bot, the one tester marking against a fixed rubric, re-scored two games and both had fallen two points out of fifty. Instinct&rsquo;s own report says not to read small moves as progress or regression, and it&rsquo;s right. But after a stretch of work that touched almost everything, nobody is telling me the games got better.</p>
+<p>The work I did not expect to dominate the project is making the sport look like the sport.</p>
 
-<h2>Two of the three agreed on a change that would have made the game worse</h2>
+<p>Early on, hockey had no sticks. The players were shapes moving on a rink, which meant hockey looked like basketball looked like soccer, and the whole point of seven games is that they are seven games. Sticks went in on 1 December, held toward the puck, with the blade on it when a player has it.</p>
 
-<p>Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it &ldquo;the single highest-impact factual fix in the suite&rdquo;. Grok Bot asked for the same cut in two separate rounds, and put &ldquo;Hockey&rsquo;s season totals 82&rdquo; in its next report as a pass/fail check.</p>
-
-<p>They were both wrong. The NHL moved to an 84-game regular season for 2026-27 under the new CBA, which is <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">exactly what the schedule says</a>, and it&rsquo;s why the game was built that way. Muse&rsquo;s own supporting arithmetic only works for an 84-game season. Taking the advice would have broken the one thing that was already right, and I&rsquo;d have had a passing test to prove it.</p>
-
-<p>What saved it wasn&rsquo;t me. Claude checked the claim against the league&rsquo;s schedule and the line in the code that set it deliberately, and refused. Two confident reports agreeing is not evidence. Somebody has to go and look.</p>
-
-<p>Here&rsquo;s the thing though. That one was easy, because there was somewhere to look it up. The harder question had no schedule to check against.</p>
-
-<h2>Three agents, the same games, three different kinds of finding</h2>
-
-<p>In one round in early December the three of them filed 71 findings between them. I sorted each into a single kind, and what each one spent its attention on separates cleanly.</p>
-
-<figure class="chart" data-chart="kinds"></figure>
-
-<p><strong>Grok Bot swept.</strong> It opened everything, including the screens you only reach once a season, and it was effectively the only one finding pages that simply didn&rsquo;t work: eight of them, against one for Muse and none at all for Instinct. Every postseason game page in every sport was broken, which is the sort of thing you only discover by clicking the row.</p>
-
-<p><strong>Muse checked the sport against the real sport.</strong> Nearly two thirds of its findings that round were numbers that disagreed with each other, or behaviour wrong for the game being simulated: blowout variance too wild, home-win targets no rebuilding side could reach, a box score that didn&rsquo;t match the live panel above it.</p>
-
-<p><strong>Instinct went at it like a season.</strong> Half its list was about what makes a season dull rather than broken, and under a third of its findings were bugs of any kind. The offseason plan it was handed left seven million dollars unspent and signed nobody.</p>
-
-<p>That&rsquo;s one round, and all three do more than their share of it suggests. But it is the argument for running testers that work differently, because three copies of one method would have handed me three copies of one list. In a later round Grok Bot read the source instead of playing, and found no broken screens at all. You can&rsquo;t find a dead screen by reading about it.</p>
-
-<h2>Giving the builder an advisor changed more than any other setup choice</h2>
-
-<p>Claude Opus does the building. A second model, Claude Fable, is wired in as an advisor it has to consult before committing to an approach, whenever the same failure comes back twice, and before declaring anything done. It doesn&rsquo;t write code. It reads the plan and says whether the plan is kidding itself.</p>
-
-<p>This morning it caught the kind of thing I&rsquo;d never have found. A test was telling me the basketball tactics were balanced. The advisor read it and pointed out the test was measuring a single sample per option, so the noise was bigger than the effect it was looking for. Run it properly and the picture inverted: almost every tactical option was quietly handing the player two or three extra percentage points, in both directions. Not a trade-off at all. A passing test had been hiding it.</p>
-
-<p>That&rsquo;s the rule I&rsquo;d carry to any project. A failing check is a claim about the check too, and so is a passing one. A model that has just built something is the worst available judge of whether it works, because it grades against what it meant to build.</p>
-
-<p>So why not build with Fable, if it&rsquo;s the sharper reviewer? Usage limits. The allowance goes in a hurry and building burns far more of it than advising does. The stronger model goes where the judgement is needed.</p>
-
-<h2>Be ambitious in your directions</h2>
-
-<p>The plans I got back were consistently less ambitious than what the model could actually do. Not wrong, just small. On 9 December, at twenty past eleven at night, I pushed back on one and asked for the bigger version. Forty-nine minutes later European nights had gone from a fixture on a list to matches you could sit and watch. The capability was there the whole time.</p>
-
-<h2>The agents can see what&rsquo;s wrong. They can&rsquo;t tell me what matters</h2>
-
-<p>The thing that bothers me most about these games is that I don&rsquo;t believe the players are people.</p>
+<p>Before that the skaters had another problem: they kept going round in the same circle. The engine was moving them on a loop around their assigned spots, which reads as motion for about four seconds and then reads as a screensaver. That came out the same week. They now move between points of their own at hockey&rsquo;s pace, the wingers and the defence out toward the boards, and a motion test checks there is no repeating loop.</p>
 
 <figure class="clip">
-  <p class="clip-cap">Watch the players rather than the puck.</p>
+  <p class="clip-cap">Hockey as it currently plays. Watch the skaters rather than the puck.</p>
   <video src="hockey-clip.webm" poster="rink.jpg" controls autoplay loop muted playsinline></video>
 </figure>
 
-<p>They&rsquo;re discs. They slide into position, resolve a play, and reset. Nothing in the movement suggests bodies with momentum and bad angles.</p>
+<p>Then transitions. Deep in its own end a side used to just stand back at centre ice, so there was no sense of a breakout against a forecheck. Now one side breaks out while the other forechecks, and the shapes follow the puck over its last 1.6 seconds rather than 0.72, turning on a change of possession the way skaters turn. That one is better and still wrong: the transitions route through centre ice more than they should.</p>
 
-<p>Muse saw this too. In its 10 December report it described hockey as &ldquo;dots on a rink&rdquo;, watched &ldquo;dots drift across the field&rdquo; in football, and noticed the soccer animation was running roughly seven attackers against five defenders rather than eleven a side. On the factual version of the complaint it was sharper than I was.</p>
+<p>None of this is cheap. Every change to the gameplay engine means re-running the simulation tests across seven sports, and that can take hours. The engine has gone through 31 versions since 24 November to get here.</p>
 
-<p>But in that round it filed all of it as presentation, one item among seventy, scored alongside a mislabelled column heading. I think it&rsquo;s the thing that decides whether anyone believes the game at all. We were looking at the same screen and disagreeing about what it was worth.</p>
+<p>And there is a long way to go. Hockey already simulates icings, offsides and hits at roughly NHL rates, about four, three and a half, and twenty-two a game, and an icing correctly sends the draw back into the defensive zone. You just can&rsquo;t see any of it. There is no drawn faceoff, no hit you watch land on the boards, no fight. The game knows more about the sport than the screen shows, which is the gap I keep running into. Natural movement is still not always clear and it is still not 100%. There is a ways to go.</p>
 
-<p>That&rsquo;s the gap, and it&rsquo;s the one that hasn&rsquo;t closed. The 84-game question had a schedule I could check. There is no schedule for which of seventy true findings will make somebody want another season. Generating the work got cheap this year. Deciding what the work should be did not, and four months in I&rsquo;ve spent most of my time as an editor of agents rather than a builder of games.</p>
+<p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
 
-<p>Which is also the obvious hole in how I&rsquo;ve been working. I built a testing loop entirely out of agents, and it has been good at everything except the question I most need answered. No model is going to tell me whether somebody wants to play tomorrow. So the next thing isn&rsquo;t another round of findings. It&rsquo;s getting these in front of actual people and watching where they put the game down.</p>
+<h2>1. Give the builder an advisor</h2>
 
-<p>Four months ago I couldn&rsquo;t have made any of this. There are now seven working games on the internet that anyone can play for free, which I still find slightly amazing. They&rsquo;re also a 6, and the loop that got them there has run out of road. The first part was the easy part.</p>
+<p>This was the single highest-leverage setup choice, and it is the one I would carry to any project.</p>
 
-<p><a href="https://ianbott1.github.io/coach/">Play them here.</a> Play until you want to stop, then tell me what made you stop. That&rsquo;s the one finding I can&rsquo;t generate.</p>
+<p>This morning the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out it was taking a single sample per option, so the noise in it was larger than the effect it was trying to measure. Run properly, the picture inverted: almost every option was quietly handing the player two or three extra percentage points. Not a trade-off at all. A passing test had been hiding it.</p>
+
+<p>A failing check is a claim about the check as much as about the code, and so is a passing one. A model that has just built something is the worst available judge of whether it works, because it grades against what it meant to build.</p>
+
+<h2>2. Get feedback from more than one model</h2>
+
+<p>On 10 December the three agents reviewed the same build. Muse gave it a 6, Instinct gave it an 8, and Grok Bot didn&rsquo;t play it at all, reading the source instead and recycling its score from the round before.</p>
+
+<p>That spread is about method, not quality. Muse started seven new careers against a thirty-minute deadline, so it is the only one that reports what a brand new player sees. Instinct took one club deep into a season, so it is the only one that watched a European night. Grok Bot read the code and described my implementation back to me correctly, which confirms the code says what I think it says, not that a player can find it.</p>
+
+<figure class="chart" data-chart="ratings"></figure>
+
+<p>One tester would have given me one of those three views and I would have mistaken it for the whole picture.</p>
+
+<p>But variety is not a vote, and this is the trap. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, and wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test.</p>
+
+<p>They were both wrong. The NHL moved to an 84-game regular season for 2026-27 under the new CBA, which is <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">what the schedule actually says</a>, and it is why the game was built that way. Taking the advice would have broken the one thing that was already right, and left me with a passing test to prove it. What stopped it was the builder checking the claim against the league&rsquo;s schedule and refusing. Two confident reports agreeing is not evidence.</p>
+
+<h2>3. Be ambitious in your directions</h2>
+
+<p>The plans I got back were consistently less ambitious than what the model could actually do. Not wrong, just small.</p>
+
+<p>On 9 December, at twenty past eleven at night, I pushed back on one and asked for the bigger version instead. Forty-nine minutes later European nights had gone from scorelines that appeared between weeks to matches you can sit and watch, played by the same engine as a league game, with the same highlights and the same box score. The capability was there the whole time. I had been asking for too little.</p>
+
+<h2>4. Put your own judgment where the models can&rsquo;t reach</h2>
+
+<p>Initial progress is fast. A working season simulator in a few weeks is genuinely easy now in a way it was not a year ago. What is not fast is the part after that, and almost all of it is taste and judgment.</p>
+
+<p>The movement work is the clearest case. The agents are not blind to it. In its 10 December report Muse described hockey as dots on a rink, watched dots drift across the football field, and noticed the soccer animation was running about seven attackers against five defenders instead of eleven a side. On the factual version of the complaint it was sharper than I was.</p>
+
+<p>But it filed all of that as presentation, one item among seventy, scored next to a mislabelled column heading. I think it is closer to the thing that decides whether anyone believes the game at all. We were looking at the same screen and disagreeing about what it was worth, and no report was going to settle that for me. The sticks, the circling, the breakouts: all of that came from me watching the rink and deciding it looked wrong, not from a finding.</p>
+
+<p>That is where the time goes now. Generating the work got cheap this year. Deciding which of seventy true findings actually matters did not.</p>
+
+<h2>What I would do differently</h2>
+
+<p>The obvious hole is that no human has played these except me. I built a whole testing loop out of agents and it has been good at nearly everything except the one question I most need answered, which is whether somebody wants to play a second season. No model is going to tell me that. The next thing is getting these in front of real people, and if I am honest it should have been the next thing a month ago.</p>
+
+<p>A year ago I could not have built any of this. That is worth sitting with for a second, and so is the other side of it: a year from now this will probably be faster and easier again by some margin I would currently get wrong. The gap that will not close on its own is knowing what to build, and that stays yours.</p>
+
+<p><a href="https://ianbott1.github.io/coach/">The games are here.</a> Play one until you want to stop, and tell me what made you stop.</p>
 
 </article>
 
-<script src="../../charts3.js?v=8"></script>
+<script src="../../charts3.js?v=9"></script>
 </body>
 </html>
