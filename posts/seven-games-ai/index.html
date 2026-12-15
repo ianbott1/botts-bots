@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I Used AI to Build Seven Video Games. Here's What I Learned. · Bott's Bots</title>
-<meta name="description" content="Four months, seven sports-management games, three AI agents testing them. What the agents each caught, what none of them could, and the part I still had to do myself.">
+<meta name="description" content="Seven sports-management games built with Claude, three AI agents testing them, and the four things I would tell anyone using AI to build software.">
 <meta property="og:title" content="I Used AI to Build Seven Video Games. Here’s What I Learned.">
-<meta property="og:description" content="Four months, seven sports-management games, three AI agents testing them. What the agents each caught, what none of them could, and the part I still had to do myself.">
+<meta property="og:description" content="Seven sports-management games built with Claude, three AI agents testing them, and the four things I would tell anyone using AI to build software.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ianbott1.github.io/botts-bots/posts/seven-games-ai/">
 <meta property="og:site_name" content="Bott's Bots">
@@ -23,7 +23,9 @@ figure.shot { margin: 2.4em -110px; padding: 28px 0 0; border-top: 1px solid var
 figure.shot img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
 figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 14px; }
 @media (max-width: 960px) { figure.shot { margin-left: 0; margin-right: 0; } }
-@media (max-width: 600px) { figure.chart { overflow-x: visible; } figure.chart svg.narrow { min-width: 0; } }
+article h3 { font-family: var(--sans); font-weight: 700; font-size: 23px; line-height: 1.25; letter-spacing: -0.022em; margin: 2.1em 0 0.6em; }
+article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #f4f5f8; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+@media (max-width: 700px) { article h3 { font-size: 20px; } }
 </style>
 </head>
 <body>
@@ -39,36 +41,42 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
 </div>
 
 <article>
-<p class="lede">As a teenager I lost a ridiculous number of hours to Championship Manager and Football Manager, and to Backyard Baseball before that.</p>
+<p class="lede">As a teenager I lost a ridiculous number of hours to simulation games like Championship Manager and Football Manager, and before those, to tracking Pablo Sanchez&rsquo;s stats in Backyard Baseball.</p>
 
-<p>What I liked was being in charge of a team. Not the arcade version of a sport, the simulation of one, where you pick the squad and the plan and then live with it for a season.</p>
+<p>What I loved was the feeling of being in charge of a team. Setting the tactics and the strategy, coming up with a brilliant plan, and testing it out against my brother and friends.</p>
 
-<p>There has been a lot of hype this year about AI building games. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. What I kept noticing is that the examples I saw were short. A scene, a mechanic, a minute of something. I wanted to find out whether the same tools could build a game with a season in it, so in late August I started, and four months later there are seven of them.</p>
+<p>There has been a lot of hype about AI and games this year, and most of it is justified. OpenAI&rsquo;s launch demo for <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> animates an underwater scene and then turns it into a playable game, and the launch shipped with a <a href="https://pocket.openai.chatgpt.site/">handheld console</a> you can open in a browser with ten games on its cartridge. That is a revolution in how games get made and I am not trying to talk anybody out of it.</p>
 
-<h2>What they are</h2>
+<p>But it is easy to be wowed by a screenshot. What I wanted to find out was narrower. Almost everything I saw was a scene, or a single mechanic, or a minute of something. Could these tools build a comprehensive game, with real mechanics, player development, progression and a season you play all the way through? I started tinkering with it in the late summer, but the real work has been the last couple of months. There are now seven of them.</p>
 
-<p>Pro football, college football, pro basketball, college basketball, hockey, soccer and baseball, all running on <a href="https://ianbott1.github.io/coach/">one engine</a>. You take a club, set a plan before each game, watch the match or skip it, run the draft and free agency, and try to finish the season still employed.</p>
+<h2>Become the coach</h2>
+
+<p>Pro football, college football, pro basketball, college basketball, hockey, soccer and baseball, all running on <a href="https://ianbott1.github.io/coach/">one engine</a>. The idea is Football Manager, transferred across to a lot of sports: you take a club, set a plan before each game, watch the match or skip it, run the draft and free agency, and try to finish the season still employed.</p>
 
 <figure class="shot">
   <img src="sports.jpg" alt="Four matches in progress: a college football field, a pro basketball court, a soccer pitch and a baseball diamond, each with named players and a running scoreboard.">
-  <figcaption>Four of the seven, mid-match. One engine draws all of them, which is why a change made for the pitch can turn up on the diamond.</figcaption>
+  <figcaption>Snapshots from the game engines: college football, pro basketball, soccer and baseball. One engine draws all seven, which is why a change made for the pitch can turn up on the diamond.</figcaption>
 </figure>
 
-<h2>The setup: one model builds, one advises, three test</h2>
+<h2>Finding the setup: one model builds, a stronger one advises, three test</h2>
 
-<p>Claude Opus 5 does the building. One engine serves all seven sports, so a change made for hockey can quietly alter baseball, and most of the work is making a change in one place without breaking the other six.</p>
+<p>I started out building with Claude Fable, the strongest model I had. It is very compute intensive and I was hitting my usage limits quickly, so I moved the building over to Claude Opus 5, which is efficient and still capable enough to do the work.</p>
 
-<p>A second model, Claude Fable, is wired in as an advisor. It has to be consulted before the builder commits to an approach, whenever the same failure comes back twice, and before anything is declared done. It doesn&rsquo;t write code. It reads the plan and says whether the plan is kidding itself. I use the sharper model this way rather than as the builder for a boring reason: usage limits. Building burns the allowance far faster than advising does, so the stronger model goes where the judgement is needed.</p>
+<p>Opus was generally good. Where it was weak was execution, and planning in particular. It would get stuck for long stretches on testing, it was not very good at coming up with plans, and it needed a lot of feedback.</p>
 
-<p>Then three agents play the games and write up what is stopping each one being a 10: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Three rather than one, because I wanted to see whether they would find the same things.</p>
+<p>So I set Fable up as an advisor. The builder works on its own until it gets stuck or needs help of any kind, and at that point it can go and consult Fable. That combination has been effective, and it still needed a lot of feedback on top.</p>
+
+<p>I am happy to give that feedback myself, from playing the games. But I wanted to triangulate it. So most days I ask three agents to play them: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Play the games, rate each one out of 10, and tell me specifically what it would take for it to be the best in the world. That goes back to Claude along with my own notes, with an instruction to take all of it with a grain of salt and not to implement anything infeasible or impractical.</p>
+
+<p>Iterating as a team like that is the thing that has worked. One model building, a stronger one advising, three testing, and me deciding.</p>
 
 <h2>Making hockey look like hockey is still not finished</h2>
 
-<p>The work I did not expect to dominate the project is making the sport look like the sport.</p>
+<p>The models took these games from 0 to 70 quickly. Everything after that has been taste and judgment, and it is where nearly all of my own time has gone.</p>
 
-<p>Early on, hockey had no sticks. The players were shapes moving on a rink, which meant hockey read like basketball and basketball read like soccer. Seven sports that move identically are not seven games. Sticks went in on 1 December, held toward the puck, with the blade on it when a player has it.</p>
+<p>It is easy to get an engine that looks semi-realistic. Blobs oscillating around on a screen, a scoreline that moves. It is hardly believable that those are the movements of real players, and being believable is the whole thing I am trying to get to.</p>
 
-<p>Before that the skaters had another problem: they kept going round in the same circle. The engine was moving them on a loop around their assigned spots, which reads as motion for about four seconds and then reads as a screensaver. That came out the same week. They now move between points of their own at hockey&rsquo;s pace, the wingers and the defence out toward the boards, and a motion test checks there is no repeating loop.</p>
+<p>Hockey is the clearest case. To begin with it was the same blobs as soccer or basketball, transported onto an ice rink. The players had no sticks. So most of my feedback has gone there: give them sticks, and make the movement hockey&rsquo;s movement. Going behind the net. Bouncing the puck off the boards. Faceoffs. Hits. Fights, which is half a joke, but only half. I am still building those in.</p>
 
 <figure class="clip">
   <p class="clip-cap">Hockey as it currently plays: a power-play goal in the first period. Watch the skaters rather than the puck.</p>
@@ -78,76 +86,74 @@ figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height:
   </video>
 </figure>
 
-<p>Then transitions. Deep in its own end a side used to just stand back at centre ice, so there was no sense of a breakout against a forecheck. Now one side breaks out while the other forechecks, and the shapes turn on a change of possession the way skaters turn. That one is better and still wrong: the transitions route through centre ice more than they should.</p>
+<p>The movement has gone in stages. The skaters used to keep going round in the same circle, which reads as motion for about four seconds and then reads as a screensaver. Then there were no transitions at all: a side deep in its own end would just stand back at centre ice. So I asked for transitions and got them, and now the transitions run through centre ice, which does not have the freedom of movement a real game has. You notice that playing it. It does not show up in a test.</p>
 
-<p>None of this is cheap. Every change to the gameplay engine means re-running the simulation tests across seven sports, and that can take hours. The engine is numbered in the commit log, and it has gone from version 22 on 24 November to version 55 on 15 December.</p>
+<p>This is where the human feedback and the iteration go, and the model is not especially focused on it on its own. It will do the work when I ask. It does not come back and tell me the skating is the problem.</p>
 
-<p>Plenty is still missing. Hockey already simulates icings, offsides and hits, and an icing correctly sends the draw back into the defensive zone. You just can&rsquo;t see any of it. There is no drawn faceoff, no hit you watch land on the boards, no fight. The game knows more about the sport than the screen shows, and that is the gap I keep running into. The movement still is not always clearly natural, and it is not 100%. There is a ways to go.</p>
+<p>Plenty is still missing. The game already simulates icings, offsides and hits, and an icing correctly sends the draw back into the defensive zone. You just cannot see any of it. There is no faceoff you watch, no hit landing on the boards, no fight. The game knows more about the sport than the screen shows, and that is the gap I keep running into. The movement is still not always clearly natural. There is a ways to go.</p>
 
-<p>It is worth being concrete about what the engine does know, because the gap is not everywhere. I ran ten simulated seasons for this post, 13,358 games, and set the scorelines against the 1,312 games of the real 2025-26 NHL season. The engine averages 3.14 goals a side against the league&rsquo;s 3.13, and the shape of the distribution sits close to it all the way across.</p>
+<p>None of this is cheap. Every change to the gameplay engine means re-running the simulation tests across all seven sports, which can take hours, and the results have to keep matching the real thing. I check the hockey engine against the real NHL season: ten simulated seasons average 3.14 goals a side against the league&rsquo;s 3.13, with more shutouts and more blowouts than hockey actually produces. Move one variable to fix the skating and all of that can move with it.</p>
 
-      <figure class="chart" data-chart="goals"></figure>
+<p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
 
-      <p>Where it goes wrong is the ends. A team is held scoreless about 45% more often in the engine than in the league, and scores seven or more about 43% more often, and at nine and above it is more than double. It is a shade more dramatic than hockey.</p>
+<h2>Four things I would tell anyone building this way</h2>
 
-      <p>Instinct raised that tail on 4 December, off ten games of ten goals or more in the eighty-three it had played. Eighty-three games cannot tell a real fault from a run of luck, and the mean it also queried turned out to be fine. But it was pointing at something: over 13,358 games the engine produces games where the two teams together score ten or more at 10.4%, against the league&rsquo;s 7.1%. Narrow the tail, leave the mean alone. That is the kind of note a tester is good for, and it is also why I had to go and measure it myself before I believed it.</p>
+<p>Most of what follows is not really about games. It is what I would pass on to anybody pointing these models at a piece of software and expecting to get something finished out the other end.</p>
 
-      <p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
+<h3>1. Give the builder an advisor</h3>
 
-<h2>1. Give the builder an advisor</h2>
+<p>This is the first change I would make, and the one I would recommend hardest.</p>
 
-<p>On 14 December the advisor caught something I never would have. A test was reporting that basketball&rsquo;s tactical options were balanced. The advisor read the test rather than the result and pointed out that every cell of it was a single seeded sample. At 2,400 games the standard error on a 50% rate is about a percentage point, so a cell could sit well off the truth and still look level with the ones beside it.</p>
+<p>A model that has just built something is the worst available judge of whether it works, because it grades against what it meant to build. It reads its own passing test as proof. The advisor does not write code. It reads the plan, or reads the test, and says whether the plan is kidding itself.</p>
 
-      <p>Running it over four seeds a cell changed the answer. I ran it again for this post, the same test against the build as it stood before the fix: all six individual estimates came out above the balanced setting, and with all six options on, the measured edge over balanced was six and a half points. That is not a trade-off, it is a flat buff, and a passing test had been hiding it. The recalibration did not take those edges to zero. It brought them inside the two and a half points the test treats as fair, and the stack, which is the thing a coach can actually set, fell from six and a half points to one.</p>
+<p>How to actually do it: in Claude Code you pick the advisor with <code>/advisor fable</code>, or set <code>advisorModel</code> once in your settings file. Then write into your project instructions when the builder has to consult it, because otherwise it mostly will not. Mine names three moments: before committing to an approach on the engine, whenever the same failure comes back twice, and before declaring any piece of work done. Plus one escape hatch, which is that if it is still stuck after consulting the advisor, it stops and tells me to switch the main model over to Fable.</p>
 
-      <figure class="chart" data-chart="tactics"></figure>
+<p>The reason to do this first is that it catches the class of problem you cannot catch by reading the output. A test was telling me the tactical options in basketball were balanced. The advisor read the test rather than its result, and saw that the test could not tell level from noise. Run properly, every tactical option came out ahead of the balanced setting, which made the balanced setting pointless. A passing test had been hiding it.</p>
 
-<p>A failing check is a claim about the check as much as about the code, and so is a passing one. A model that has just built something is the worst available judge of whether it works, because it grades against what it meant to build.</p>
+<h3>2. Triangulate across models</h3>
 
-<h2>2. Give different models different jobs</h2>
+<p>Different models notice different things. They have different strengths and they give different feedback, and that is the entire reason for having three of them rather than one.</p>
 
-<p>Three testers is not three times one tester, and the useful part is not the second brand name. It is that each one can be sent to do a different job.</p>
+<p>Keep the request open-ended. I do not hand them a checklist. I ask them to play the games and tell me what is stopping each one being a 10, and then let them choose what to look at. That open-endedness is where most of the value is. You can always zoom in afterwards when you want a read on one specific thing.</p>
 
-<p>On 4 December all three reviewed the same build and scored the seven games out of 10. Those scores are not comparable across testers, because each marks on its own rubric. What is comparable is what each one went looking for. Six days later the three of them reviewed a later build, four releases on, with all seven games changed since. Muse started seven fresh careers against a thirty-minute deadline and came back with what a brand new player sees. Instinct took one club deep into a season and was the only one that watched a European night. Grok Bot, which had played the games live in earlier rounds, read the source instead of playing this one, and described my own implementation back to me correctly, which confirms the code says what I think it says and not that a player can find it.</p>
+<p>Then look for agreement. When two or three of them surface the same bug, the same issue or the same feature priority, that is usually where to build next.</p>
 
-<p>So assign the jobs rather than the models: one fresh career, one late-season save, one read of the source. Then judge each report by what that tester was actually in a position to see.</p>
+<p>But agreement is not proof, and I have been caught by it. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, then wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test. They were both wrong. The NHL moved to an 84-game regular season for 2026-27 under the new CBA, which is <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">what the schedule actually says</a>, and it is why the game was built that way. Taking the advice would have broken the one thing that was already right and left me a passing test to prove it. What stopped it was the builder checking the claim against the league&rsquo;s schedule and refusing, which is why telling Claude it can push back has been worth as much as the feedback itself.</p>
 
-<p>But variety is not a vote, and this is the trap. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, and wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test.</p>
+<h3>3. Push the models to be ambitious</h3>
 
-<p>They were both wrong. The NHL moved to an 84-game regular season for 2026-27 under the new CBA, which is <a href="https://www.espn.com/nhl/story/_/id/49376073/nhl-releases-expanded-84-game-schedule-2026-27-season">what the schedule actually says</a>, and it is why the game was built that way. Taking the advice would have broken the one thing that was already right, and left me with a passing test to prove it. What stopped it was the builder checking the claim against the league&rsquo;s schedule and refusing. Two confident reports agreeing is not evidence.</p>
+<p>The plans I get back are consistently less ambitious than what the model can actually do.</p>
 
-<h2>3. Be ambitious in your directions</h2>
+<p>So I keep saying the same few things. I think we can do this quicker. I think we can do it more efficiently. I think the plan can be more ambitious than that. And the model very often corrects itself, goes back, and then delivers the bigger version.</p>
 
-<p>The plans I got back were consistently less ambitious than what the model could actually do. Not wrong, just small.</p>
+<p>Testing is where this pays most. It wants to test after every round, and it will run enormous suites that eat whole days and nights if you let it. A lot of that is redundant. Pushing it to be more efficient with testing, and to drop the tests that are not telling it anything new, buys back time that goes into building improvements instead.</p>
 
-<p>Late on 9 December I pushed back on one and asked for the bigger version instead. The first commit landed at thirteen minutes past midnight, and by two in the morning European nights had gone from scorelines that appeared between weeks to matches you can sit and watch, played by the same engine as a league game, with the same highlights and the same box score.</p>
+<p>It works the other way too. One plan proposed showing European nights as scorelines that appear between weeks. I asked what the bigger version would cost, and it turned out the match loop already existed and the plan was only proposing to point at it. A scoreline reports a European night. A playable match lets you coach one. Do not blindly accept the plan you are handed.</p>
 
-      <p>The test I use now is whether a plan lets someone do the thing or only see that it happened. A scoreline reports a European night. A playable match lets you coach one. When a plan stops at the report, ask what the bigger version would cost before approving it. In this case the answer was that the match loop already existed and the plan was only proposing to point at it. A plan that adds a screen or a setting without changing a decision the player makes is the tell.</p>
+<h3>4. Put your own taste and judgment where the models cannot reach</h3>
 
-<h2>4. Put your own judgment where the models can&rsquo;t reach</h2>
+<p>Both models are extremely capable of executing on a specific task. What they need from me is taste and judgment about what a person will actually experience as engaging and realistic.</p>
 
-<p>Initial progress is fast. Getting a season simulator running at all took weeks. What is not fast is everything after that. Some of that is plain cost, hours of regression tests across seven sports for one change to the engine. But the part that actually decides where the next evening goes is judgment, and nothing has made that cheaper.</p>
+<p>The details really matter. The line in game development is that the last 20% is by far the hardest part, and that is exactly the part that is still mine.</p>
 
-<p>The movement work is the clearest case. The agents are not blind to it. In its 10 December report Muse described hockey as dots on a rink, watched dots drift across the football field, and noticed the soccer animation was running about seven attackers against five defenders instead of eleven a side. On the factual version of the complaint it was sharper than I was.</p>
+<p>The movement work is the clearest case, and the agents are not blind to it. Muse described hockey as dots on a rink, watched dots drift across the football field, and noticed the soccer animation was running about seven attackers against five defenders instead of eleven a side. On the factual version of the complaint it was sharper than I was. But it filed all of that as presentation, one item among seventy, scored next to a mislabelled column heading. I think it is closer to the thing that decides whether anybody believes the game at all. We were looking at the same screen and disagreeing about what it was worth.</p>
 
-<p>But it filed all of that as presentation, one item among seventy, scored next to a mislabelled column heading. I think it is closer to the thing that decides whether anyone believes the game at all. We were looking at the same screen and disagreeing about what it was worth, and no report was going to settle that for me.</p>
+<p>A survey of the field, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes a version of the same point. Across 130 pages on everything AI now does in making a game, it puts representative automated testing among the least established things on the list.</p>
 
-<p>A survey of the field posted in September and revised in November, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes a version of the same point in drier language. Across 130 pages on everything AI now does in making a game, it puts representative automated testing among the least established things on the list, alongside repeated software revision.</p>
+<p>So at the end of every round I ask one question the reports do not answer: of everything on this list, which one would change what a person does when they sit down with the game tonight? That one gets the evening. Last week it was the skating, which was not in anybody&rsquo;s top three.</p>
 
-<p>What this looks like in practice is a question I ask at the end of every round, and it is not one the reports answer: of everything on this list, which one would change what a person does when they sit down with the game tonight? That is the one that gets the evening. Last week it was the skating, which was not in anybody&rsquo;s top three.</p>
+<p>Outsource the execution. Stay in the loop, and be very specific about what you want.</p>
 
-<p>Generating the work got cheap this year. Deciding which of seventy true findings actually matters did not.</p>
+<h2>What they need next is people playing them</h2>
 
-<h2>What I would do differently</h2>
+<p>The obvious hole is that nobody has played these except me, and my own taste and judgment may well be limited too. I built an entire testing loop out of agents and it has been good at nearly everything except the one question I most need answered, which is whether somebody wants to play a second season.</p>
 
-<p>The obvious hole is that no human has played these except me. I built a whole testing loop out of agents and it has been good at nearly everything except the one question I most need answered, which is whether somebody wants to play a second season. No model is going to tell me that. The next thing is getting these in front of real people, and if I am honest it should have been the next thing a month ago.</p>
+<p>So the next thing is showing this to friends for feedback, and I may get the AIs to help find people to test the games properly. I am happy with where I got to. I was experimenting. The games are now at a point where what they need is real human experience of playing them, and that human judgment is perhaps what is needed next.</p>
 
-<p>A year ago I could not have built any of this. A year from now it will probably be faster and easier again, by more than I would guess right if I tried. What does not get easier on its own is working out what is worth building, and that part is still yours.</p>
+<p>Twelve months ago it would have been impossible for me to even think about building games of this scale. A year from now these may be one-shotable, games that do not need any of this iteration, if the models can work with less supervision than they do today. Right now the balance is that they are very capable and still need a lot of harnessing and supervision. I am excited to keep improving them.</p>
 
-<p><a href="https://ianbott1.github.io/coach/">The games are here.</a> Play one until you want to stop, and tell me what made you stop.</p>
+<p><a href="https://ianbott1.github.io/coach/">The games are here.</a> I would love any feedback.</p>
 
 </article>
-
-<script src="../../charts3.js?v=13"></script>
 </body>
 </html>
