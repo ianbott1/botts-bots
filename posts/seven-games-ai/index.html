@@ -45,7 +45,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>I loved the feeling of being in charge. Building the perfect team, finding the right players, setting the game plan, and testing it out against my brother and friends.</p>
 
-<p>There has been a lot of hype about AI and games this year, and especially in the last week. OpenAI launched <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> on 11 December, and its demo animates an underwater scene and then turns it into a playable game. The launch shipped with a <a href="https://pocket.openai.chatgpt.site/">handheld console</a> you can open in a browser with ten games on its cartridge. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. There is a clear revolution happening in how games are made, and the industry can see it coming: Ben Feder, who used to run Take-Two, wrote in <a href="https://fortune.com/2026/11/10/grand-theft-auto-vi-last-blockbuster-video-game-before-ai/">Fortune</a> last month that GTA 6 will be remembered as the last pre-AI blockbuster of its kind.</p>
+<p>There has been a lot of hype about AI and games this year, and especially in the last week. OpenAI launched <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a> on 11 December, and its demo animates an underwater scene and then turns it into a playable game. The launch shipped with a <a href="https://pocket.openai.chatgpt.site/">handheld console</a> you can open in a browser with ten games on its cartridge. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. There is a clear revolution in how games are made. Ben Feder, who used to run Take-Two, wrote in <a href="https://fortune.com/2026/11/10/grand-theft-auto-vi-last-blockbuster-video-game-before-ai/">Fortune</a> last month that GTA 6 will be remembered as the last pre-AI blockbuster of its kind.</p>
 
 <p>But the demos I kept seeing were snapshots, which, impressive as they are, are not a game. I wanted to know whether you could get something cohesive out of these tools, from start to finish: real mechanics, player development, progression, a full season, and the testing to back it up. So I set out to see whether I could build my own version of Football Manager, replicated across different sports.</p>
 
@@ -62,11 +62,11 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>I initially began building using Anthropic&rsquo;s Claude Fable, the strongest model I had access to. It is very compute intensive and the usage limits got used up too quickly, so I moved the building over to Claude Opus 5, which is efficient and still capable enough to do the work.</p>
 
-<p>Opus was generally good, but it did face limitations working on its own, around planning in particular. When it struggled, it was instructed to check in with Fable. Having the advisor there redirected it regularly, when it got stuck or when it was pursuing a plan that was not going to be effective, and that meant it required less of my constant supervision. Additional feedback was certainly still needed.</p>
+<p>Opus was generally good, but it did face limitations working on its own, around planning in particular. When it struggled, it was instructed to check in with Fable. Having the advisor there redirected it regularly, when it got stuck or when it was pursuing a plan that was not going to be effective, and that meant it required less of my constant supervision. It certainly still needed feedback.</p>
 
 <p>I have been glad to give that feedback myself, from playing the games, and I think the human perspective brings a judgment the agents can lack. I also, most days, ask three agents to play them: <a href="https://x.ai/">Grok Bot</a> from xAI, <a href="https://ai.meta.com/muse/">Muse</a> from Meta, and <a href="https://instinct.com/">Instinct</a>. Play the games, rate each one out of 10, and tell me specifically what is stopping it being a 10 out of 10. I send those reports to Claude along with my own notes, with an instruction to take all feedback with a grain of salt and to push back on anything infeasible or not a priority.</p>
 
-<p>It does seem like a team effort. Opus is the workhorse. Fable is the supervisor. The three agents are the critics. I am the taste and judgment.</p>
+<p>It does seem like a team effort, with Opus as the workhorse, Fable as the supervisor and the three agents as the critics.</p>
 
 <h2>Making the games feel real</h2>
 
@@ -84,9 +84,9 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
   </video>
 </figure>
 
-<p>All of that came out of feedback and iteration, and none of it came up unprompted. The model does the work when I ask, and it has never once come back to tell me the skating was the problem. The engine actually knows more about the sport than it shows you: icings, offsides and hits are all simulated, you just cannot see them on screen yet.</p>
+<p>All of that came out of feedback and iteration. Opus does the work when I ask, and it has never once come back to tell me the skating was the problem. The engine actually knows more about the sport than it shows you: icings, offsides and hits are all simulated, you just cannot see them on screen yet.</p>
 
-<p>Getting from the foundations to genuinely good gameplay is the time intensive part, and the compute intensive part. Every change to the gameplay engine means re-running simulations across all seven sports, which can take hours, and then checking the results still match reality across a whole spread of variables rather than just scoring. Ten simulated NHL seasons average 3.14 goals a side against the league&rsquo;s 3.13, and that is one of many things that has to stay true. Move one variable to fix the skating and all of it can move with it.</p>
+<p>Getting from the foundations to genuinely good gameplay is the time intensive part, and the compute intensive part. Every change to the gameplay engine means re-running simulations across all seven sports, which can take hours, and then checking the results still match reality across a whole spread of variables rather than just scoring. Scoring rates, how often a team gets shut out, how often a game runs away from one side: all of that has to stay true at once, and the ends of the range are harder to hold than the averages. Move one variable to fix the skating and all of it can move with it.</p>
 
 <p>I want it to match human movement as closely as it can, because that is the difference between watching a result and feeling like you are in the building.</p>
 
@@ -98,15 +98,15 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>Write into your project instructions when it has to ask. Mine names three moments: before committing to an approach, whenever the same failure comes back twice, and before declaring any piece of work done. Plus an escape hatch, which is that if it is still stuck after asking, it stops and tells me to switch the main model over to Fable.</p>
 
-<p>It is worth doing first because it catches what you cannot catch by reading the output. A test was telling me the tactical options in basketball were balanced. The advisor read the test itself rather than its result, and saw that it could not tell a real difference from noise. Run properly, the options were not balanced at all, and turning all of them on at once was a clear edge over the balanced setting.</p>
+<p>A test was telling me the tactical options in basketball were balanced. The advisor read the test itself rather than its result, and saw that it could not tell a real difference from noise. Run properly, they were not balanced at all. Setting all six options at once was worth six and a half percentage points over the balanced setting, which the recalibration then cut to one.</p>
 
 <h3>2. Triangulate across models</h3>
 
-<p>Different models notice different things. They have different strengths and they give different feedback, and that is the entire reason for having three of them rather than one.</p>
+<p>Different models notice different things, which is the entire reason for having three of them rather than one.</p>
 
 <p>What they are reliably good at is detail. They nitpick the math, they check that the season results mirror reality and do not drift, and they catch language bugs and things out of place across seven games quickly, faster than I do.</p>
 
-<p>Keep the request open-ended. I do not hand them a checklist. I ask them to play the games and tell me what is stopping each one being a 10, and let them choose what to look at. That open-endedness is where most of the value is. You can always zoom in afterwards when you want a read on one specific thing.</p>
+<p>Keep the request open-ended. I do not hand them a checklist. I ask them to play the games and tell me what is stopping each one being a 10, and let them choose what to look at. You can always zoom in afterwards when you want a read on one specific thing.</p>
 
 <p>Then look for agreement. When two or three of them surface the same bug, the same issue or the same feature priority, that is usually where to build next.</p>
 
@@ -124,13 +124,13 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <h3>4. Put your own taste and judgment where the models cannot reach</h3>
 
-<p>Both models are extremely capable of executing on a specific task. What is still missing is knowing what to prioritize. As a human being you work out quite quickly what you are actually paying attention to, and what sustains your engagement. The agents often do not go unprompted to the same details that I prioritize.</p>
+<p>Both models are extremely capable of executing on a specific task. What is still missing is knowing what to prioritize. As a human being you work out quite quickly what you are actually paying attention to, and what sustains your engagement. I kept watching the skating. None of the agents put it in their top three.</p>
 
-<p>They can be very nitpicky, focused on small improvements rather than the big picture. Muse did notice that the soccer animation was running about seven attackers against five defenders instead of eleven a side, and on the facts it was sharper than I was. But it filed that as presentation, one item among seventy, scored next to a mislabelled column heading. They can be prompted to go to the big picture, and they come up with good ideas when asked. They just do not get there on their own. The skating work is the clearest example: it was not in anybody&rsquo;s top three.</p>
+<p>It is not that they miss things. Muse did notice the soccer animation was running about seven attackers against five defenders instead of eleven a side, and on the facts it was sharper than I was. But it filed that as presentation, one item among seventy, scored next to a mislabelled column heading. They see what I see. They rank it differently, and they do not reach for the big picture unless you ask them to.</p>
 
 <p>A survey of the field, <a href="https://arxiv.org/abs/2609.16679">AI for Games in the Foundation Model Era</a>, makes a version of the same point. It puts representative automated testing among the least established things AI currently does in making a game.</p>
 
-<p>Outsource the execution. Stay in the loop, and be very specific about what you want.</p>
+<p>So I outsource the execution, and stay in the loop being very specific about what I want.</p>
 
 <h2>Upcoming plans</h2>
 
