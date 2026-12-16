@@ -45,7 +45,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 <article>
 <p class="lede">As a child I lost a ridiculous number of hours to simulation-based games like Championship Manager and Football Manager, and to tracking Pablo Sanchez&rsquo;s stats in Backyard Baseball.</p>
 
-<p>I love the feeling of building the perfect team, finding the right players, setting the game plan, and seeing how it would play out, usually in competition against my brother and friends.</p>
+<p>I love the feeling of building the perfect team, finding the right players, setting the game plan, and seeing how it will play out, usually in competition against my brother and friends.</p>
 
 <p>With AI capabilities reaching a point where anyone can start to build games using purely natural language this year, I was eager to test it out. Just recently OpenAI launched <a href="https://openai.com/index/introducing-gpt-6-3-astra/">GPT-6.3 Astra</a>; its demo animates an underwater scene and then turns it into a playable game. <a href="https://deepmind.google/models/genie/">Genie</a> generates playable worlds from a prompt. Before GTA 6 landed last month, Ben Feder, the former CEO of the company that publishes Grand Theft Auto, wrote in <a href="https://fortune.com/2026/11/10/grand-theft-auto-vi-last-blockbuster-video-game-before-ai/">Fortune</a> that it would be remembered as the last pre-AI blockbuster of its kind.</p>
 
@@ -100,7 +100,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>It is worth writing into your project instructions when the advisor&rsquo;s help should be sought out. Mine names three moments: before committing to an approach, whenever the same failure comes back twice, and before declaring any piece of work done. Plus an escape hatch, which is that if it is still stuck after asking, it stops and tells me to switch the main model over to Fable.</p>
 
-<p>As an example of that paying off, in one test the basketball tactics were set to be balanced. Fable read the test itself and found that the fault was in the test: it was measuring every option against a single seeded baseline that sat too high. Run properly, they were not balanced at all. Between evenly matched teams the balanced setting won 49 per cent of the time, while nearly every option I had written won 52 or 53. Without the advisor&rsquo;s catch I would have shipped them that way.</p>
+<p>As an example of that paying off, in one test the basketball tactics were set to be balanced. Fable read the test itself and found that the fault was in the test: it was measuring every option against a single seeded baseline that sat too high. Run properly, they were not balanced at all. Between evenly matched teams in that test, the balanced setting won 49 per cent of the time, while nearly every option I had written won 52 or 53. Without the advisor&rsquo;s catch I would have shipped them that way. The recalibration brought them back in line.</p>
 
 <h3>2. Triangulate across models</h3>
 
@@ -112,7 +112,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <p>In evaluating the feedback, I instruct Claude to look for agreement between the agents. When two or three of them surface the same bug, the same issue or the same feature priority, that is usually where to build next.</p>
 
-<p>That said, agreement is not always an indication that something needs changing. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, then wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test. They were both wrong, and most likely because their training data predates the change: the NHL has since moved to an 84-game regular season. Taking the advice would have broken what was already right. What stopped it was asking the builder not to implement feedback unconditionally, and to check the claim and refuse.</p>
+<p>That said, agreement is not always an indication that something needs changing. Muse told me my hockey season was the wrong length and should be cut from 84 games to 82, calling it the highest-impact factual fix in the suite. Grok Bot asked for the same cut twice, then wrote &ldquo;Hockey&rsquo;s season totals 82&rdquo; into its next report as a pass/fail test. They were both wrong, most likely a training-data problem: the NHL moved to an 84-game regular season this season, its first since 1993-94, so 82 games is what three decades of hockey writing says. Taking the advice would have broken what was already right. What stopped it was asking the builder not to implement feedback unconditionally, and to check the claim and refuse.</p>
 
 <h3>3. Direct the AIs to be more ambitious</h3>
 
