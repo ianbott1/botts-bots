@@ -21,6 +21,10 @@
     [...rows].sort((a, b) => (a[0] === 'espn' || a[1] === 1) - (b[0] === 'espn' || b[1] === 1)).forEach(([k, g, now]) => {
       const sheet = k === 'espn', fav = g === 1, col = sheet ? 'var(--sheet)' : fav ? 'var(--ink)' : 'var(--muted)';
       s += `<line x1="${x.a}" x2="${x.b}" y1="${Y(g)}" y2="${Y(now)}" stroke="${col}" stroke-width="${sheet || fav ? 3 : 1.2}" stroke-linecap="round"><title>${NAME[k]}: draft graded ${g}, now ${now}</title></line>`;
+    });
+    // labels in rank order, so screen readers and text extractors get the right sequence
+    [...rows].sort((a, b) => a[1] - b[1]).forEach(([k, g, now]) => {
+      const sheet = k === 'espn', fav = g === 1;
       s += T(x.num, Y(g) + 4, g, { cls: 't2', size: 11, anchor: 'end' }) + logo(k, x.num + 6, Y(g) - 8, 16);
       s += T(x.num + (x.short ? 26 : 28), Y(g) + 4, (x.short ? SHORT : NAME)[k], { size: x.short ? 11 : 12, weight: sheet || fav ? 600 : 400, cls: sheet || fav ? 't1' : 't2' });
       s += T(x.b + 18, Y(now) + 4, now, { cls: 't2', size: 11, anchor: 'end' }) + logo(k, x.b + 23, Y(now) - 8, 16);
