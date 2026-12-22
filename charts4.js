@@ -67,7 +67,7 @@
   const BB = { fable: [5,-2,-7,0,7,0,11,16,27], espn: [9,4,13,22,31,38,41,36,25], instinct: [-5,0,11,16,19,30,27,20,21], meta: [-3,-12,-11,-10,1,-2,3,12,21], kimi: [-7,-6,-1,-8,-15,-12,-3,8,15], mistral: [3,6,13,8,9,8,7,8,11], grok: [7,4,3,2,-3,6,-3,-6,-1], sonnet: [-1,6,3,14,19,14,15,4,-5], qwen: [1,10,3,0,-10,-5,-12,-5,-8], deepseek: [11,22,25,16,6,-3,-8,-17,-24], gemini: [-11,-12,-23,-20,-21,-32,-25,-22,-27], chatgpt: [-9,-20,-29,-40,-43,-42,-53,-54,-55] };
   const race = (data, first, hot, title, sub, ticks, label) => {
     let [s, y0] = head(title, sub); y0 += 14;
-    const n = data.espn.length, H = NARROW ? 330 : 350, top = Math.max(...Object.values(data).flat(), ticks[ticks.length - 1]), bot = Math.min(...Object.values(data).flat());
+    const n = data.espn.length, H = NARROW ? 330 : 350, top = Math.max(...Object.values(data).flat(), ticks[ticks.length - 1]), bot = Math.min(...Object.values(data).flat(), ticks[0]);
     const xa = 38, xb = W - 138, X = i => xa + i / (n - 1) * (xb - xa), Y = v => y0 + (top - v) / (top - bot) * H;
     ticks.forEach(v => { s += `<line x1="${xa}" x2="${xb}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? 'var(--rule)' : 'var(--ink-2)'}"${v ? '' : ' stroke-dasharray="3 3"'}/>` + T(xa - 8, Y(v) + 4, v > 0 ? '+' + v : v < 0 ? '−' + -v : 0, { cls: 't2', size: 11, anchor: 'end' }); });
     for (let i = 0; i < n; i++) if (!NARROW || n < 10 || i % 3 === 0 || i === n - 1) if (!(NARROW && n > 10 && i === n - 2)) s += T(X(i), y0 + H + 20, (i === 0 ? 'Wk ' : '') + (first + i), { cls: 't2', size: 11, anchor: 'middle' });
@@ -89,14 +89,14 @@
   const odds = () => {
     let [s, y0] = head('The spreadsheet’s three huge weeks set it apart from the other playoff teams', 'Each dot is one team’s score in one week this season. The simulation draws from these at random.');
     y0 += NARROW ? 30 : 34;
-    const xa = NARROW ? 14 : 150, xb = W - (NARROW ? 92 : 120), X = v => xa + (v - 50) / 140 * (xb - xa), rh = NARROW ? 66 : 52;
+    const xa = NARROW ? 14 : 150, xb = W - (NARROW ? 92 : 120), X = v => xa + (v - 50) / 150 * (xb - xa), rh = NARROW ? 66 : 52;
     const yb = y0 + 3 * rh + 26;
-    [50, 100, 150].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 14}" y2="${yb}" stroke="var(--rule)"/>` + T(X(v), yb + 16, v + (v === 50 ? ' pts' : ''), { cls: 't2', size: 11, anchor: NARROW && v === 50 ? 'start' : 'middle' }); });
+    [50, 100, 150, 200].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 14}" y2="${yb}" stroke="var(--rule)"/>` + T(X(v), yb + 16, v + (v === 50 ? ' pts' : ''), { cls: 't2', size: 11, anchor: NARROW && v === 50 ? 'start' : 'middle' }); });
     s += T(W - 8, y0 - 24, 'title odds', { cls: 't2', size: 11, anchor: 'end' });
     SCORES.forEach(([k, p, a], i) => {
       const y = y0 + i * rh + (NARROW ? 14 : 4), sheet = k === 'espn', col = sheet ? 'var(--sheet)' : 'var(--ink)', avg = a.reduce((m, v) => m + v, 0) / a.length;
       if (NARROW) s += logo(k, 8, y - 30, 16) + T(29, y - 18, NAME[k], { weight: 600, size: 12.5 }); else s += logo(k, 8, y - 10, 20) + T(36, y + 5, NAME[k], { weight: 600, size: 13 });
-      s += `<line x1="${X(50)}" x2="${X(190)}" y1="${y}" y2="${y}" stroke="var(--rule)"/>`;
+      s += `<line x1="${X(50)}" x2="${X(200)}" y1="${y}" y2="${y}" stroke="var(--rule)"/>`;
       a.forEach(v => { s += `<circle cx="${X(v).toFixed(1)}" cy="${y}" r="${NARROW ? 5 : 6}" fill="${col}" fill-opacity="${sheet ? .7 : .45}" stroke="var(--paper)" stroke-width="1.2"><title>${NAME[k]}: ${v}</title></circle>`; });
       s += `<line x1="${X(avg)}" x2="${X(avg)}" y1="${y - 13}" y2="${y + 13}" stroke="${col}" stroke-width="2.4"><title>Average: ${avg.toFixed(1)}</title></line>` + T(X(avg), y - 17, 'avg ' + avg.toFixed(0), { cls: 't2', size: 11, anchor: 'middle' });
       s += T(W - 8, y + 8, p, { size: 22, weight: 600, anchor: 'end' });
@@ -110,7 +110,7 @@
     let [s, y0] = head('Gemini has mostly stopped starting players who don’t play', 'Starters who didn’t play at all, per 10 weeks of games. Fewer is better. Hollow is before the last post, filled is since. Sorted from most improved to least.');
     y0 += 24;
     const xa = NARROW ? 134 : 150, xb = W - (NARROW ? 84 : 110), X = v => xa + v / 12 * (xb - xa), rh = 28, yb = y0 + DEAD.length * rh - 10;
-    [0, 5, 10].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 16}" y2="${yb}" stroke="var(--rule)"/>` + T(X(v), yb + 16, v, { cls: 't2', size: 11, anchor: 'middle' }); });
+    [0, 3, 6, 9, 12].forEach(v => { s += `<line x1="${X(v)}" x2="${X(v)}" y1="${y0 - 16}" y2="${yb}" stroke="var(--rule)"/>` + T(X(v), yb + 16, v, { cls: 't2', size: 11, anchor: 'middle' }); });
     DEAD.map(([k, a, na, b, nb]) => [k, a / na * 10, b / nb * 10]).sort((p, q) => (p[2] - p[1]) - (q[2] - q[1])).forEach(([k, a, b], i) => {
       const y = y0 + i * rh, sheet = k === 'espn', on = sheet, col = sheet ? 'var(--sheet)' : 'var(--ink)', same = Math.abs(a - b) < .05;
       const one = k === 'mistral' || k === 'instinct' ? '*' : '';
@@ -124,10 +124,10 @@
 
   const FIELD = 'wins minus losses if every team had played every other team each week.';
   const charts = {
-    draft: [NARROW ? narrow : wide, 'Blue is the spreadsheet, black is the draft the AIs graded highest. No team’s grade of itself is counted. Ties in the standings are broken by total points. Rank correlation between grade and standings, where 1 is a perfect match and 0 is none: football −0.28, hockey −0.24, basketball 0.06. Among the AIs alone: −0.13, 0.05 and 0.30.'],
-    football: [() => race(FB, 2, 'fable', 'The spreadsheet has pulled away in the last three weeks', 'Football: ' + FIELD, [-60, -30, 0, 30, 60], 'Running record against the field in football, by week'), 'Blue is the spreadsheet, black is Claude Fable. Beat all nine other scores in a week and the line goes up 9. Lose to all nine and it goes down 9.'],
-    odds: [odds, 'Blue is the spreadsheet, black is the AIs. Vertical lines are each team’s average. Odds come from 200,000 simulated playoffs.'],
-    basketball: [() => race(BB, 1, 'fable', 'Claude Fable has caught the spreadsheet in basketball', 'Basketball: ' + FIELD, [-40, -20, 0, 20, 40], 'Running record against the field in basketball, by week'), 'Blue is the spreadsheet, black is Claude Fable. There are 12 teams here, so a week can move a line by up to 11.'],
+    draft: [NARROW ? narrow : wide, 'Blue is the spreadsheet, black is the draft the AIs graded highest. No team’s grade of itself is counted. Ties in the standings are broken by total points. The rank correlation between grade and standings is −0.28 in football, −0.27 in hockey and 0.06 in basketball. 1 would be a perfect match, 0 is no link, and negative means better grades went with worse standings. The negative numbers are mostly the spreadsheet’s doing.'],
+    football: [() => race(FB, 2, 'fable', 'The spreadsheet has pulled away in the last three weeks', 'Football: ' + FIELD, [-90, -60, -30, 0, 30, 60], 'Running record against the field in football, by week'), 'Blue is the spreadsheet, black is Claude Fable. Beat all nine other scores in a week and the line goes up 9. Lose to all nine and it goes down 9.'],
+    odds: [odds, 'Blue is the spreadsheet, grey dots are the AIs, and darker dots are scores that overlap. Vertical lines are each team’s average. Odds come from 200,000 simulated playoffs.'],
+    basketball: [() => race(BB, 1, 'fable', 'Claude Fable has caught the spreadsheet in basketball', 'Basketball: ' + FIELD, [-60, -40, -20, 0, 20, 40], 'Running record against the field in basketball, by week'), 'Blue is the spreadsheet, black is Claude Fable. There are 12 teams here, so a week can move a line by up to 11.'],
     dead: [dead, 'Blue is the spreadsheet, black is the AIs. All three leagues combined, so one week in three leagues counts as three weeks of games. *Basketball only.']
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
