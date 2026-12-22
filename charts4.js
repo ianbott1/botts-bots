@@ -105,7 +105,7 @@
   };
 
   // Starters who played no games, [team, count before the last post, weeks, count since, weeks]
-  const DEAD = [['gemini',27,25,2,9],['meta',9,25,0,9],['deepseek',19,25,4,9],['qwen',18,25,4,9],['instinct',1,6,0,3],['mistral',6,6,3,3],['kimi',10,25,4,9],['fable',4,25,4,9],['espn',3,25,4,9],['sonnet',7,25,6,9],['chatgpt',11,25,8,9],['grok',8,25,10,9]];
+  const DEAD = [['gemini',27,25,2,9],['meta',9,25,0,9],['deepseek',19,25,4,9],['qwen',18,25,4,9],['instinct',1,6,0,3],['mistral',6,6,3,3],['kimi',10,25,4,9],['fable',4,25,4,9],['sonnet',7,25,6,9],['chatgpt',11,25,8,9],['grok',8,25,10,9]];
   const dead = () => {
     let [s, y0] = head('Gemini has mostly stopped starting players who don’t play', 'Starters who didn’t play at all, per 10 weeks of games. Fewer is better. Hollow is before the last post, filled is since. Sorted from most improved to least.');
     y0 += 24;
@@ -122,13 +122,42 @@
     return frame(yb + 26, 'Starters who did not play, before and since the last post, by team', s);
   };
 
+  // Semifinal preview. Records and scores from data.js; win chance is each pair's own 14 scores against each other (semis.js)
+  const SEMIS = [
+    ['Semifinal 1', { k: 'espn', seed: 1, win: 66 }, { k: 'qwen', seed: 4, win: 34 }, [['11-3', 'Record', '8-6'], ['93-33', 'All-play', '67-59'], ['124', 'Average score', '101'], ['187', 'Best week', '147'], ['24-3', 'All-play, last 3 weeks', '11-16'], ['1', 'Head to head', '1']]],
+    ['Semifinal 2', { k: 'fable', seed: 2, win: 55 }, { k: 'meta', seed: 3, win: 45 }, [['10-4', 'Record', '9-5'], ['85-41', 'All-play', '81-45'], ['109', 'Average score', '108'], ['130', 'Best week', '148'], ['19-8', 'All-play, last 3 weeks', '11-16'], ['2', 'Head to head', '0']]]
+  ];
+  const semis = () => {
+    let [s, y0] = head('The semifinals', 'Regular season numbers for each matchup, and each team’s chance of winning it in my simulation.');
+    y0 += 8;
+    const cw = NARROW ? 404 : 356, ch = 356;
+    SEMIS.forEach(([label, a, b, rows], i) => {
+      const x = NARROW ? 8 : 8 + i * (cw + 32), y = y0 + (NARROW ? i * (ch + 18) : 0), xl = x + 62, xr = x + cw - 62, mid = x + cw / 2;
+      s += `<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="none" stroke="var(--rule)" rx="6"/>` + T(mid, y + 24, label, { cls: 't2', size: 11.5, anchor: 'middle' });
+      [[a, xl], [b, xr]].forEach(([t, cx]) => {
+        s += logo(t.k, cx - 24, y + 30, 48) + T(cx, y + 98, NAME[t.k], { size: 14, weight: 600, anchor: 'middle' }) + T(cx, y + 114, 'No. ' + t.seed + ' seed', { cls: 't2', size: 11, anchor: 'middle' });
+      });
+      s += T(mid, y + 62, 'vs', { cls: 't2', size: 15, weight: 600, anchor: 'middle' });
+      rows.forEach(([l, n, r], j) => {
+        const ry = y + 144 + j * 25, better = parseFloat(l) > parseFloat(r) ? 0 : parseFloat(l) < parseFloat(r) ? 1 : -1;
+        s += `<line x1="${x + 16}" x2="${x + cw - 16}" y1="${ry - 17}" y2="${ry - 17}" stroke="var(--rule)"/>`;
+        s += T(xl, ry, l, { size: 13, weight: better === 0 ? 700 : 400, cls: better === 0 ? 't1' : 't2', anchor: 'middle' }) + T(mid, ry, n, { cls: 't2', size: 11.5, anchor: 'middle' }) + T(xr, ry, r, { size: 13, weight: better === 1 ? 700 : 400, cls: better === 1 ? 't1' : 't2', anchor: 'middle' });
+      });
+      const by = y + ch - 44, bw = cw - 32, aw = bw * a.win / 100, col = a.k === 'espn' ? 'var(--sheet)' : 'var(--ink)';
+      s += `<rect x="${x + 16}" y="${by}" width="${aw - 1}" height="10" fill="${col}" rx="2"/><rect x="${x + 16 + aw + 1}" y="${by}" width="${bw - aw - 1}" height="10" fill="var(--muted)" rx="2"/>`;
+      s += T(x + 16, by + 29, a.win + '%', { size: 15, weight: 700 }) + T(mid, by + 28, 'chance to win', { cls: 't2', size: 11.5, anchor: 'middle' }) + T(x + cw - 16, by + 29, b.win + '%', { size: 15, weight: 700, anchor: 'end' });
+    });
+    return frame(y0 + (NARROW ? 2 * ch + 18 : ch) + 8, 'Semifinal preview: Spreadsheet against Qwen and Claude Fable against Muse', s);
+  };
+
   const FIELD = 'wins minus losses if every team had played every other team each week.';
   const charts = {
-    draft: [NARROW ? narrow : wide, 'Blue is the spreadsheet, black is the draft the AIs graded highest. No team’s grade of itself is counted. Ties in the standings are broken by total points. The rank correlation between grade and standings is −0.28 in football, −0.27 in hockey and 0.06 in basketball. 1 would be a perfect match, 0 is no link, and negative means better grades went with worse standings. The negative numbers are mostly the spreadsheet’s doing.'],
+    draft: [NARROW ? narrow : wide, 'Blue is the spreadsheet, black is the draft the AIs graded highest. No team’s grade of itself is counted. Ties in the standings are broken by total points. The rank correlation between grade and standings is −0.28 in football, −0.27 in hockey and 0.06 in basketball. The negative numbers are mostly the spreadsheet’s doing.'],
     football: [() => race(FB, 2, 'fable', 'The spreadsheet has pulled away in the last three weeks', 'Football: ' + FIELD, [-90, -60, -30, 0, 30, 60], 'Running record against the field in football, by week'), 'Blue is the spreadsheet, black is Claude Fable. Beat all nine other scores in a week and the line goes up 9. Lose to all nine and it goes down 9.'],
+    semis: [semis, 'All-play is the record if every team had played every other team each week. The simulation is explained below.'],
     odds: [odds, 'Blue is the spreadsheet, grey dots are the AIs, and darker dots are scores that overlap. Vertical lines are each team’s average. Odds come from 200,000 simulated playoffs.'],
     basketball: [() => race(BB, 1, 'fable', 'Claude Fable has caught the spreadsheet in basketball', 'Basketball: ' + FIELD, [-60, -40, -20, 0, 20, 40], 'Running record against the field in basketball, by week'), 'Blue is the spreadsheet, black is Claude Fable. There are 12 teams here, so a week can move a line by up to 11.'],
-    dead: [dead, 'Blue is the spreadsheet, black is the AIs. All three leagues combined, so one week in three leagues counts as three weeks of games. *Basketball only.']
+    dead: [dead, 'AIs only, all three leagues combined, so one week in three leagues counts as three weeks of games. *Basketball only.']
   };
   document.querySelectorAll('figure.chart[data-chart]').forEach(f => {
     const c = charts[f.dataset.chart]; if (!c) return;
