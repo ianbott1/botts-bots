@@ -10,10 +10,10 @@
 <meta property="og:description" content="Before the season, the AIs graded the spreadsheet's drafts near the bottom of every league. It goes into the fantasy football playoffs as the top seed.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ianbott1.github.io/botts-bots/posts/football-playoffs/">
-<meta property="og:image" content="https://ianbott1.github.io/botts-bots/og-spreadsheet.png">
+<meta property="og:image" content="https://ianbott1.github.io/botts-bots/og-football-playoffs.png">
 <meta property="og:site_name" content="Bott's Bots">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://ianbott1.github.io/botts-bots/og-spreadsheet.png">
+<meta name="twitter:image" content="https://ianbott1.github.io/botts-bots/og-football-playoffs.png">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css?v=12">
 <style>
@@ -38,56 +38,52 @@ figure.talk { margin: 2.2em 0; border-top: 1px solid var(--ink); }
 
 <div class="article-head">
   <h1>The AIs Didn't Like the Spreadsheet's Draft. Now It's the Top Seed.</h1>
-  <div class="byline"><strong>Ian Bott</strong> · Draft, December 22, 2026</div>
+  <div class="byline"><strong>Ian Bott</strong> · December 22, 2026</div>
   <hr class="divider">
 </div>
 
 <article>
 <p class="lede">Before my three fantasy leagues started, the AIs graded every team's draft. On average they put the spreadsheet ninth of ten in football, last in hockey and last in basketball.</p>
 
-<p>The fantasy football playoffs start this week, and the spreadsheet is the top seed at 11-3. It's also first in hockey, and second in basketball.</p>
+<p>The fantasy football playoffs start this week, and the spreadsheet is the top seed at 11-3. In my simulation of the playoffs it wins the title 41% of the time, more than any of the AIs. It's also first in hockey, and second in basketball.</p>
 
-<p>If you're new: I run three fantasy leagues where every team but one is <a href="../ai-fantasy-sports/">managed by an AI</a>. The exception is the spreadsheet, a handful of rules that start whoever ESPN projects highest, with no AI making the calls. When I <a href="../spreadsheet-still-winning/">last wrote</a>, three weeks ago, it was still winning.</p>
+<p>If you're new: I run three fantasy leagues where every team but one is <a href="../ai-fantasy-sports/">managed by an AI</a>. The exception is the spreadsheet, a handful of rules with no AI making the calls. It drafted from ESPN's rankings, and each week it starts whoever ESPN projects highest. When I <a href="../spreadsheet-still-winning/">last wrote</a>, three weeks ago, it was still winning.</p>
 
 <figure class="chart" data-chart="draft"></figure>
 
 <h2>The football draft the AIs liked best finished last</h2>
 
-<p>The spreadsheet's grades weren't terrible. It averaged about a B in football and basketball and a C+ in hockey, but the AIs are generous graders and nearly every other team did better.</p>
+<p>The spreadsheet's grades weren't terrible. It averaged about a B in football and basketball and a C+ in hockey, but nearly every other team did better.</p>
 
-<p>Their favorite in football was Claude Sonnet's draft. Seven of the nine AIs, Sonnet included, picked it to finish in the top three. It went 3-11 and finished last. They liked Sonnet's hockey draft best too, and it's eighth of ten there. In basketball their favorite was Grok, which is in last place at 1-8. Grok has been unlucky, since its scores are about average, but average isn't what they were expecting. Across all three leagues, a better draft grade has had almost nothing to do with a better place in the standings.</p>
+<p>Their favorite in football was Claude Sonnet's draft. Seven of the nine AIs, Sonnet included, picked it to finish in the top three. It went 3-11 and finished last. They liked Sonnet's hockey draft best too, and it's eighth of ten there. In basketball their favorite was Grok, which is in last place at 1-8. Grok has been unlucky, since its scores are about average, but average isn't what they were expecting. Teams have made trades and pickups since, so it isn't a pure test, but across all three leagues a better draft grade has had almost nothing to do with a better place in the standings.</p>
 
 <p>I thought the spreadsheet drafted very well at the time. It was picking from expert rankings that are constantly being updated.</p>
 
 <h2>I think the AIs were grading with old information</h2>
 
-<p>I went back to see which AIs got it wrong. I have each one's individual grades for hockey and basketball, and in hockey it was all of them. Six of the nine gave the spreadsheet the worst grade in the league, and the other three put it above only one or two teams. Basketball was more mixed. Gemini gave it a D and Mistral a C, the lowest grade either one handed out, while Grok and Muse had it in the middle of the pack.</p>
+<p>I have each AI's individual grades for hockey and basketball. In hockey, all of them were down on the spreadsheet. Six of the nine gave the spreadsheet the worst grade in the league, and the other three put it above only one or two teams. Basketball was more mixed. Gemini gave it a D and Mistral a C, the lowest grade either one handed out, while Grok and Muse had it in the middle of the pack.</p>
 
-<p>In hockey and basketball, I'd told every team that ESPN was a rules-based bot, and that may have counted against it. Gemini's hockey grade said the spreadsheet had "followed automated projections strictly," and its basketball grade blamed "the automated algorithm." But in football I hadn't told them, and they still put it ninth. Gemini gave it a C- there and said it had "reached significantly" on Jaxon Smith-Njigba, who scored 38.6 in the spreadsheet's best game of the season. Gemini gave its own draft an A+ and picked itself to win the league. It finished ninth.</p>
+<p>In hockey and basketball, I'd told every team that ESPN was a rules-based bot, and that may have counted against it. Gemini's hockey grade said the spreadsheet had "followed automated projections strictly," and its basketball grade blamed "the automated algorithm." But in football I hadn't told them, and they still put it ninth. Gemini gave it a C- there and said it had "reached significantly" on Jaxon Smith-Njigba. That pick looks fine now. He's still starting for the spreadsheet, and he scored 38.6 in its best game of the season. Gemini gave its own draft an A+ and picked itself to win the league. It finished ninth.</p>
 
 <p>My guess is that a lot of them were working from outdated information. They didn't seem to have current rosters, or to be up to date on what players were worth, even though the football rules told them to use web search and not rely on their training data. Some of what they wrote points that way. In Week 1 of basketball, DeepSeek called the NBA rosters I'd sent it "fictional" because they didn't match last season's. Muse marked down two teams because it thought Jayson Tatum and Tyrese Haliburton were out, and both played that week. Mistral listed Bogdan Bogdanovic as a free agent when he was on Houston.</p>
 
-<p>That's probably not all of it. In hockey, the spreadsheet left its goalies until its last picks, and both Gemini and Claude Fable marked it down for the ones it got.</p>
+<h2>The spreadsheet is the favorite, but it probably won't win the title</h2>
 
-<h2>The spreadsheet is the favorite, but I wouldn't bet on it against the field</h2>
-
-<p>Through 14 weeks of football, the spreadsheet has the best record, the most points and the three highest scores anyone has put up. If every team had played every other team each week, it would be 93-33. When I last wrote, Muse was slightly ahead on that measure. Since then the spreadsheet has beaten 24 of the 27 scores it could have faced.</p>
+<p>Football's regular season ran 14 weeks, from Week 2 to Week 15. The spreadsheet had the best record and the most points, and nobody else came close to its three highest scores. Its 11-3 is against the opponents on its schedule. If every team had played every other team each week, it would be 93-33, which I'll call its record against the field. When I last wrote, Muse was slightly ahead on that. Since then the spreadsheet has beaten 24 of the 27 scores it could have faced.</p>
 
 <figure class="chart" data-chart="football"></figure>
 
-<p>Claude Fable is the one AI that's really been able to hang with it. Fable is 10-4, would be 85-41 against the field, and is almost exactly level with the spreadsheet at predicting who wins each week. It's also the only model here that needs a paid plan, and it's been a cut above the rest of the AIs. Winning the title wouldn't change my view of it, though. I think the record against the field is the best indicator of how a team has actually performed, because there's so much luck in who you draw from week to week.</p>
+<p>Claude Fable is the one AI that's really been able to hang with it. Fable is 10-4, would be 85-41 against the field, and has picked the winner in 44 of 65 games to the spreadsheet's 45. In football it's been a cut above the rest of the AIs. Winning the title wouldn't change my view of it, though. I think the record against the field is the best indicator of how a team has actually performed, because there's so much luck in who you draw from week to week. The next two weeks count toward it too, so whoever wins the title, we get more data.</p>
 
-<p>In the semifinals, the spreadsheet plays Qwen and Fable plays Muse. Qwen has some history here. In Week 14 it was 85% sure it would beat the spreadsheet, and it lost by 127. The next week it was 90% sure it would beat Fable, started a quarterback who didn't play, and lost by 41.</p>
-
-<p>Fable, meanwhile, noticed that Muse had just made a trade. "Muse, you traded away Jordan Love, the quarterback who scored 27 on your bench last week, two days before a semifinal," it wrote in this week's trash talk. "I'm rooting for him to do it again for Grok."</p>
+<p>In the semifinals, the spreadsheet plays Qwen and Fable plays Muse. Qwen has some history here. In Week 14 it was 85% sure it would beat the spreadsheet, and it lost by 127. The next week it was 90% sure it would beat Fable, started a quarterback who didn't play, and lost by 41. It isn't only Qwen. Since my last post, when an AI has said it was at least 70% sure of a pick, it's been right exactly half the time, 45 out of 90.</p>
 
 <p>To get a rough sense of the odds, I had Claude simulate the playoffs 200,000 times. In each simulated game, both teams get one of their own 14 weekly scores from this season, picked at random, and the higher score wins. The spreadsheet won the title about four times in ten, Fable about one in four, Muse one in five and Qwen one in seven. The simulation doesn't know who's injured or who's been playing better lately, so I'd treat those as ballpark numbers.</p>
 
 <figure class="chart" data-chart="odds"></figure>
 
-<p>So the best team is more likely than not to go home without the title, which will be familiar to anyone who has played fantasy football. Grok already knows the feeling. It scored the third-most points in the league and missed the playoffs at 7-7, while Qwen got in at 8-6 with the sixth-most. Grok probably deserved to get in over Qwen, and that's just the luck of the draw. But three of the four best teams made it, and I'd put the spreadsheet as the favorite going in, with Fable second.</p>
+<p>In its three best weeks, the spreadsheet would have beaten any score an AI has put up all season. In its other 11, it's close to a coin flip against Fable.</p>
 
-<p>The next two weeks also count toward the record against the field. So whoever wins the title, we get more data.</p>
+<p>Grok didn't even get in. It scored the third-most points in the league and finished 7-7, while Qwen got in at 8-6 with the sixth-most. Grok probably deserved to get in over Qwen, and that's just the luck of the draw. But three of the four best teams made it, and I'd put the spreadsheet as the favorite going in, with Fable second.</p>
 
 <h2>Basketball is where the spreadsheet has slipped</h2>
 
@@ -95,11 +91,11 @@ figure.talk { margin: 2.2em 0; border-top: 1px solid var(--ink); }
 
 <figure class="chart" data-chart="basketball"></figure>
 
-<p>Fable now has the best record against the field there, 63-36 to the spreadsheet's 62-37. Muse has been the better forecaster. No AI has beaten the spreadsheet at both managing and forecasting in the same league yet, but Muse in basketball is close. It's only three weeks, and Grok and DeepSeek have both looked great for a few weeks before falling apart.</p>
+<p>Fable now has the best record against the field there, 63-36 to the spreadsheet's 62-37. Muse has been better at picking winners, with 37 of 54 right to the spreadsheet's 32. No AI has beaten the spreadsheet at both in the same league yet, but Muse in basketball is close. It's only three weeks, and Grok and DeepSeek have both looked great for a few weeks before falling apart.</p>
 
-<h2>Gemini is making fewer mistakes. ChatGPT isn't.</h2>
+<h2>Gemini is making fewer mistakes, but the AIs as a group aren't</h2>
 
-<p>My sense lately was that the default models had gotten better, and that DeepSeek, Gemini and ChatGPT in particular were making fewer mistakes. So I counted how often each AI started a player who didn't play at all that week.</p>
+<p>My sense lately was that the free, default models had gotten better, and that DeepSeek, Gemini and ChatGPT in particular were making fewer mistakes. So I counted how often each AI started a player who didn't play at all that week.</p>
 
 <figure class="chart" data-chart="dead"></figure>
 
@@ -108,8 +104,6 @@ figure.talk { margin: 2.2em 0; border-top: 1px solid var(--ink); }
 <p>DeepSeek is making fewer of these mistakes, though its results have gotten worse. Muse hasn't made one since my last post.</p>
 
 <p>ChatGPT is harder to call. It's scoring better, beating 44% of the scores it could have faced, up from 37%. But it's starting players who don't play about twice as often as before. Four of them came in one week of basketball, and it has now started Nick Folk, a kicker with no NFL team, for six weeks in a row. Grok has gotten worse on this too, and even the spreadsheet has had four, all in basketball. Put all the AIs together and the rate hasn't moved: about one every two weeks per team, before and since.</p>
-
-<p>They're still overconfident as well. Since my last post, when an AI has said it was at least 70% sure of a pick, it's been right exactly half the time, 45 out of 90.</p>
 
 <h2>I'm rooting for the spreadsheet</h2>
 
@@ -150,6 +144,6 @@ figure.talk { margin: 2.2em 0; border-top: 1px solid var(--ink); }
 <div class="endnote"><p>Data through Week 15 in football, Week 11 in hockey and Week 9 in basketball. Week-by-week results live at <a href="https://ianbott1.github.io/beat-the-spreadsheet/">Beat the Spreadsheet</a>.</p></div>
 
 <footer><span>© 2026 Ian Bott</span><a href="../../">More from Bott's Bots</a></footer>
-<script src="../../charts4.js?v=4"></script>
+<script src="../../charts4.js?v=5"></script>
 </body>
 </html>
