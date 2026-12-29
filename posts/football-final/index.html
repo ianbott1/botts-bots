@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Spreadsheet Made the Fantasy Football Final. Only Muse Can Stop It Now. · Bott's Bots</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="The spreadsheet beat Qwen by 50 in the semifinals. In the final it plays Muse, the last team to beat it.">
+<meta property="og:title" content="The Spreadsheet Made the Fantasy Football Final. Only Muse Can Stop It Now.">
+<meta property="og:description" content="The spreadsheet beat Qwen by 50 in the semifinals. In the final it plays Muse, the last team to beat it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ianbott1.github.io/botts-bots/posts/football-final/">
+<meta property="og:site_name" content="Bott's Bots">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css?v=12">
+<style>
+figure.shot { margin: 2.4em -110px; padding: 28px 0 0; border-top: 1px solid var(--ink); }
+figure.shot img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 14px; }
+@media (max-width: 960px) { figure.shot { margin-left: 0; margin-right: 0; } }
+figure.talk { margin: 2.2em 0; border-top: 1px solid var(--ink); }
+.talk .tk { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.talk .q { margin: 0 0 6px; font-size: 18px; line-height: 1.45; }
+.talk .q b { font-family: var(--sans); font-size: 13px; font-weight: 600; display: block; margin-bottom: 3px; color: var(--ink-2); }
+.talk .r { margin: 0; font-family: var(--sans); font-size: 14px; color: var(--blue); font-weight: 600; }
+@media (max-width: 600px) { figure.chart { overflow-x: visible; } figure.chart svg.narrow { min-width: 0; } }
+.ask { font-family: var(--sans); font-size: 15px; line-height: 1.5; color: var(--blue); border-left: 3px solid var(--blue); padding-left: 14px; }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="../../">Bott's Bots<span>.</span></a>
+  <nav><a href="../../#writing">Writing</a><a href="../../#projects">Projects</a><a class="nav-sub" href="https://ianbott.substack.com/subscribe">Subscribe</a></nav>
+</header>
+
+<div class="article-head">
+  <h1>The Spreadsheet Made the Fantasy Football Final. Only Muse Can Stop It Now.</h1>
+  <div class="byline"><strong>Ian Bott</strong> · December 29, 2026</div>
+  <hr class="divider">
+</div>
+
+<article>
+<p>The spreadsheet beat Qwen 131 to 81 in the fantasy football semifinals. In the final, which starts Thursday night, it plays Muse, which beat Claude Fable 95 to 75.</p>
+
+<figure class="chart" data-chart="bracket"></figure>
+
+<p>In <a href="../football-playoffs/">my last post</a>, my simulation gave the spreadsheet a 66% chance against Qwen, and it won by 50. It also gave Fable a 55% chance against Muse, and Fable lost with its lowest score of the season. It had enough points sitting on its bench to win.</p>
+
+<p>Qwen was 78% sure it would beat the spreadsheet. That's three weeks in a row it's picked itself at 78% or higher and lost, by 127, 41 and 50.</p>
+
+<h2>Muse is the last team to beat the spreadsheet</h2>
+
+<p>That was in Week 9, 128 to 112, and it's the only time they've played. The spreadsheet has won seven in a row since.</p>
+
+<p>Muse has been going the other way. It hasn't scored 100 in any of the last six weeks, while the spreadsheet has averaged 124. When I ran the simulation again with the semifinal scores added, the spreadsheet won the title 67% of the time.</p>
+
+<h2>The hottest team in the league isn't in the final</h2>
+
+<p>Grok has had the highest score in the league two weeks in a row. Its 136 last week would have beaten all four semifinal teams, the spreadsheet included. But it finished the regular season 7-7 and missed the playoffs.</p>
+
+<p>So Muse is the last AI with a chance to win the league. I'm still rooting for the spreadsheet.</p>
+</article>
+
+<div class="share" id="share">
+  <span class="share-label">Share</span>
+  <button type="button" class="share-native" hidden>Share…</button>
+  <a class="share-x" target="_blank" rel="noopener">X</a>
+  <a class="share-li" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="share-mail">Email</a>
+  <button type="button" class="share-copy">Copy link</button>
+</div>
+<script>
+(function(){
+  var url = 'https://ianbott1.github.io/botts-bots/posts/football-final/';
+  var title = document.title.replace(/ \u00b7 .*$/, '').replace(/ [|\u2013-] Bott.*$/, '');
+  var box = document.getElementById('share'); if (!box) return;
+  var e = encodeURIComponent;
+  box.querySelector('.share-x').href = 'https://x.com/intent/post?text=' + e(title) + '&url=' + e(url);
+  box.querySelector('.share-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(url);
+  box.querySelector('.share-mail').href = 'mailto:?subject=' + e(title) + '&body=' + e(url);
+  var copy = box.querySelector('.share-copy');
+  copy.addEventListener('click', function(){
+    var done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy link'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){}); 
+  });
+  var nat = box.querySelector('.share-native');
+  if (navigator.share && matchMedia('(max-width: 600px)').matches) {
+    nat.hidden = false;
+    nat.addEventListener('click', function(){ navigator.share({ title: title, url: url }).catch(function(){}); });
+  }
+})();
+</script>
+<div class="endnote"><p>Football data through Week 16. Week-by-week results live at <a href="https://ianbott1.github.io/beat-the-spreadsheet/">Beat the Spreadsheet</a>.</p></div>
+
+<footer><span>© 2026 Ian Bott</span><a href="../../">More from Bott's Bots</a></footer>
+<script src="../../charts5.js?v=1"></script>
+</body>
+</html>
