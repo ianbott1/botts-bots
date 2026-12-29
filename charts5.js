@@ -35,24 +35,19 @@
     const H = y2 + g.row * 2 + 14;
     return `<svg viewBox="0 0 ${g.W} ${H}" role="img" aria-label="Playoff bracket: the spreadsheet beat Qwen 131 to 81, Muse beat Claude Fable 95 to 75, and the spreadsheet plays Muse in the final"${NARROW ? ' class="narrow"' : ''}>${s}</svg>`;
   };
-  // [team, all-play wins, all-play losses, actual record], regular season
+  // [team, all-play wins, all-play losses, actual record], regular season, top five of ten
   const ALLPLAY = [
     ['espn', 93, 33, '11-3'],
     ['fable', 85, 41, '10-4'],
     ['meta', 81, 45, '9-5'],
     ['grok', 78, 48, '7-7'],
     ['qwen', 67, 59, '8-6'],
-    ['kimi', 64, 62, '7-7'],
-    ['chatgpt', 56, 70, '5-9'],
-    ['deepseek', 47, 79, '5-9'],
-    ['sonnet', 35, 91, '3-11'],
-    ['gemini', 24, 102, '5-9']
   ];
   const allplay = () => {
     const W = NARROW ? 420 : 760, rh = NARROW ? 31 : 32, bx = NARROW ? 146 : 176, bw = NARROW ? 142 : 400, xa = NARROW ? 350 : 660, xr = W - 8;
     let y = NARROW ? 22 : 28, s = '';
     (NARROW ? ['By all-play record, Grok would have made the', 'playoffs instead of Qwen'] : ['By all-play record, Grok would have made the playoffs instead of Qwen']).forEach(l => { s += T(8, y, l, { size: NARROW ? 16.5 : 17, weight: 600 }); y += 21; });
-    (NARROW ? ['Regular season record if every team had played', 'every other team each week, next to its actual record.'] : ['Regular season record if every team had played every other team each week, next to its actual record.']).forEach(l => { y += 2; s += T(8, y, l, { cls: 't2' }); y += 14; });
+    (NARROW ? ['Top five teams. All-play is nine games a week for', '14 weeks, so 126 in the regular season.'] : ['Top five teams. All-play is nine games a week for 14 weeks, so 126 in the regular season.']).forEach(l => { y += 2; s += T(8, y, l, { cls: 't2' }); y += 14; });
     y += 14;
     s += T(xa, y, 'All-play', { cls: 't2', size: 11.5, anchor: 'end' }) + T(xr, y, 'Actual', { cls: 't2', size: 11.5, anchor: 'end' });
     y += 10;
@@ -63,7 +58,7 @@
       s += `<rect x="${bx}" y="${cy - 8}" width="${(bw * w / 126).toFixed(1)}" height="16" rx="3" fill="${sheet ? 'var(--sheet)' : SEED[k] ? 'var(--ink)' : 'var(--muted)'}"/>`;
       s += T(xa, cy + 4.5, w + '-' + l, { ...o, anchor: 'end' }) + T(xr, cy + 4.5, rec, { ...o, anchor: 'end' });
     });
-    return `<svg viewBox="0 0 ${W} ${y + rh * ALLPLAY.length + 8}" role="img" aria-label="All-play and actual regular season records for the ten football teams. Grok ranks fourth on all-play at 78-48 but went 7-7 and missed the playoffs."${NARROW ? ' class="narrow"' : ''}>${s}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${y + rh * ALLPLAY.length + 8}" role="img" aria-label="All-play and actual regular season records for the top five of ten football teams. Grok ranks fourth on all-play at 78-48 but went 7-7 and missed the playoffs."${NARROW ? ' class="narrow"' : ''}>${s}</svg>`;
   };
   const CHARTS = { bracket: [bracket, ''], allplay: [allplay, ''] };
   document.querySelectorAll('figure[data-chart]').forEach(f => { const c = CHARTS[f.dataset.chart]; if (c) f.innerHTML = c[0]() + (c[1] ? `<figcaption>${c[1]}</figcaption>` : ''); });
