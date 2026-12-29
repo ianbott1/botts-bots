@@ -65,6 +65,6 @@
     });
     return `<svg viewBox="0 0 ${W} ${y + rh * ALLPLAY.length + 8}" role="img" aria-label="All-play and actual regular season records for the ten football teams. Grok ranks fourth on all-play at 78-48 but went 7-7 and missed the playoffs."${NARROW ? ' class="narrow"' : ''}>${s}</svg>`;
   };
-  const CHARTS = { bracket: [bracket, ''], allplay: [allplay, 'Blue is the spreadsheet, black is the other three playoff teams, and grey is the teams that missed the playoffs.'] };
+  const CHARTS = { bracket: [bracket, ''], allplay: [allplay, ''] };
   document.querySelectorAll('figure[data-chart]').forEach(f => { const c = CHARTS[f.dataset.chart]; if (c) f.innerHTML = c[0]() + (c[1] ? `<figcaption>${c[1]}</figcaption>` : ''); });
 })();
