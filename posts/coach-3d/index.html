@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My AI Video Games Went From Dots to 3D in Ten Days · Bott's Bots</title>
+<meta name="description" content="Seven sports games built with AI went from dots on a diagram to 3D in ten days. The same goal at each step, what went wrong on the first night, and how much less I had to do.">
+<meta property="og:title" content="My AI Video Games Went From Dots to 3D in Ten Days">
+<meta property="og:description" content="Seven sports games built with AI went from dots on a diagram to 3D in ten days. The same goal at each step, what went wrong on the first night, and how much less I had to do.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ianbott1.github.io/botts-bots/posts/coach-3d/">
+<meta property="og:image" content="https://ianbott1.github.io/botts-bots/og-coach-3d.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Bott's Bots">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ianbott1.github.io/botts-bots/og-coach-3d.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css?v=12">
+<style>
+figure.clip { margin: 2.4em -110px; padding: 28px 0 0; border-top: 1px solid var(--ink); }
+figure.clip video { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: #0b0f1a; }
+figure.clip figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 14px; }
+figure.clip .clip-cap { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin: 0 0 12px; }
+@media (max-width: 960px) { figure.clip { margin-left: 0; margin-right: 0; } }
+figure.shot { margin: 2.4em -110px; padding: 28px 0 0; border-top: 1px solid var(--ink); }
+figure.shot img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figure.shot figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-2); margin-top: 14px; }
+@media (max-width: 960px) { figure.shot { margin-left: 0; margin-right: 0; } }
+article h3 { font-family: var(--sans); font-weight: 700; font-size: 23px; line-height: 1.25; letter-spacing: -0.022em; margin: 2.1em 0 0.6em; }
+article a.cta { color: var(--blue); font-weight: 600; text-decoration-thickness: 2px; }
+article h2 a.cta { text-decoration-thickness: 3px; }
+article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #f4f5f8; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+@media (max-width: 700px) { article h3 { font-size: 20px; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <a class="wordmark" href="../../">Bott's Bots<span>.</span></a>
+  <nav><a href="../../#writing">Writing</a><a href="../../#projects">Projects</a><a class="nav-sub" href="https://ianbott.substack.com/subscribe">Subscribe</a></nav>
+</header>
+
+<div class="article-head">
+  <h1>My AI Video Games Went From Dots to 3D in Ten Days</h1>
+  <div class="byline"><strong>Ian Bott</strong> &middot; December 31, 2026</div>
+  <hr class="divider">
+</div>
+
+<article>
+<p class="lede">Two weeks ago I wrote about <a href="../seven-games-ai/">using AI to build seven sports-management games</a>. The players in them were dots on a diagram. Now they're in 3D, and I've been blown away by how fast it happened.</p>
+
+<figure class="clip">
+  <video controls playsinline preload="metadata" poster="https://ianbott1.github.io/coach/media/coach-trailer.jpg" aria-label="The Coach trailer"><source src="https://ianbott1.github.io/coach/media/coach-trailer.mp4" type="video/mp4">Your browser can't play this clip. <a href="https://ianbott1.github.io/coach/media/coach-trailer.mp4">Download it here.</a></video>
+  <figcaption>The trailer for Coach, my seven games. 65 seconds, with sound.</figcaption>
+</figure>
+
+<h2>The first 3D version took seven minutes</h2>
+
+<p>Anthropic launched Claude Opus 5.6 on December 21. I'd been told it was much better at building games, including in 3D, so I switched that night and asked it to go through all seven games and make them much better.</p>
+
+<p>Seven minutes later it had a first 3D version of all seven. By the next evening, 19 hours after I asked, 3D was live. It was an immediate unlock.</p>
+
+<h2>It looked bad, but you could see the potential</h2>
+
+<p>Quite a lot of things looked wrong. The players looked very unrealistic, their faces in particular. The physics were totally off. The ball would veer in different directions, people would stand still, and it didn't feel like a real game.</p>
+
+<figure class="clip">
+  <video controls muted loop playsinline preload="metadata" poster="hockey.jpg" aria-label="The same hockey goal in 2D, in the first 3D version and now"><source src="hockey.mp4" type="video/mp4">Your browser can't play this clip. <a href="hockey.mp4">Download it here.</a></video>
+  <figcaption>The same hockey goal three times: in 2D, on the first night of 3D, and now. The first-night version was never released. The uniforms have changed since.</figcaption>
+</figure>
+
+<h2>Free libraries of real movement helped fix it</h2>
+
+<p>We found free libraries of real movement and built them in. The walks, runs, throws and swings are recordings of real people, from Carnegie Mellon's motion capture library. The soccer is based on tracking data from 20 real A-League matches, and the basketball on 600 real possessions, both from <a href="https://github.com/SkillCorner/opendata">SkillCorner's</a> open data. The faces are built from <a href="http://www.makehumancommunity.org/">MakeHuman</a>, a free library of human models.</p>
+
+<figure class="clip">
+  <video controls muted loop playsinline preload="metadata" poster="soccer.jpg" aria-label="The same soccer goal in 2D, in the first 3D version and now"><source src="soccer.mp4" type="video/mp4">Your browser can't play this clip. <a href="soccer.mp4">Download it here.</a></video>
+  <figcaption>The same soccer goal, from 2D to now.</figcaption>
+</figure>
+
+<p>The rest was iteration. I played the games and sent back what looked wrong, 91 numbered notes on December 27 alone. I asked for players who "look like actual people not barbies". The crowd "sounds like wind". "The wrong team is celebrating after a touchdown." I also kept sending the games to my three AI testers, Instinct, Muse and Grok Bot, with a focus on realism.</p>
+
+<p>Then there are all the plays that weren't built in. I suggested some and had Claude look for others that were missing. So now there are slap shots, and-ones, tip-ins, Hail Marys, bicycle kicks and own goals.</p>
+
+<figure class="clip">
+  <video controls muted loop playsinline preload="metadata" poster="football.jpg" aria-label="The same touchdown run in 2D, in the first 3D version and now"><source src="football.mp4" type="video/mp4">Your browser can't play this clip. <a href="football.mp4">Download it here.</a></video>
+  <figcaption>The same 64-yard touchdown run, from 2D to now.</figcaption>
+</figure>
+
+<h2>I sent a third as many messages for about the same amount of work</h2>
+
+<p>Beyond the 3D, the big change is how independently it works. Before, it felt like I had to be constantly making decisions. Now I can give it a clear objective and it can go at length on its own.</p>
+
+<p>In my last six days with Opus 5, I sent 109 messages and it made 449 changes to the games. In my first six days with Opus 5.6, I sent 36 messages and it made 399. Some of that is because it was Christmas week and I was around less. But on Christmas night I told it to find real movement data for all the sports, and it was still making changes 19 hours later.</p>
+
+<h2>I'd now call them 7 out of 10 games</h2>
+
+<p>Two weeks ago I called them 6/10. In their latest reviews, Muse scores the seven games between 7.5 and 8.5, and Instinct between 7.4 and 8.4. Grok Bot, the hardest marker, was at about 6 last time and gave them 7 to 7.5 on Christmas Day.</p>
+
+<p>For me they're now at least a 7. The faces still aren't at the level of the big games on the market, but they're pretty good. What's left is making them fully realistic, and making them exciting.</p>
+
+<h2>Many more people will be able to build software this year</h2>
+
+<p>On the same day Opus 5.6 came out, Boris Cherny, who created Claude Code, wrote that we're entering <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">the software singularity</a>, "the point at which software becomes faster to build than to plan." He points out that in March 2025 a model could finish a task of about fifty minutes on its own, measured in how long it would take a skilled person. Now it's thirty to forty hours.</p>
+
+<p>That matches what I've seen. The first 3D version took seven minutes. Making it good has taken ten days of playing, testing and sending notes, and it's not finished. But I expect many people to be able to build software in the next year with relative ease.</p>
+
+<h2>Next I need people to play them</h2>
+
+<p>It's a crowded market, with a lot of people making games. But I feel these are ahead of most of what I've seen, and there's clearly a gap between what's out there and what's possible with enough iteration. I'm starting to test out marketing them on X.</p>
+
+<p>These links open the games in 3D, and they're best on a laptop: <a href="https://ianbott1.github.io/coach/football-coach-pro.html?3d=1">Pro football</a>, <a href="https://ianbott1.github.io/coach/football-coach.html?3d=1">college football</a>, <a href="https://ianbott1.github.io/coach/basketball-coach-pro.html?3d=1">pro basketball</a>, <a href="https://ianbott1.github.io/coach/basketball-coach.html?3d=1">college basketball</a>, <a href="https://ianbott1.github.io/coach/hockey-coach-pro.html?3d=1">hockey</a>, <a href="https://ianbott1.github.io/coach/soccer-coach.html?3d=1">soccer</a> and <a href="https://ianbott1.github.io/coach/baseball-coach-pro.html?3d=1">baseball</a>. Tell me what looks wrong.</p>
+
+<p><em>Claude Opus 5.6 helped me write this post too, from my answers to its questions.</em></p>
+</article>
+
+<div class="share" id="share">
+  <span class="share-label">Share</span>
+  <button type="button" class="share-native" hidden>Share…</button>
+  <a class="share-x" target="_blank" rel="noopener">X</a>
+  <a class="share-li" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="share-mail">Email</a>
+  <button type="button" class="share-copy">Copy link</button>
+</div>
+<script>
+(function(){
+  var url = 'https://ianbott1.github.io/botts-bots/posts/coach-3d/';
+  var title = document.title.replace(/ \u00b7 .*$/, '').replace(/ [|\u2013-] Bott.*$/, '');
+  var box = document.getElementById('share'); if (!box) return;
+  var e = encodeURIComponent;
+  box.querySelector('.share-x').href = 'https://x.com/intent/post?text=' + e(title) + '&url=' + e(url);
+  box.querySelector('.share-li').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + e(url);
+  box.querySelector('.share-mail').href = 'mailto:?subject=' + e(title) + '&body=' + e(url);
+  var copy = box.querySelector('.share-copy');
+  copy.addEventListener('click', function(){
+    var done = function(){ copy.textContent = 'Copied'; setTimeout(function(){ copy.textContent = 'Copy link'; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function(){}); 
+  });
+  var nat = box.querySelector('.share-native');
+  if (navigator.share && matchMedia('(max-width: 600px)').matches) {
+    nat.hidden = false;
+    nat.addEventListener('click', function(){ navigator.share({ title: title, url: url }).catch(function(){}); });
+  }
+})();
+</script>
+<div class="endnote"><p>Motion data from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), created with funding from NSF EIA-0196217. Tracking data from SkillCorner. Heads and faces from MakeHuman.</p></div>
+
+<footer><span>© 2026 Ian Bott</span><a href="../../">More from Bott's Bots</a></footer>
+</body>
+</html>
