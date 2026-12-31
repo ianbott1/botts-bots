@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My AI Video Games Went From Dots to 3D in Ten Days · Bott's Bots</title>
-<meta name="description" content="Seven sports games built with AI went from dots on a diagram to 3D in ten days. The same goal at each step, what went wrong on the first night, and how much less I had to do.">
+<meta name="description" content="Seven sports games built with AI went from dots on a diagram to 3D in ten days. The same plays at each step, and what I had to do to get there.">
 <meta property="og:title" content="My AI Video Games Went From Dots to 3D in Ten Days">
-<meta property="og:description" content="Seven sports games built with AI went from dots on a diagram to 3D in ten days. The same goal at each step, what went wrong on the first night, and how much less I had to do.">
+<meta property="og:description" content="Seven sports games built with AI went from dots on a diagram to 3D in ten days. The same plays at each step, and what I had to do to get there.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://ianbott1.github.io/botts-bots/posts/coach-3d/">
 <meta property="og:image" content="https://ianbott1.github.io/botts-bots/og-coach-3d.png">
@@ -48,69 +48,83 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 </div>
 
 <article>
-<p class="lede">Two weeks ago I wrote about <a href="../seven-games-ai/">using AI to build seven sports-management games</a>. The players in them were dots on a diagram. Now they're in 3D, and I've been blown away by how fast it happened.</p>
+<p class="lede">Two weeks ago I wrote about <a href="../seven-games-ai/">using AI to build seven sports games</a>. In Coach, you run a team: you pick the lineup, set the game plan and watch the match play out. The players were dots on a diagram. Now they're in 3D, and I've been blown away by how fast it happened.</p>
 
 <figure class="clip">
-  <video controls playsinline preload="metadata" poster="https://ianbott1.github.io/coach/media/coach-trailer.jpg" aria-label="The Coach trailer"><source src="https://ianbott1.github.io/coach/media/coach-trailer.mp4" type="video/mp4">Your browser can't play this clip. <a href="https://ianbott1.github.io/coach/media/coach-trailer.mp4">Download it here.</a></video>
-  <figcaption>The trailer for Coach, my seven games. 65 seconds, with sound.</figcaption>
+  <video controls muted loop playsinline preload="metadata" poster="hockey.jpg" aria-label="The same hockey goal in 2D, on the first night of 3D and now"><source src="hockey.mp4" type="video/mp4">Your browser can't play this clip. <a href="hockey.mp4">Download it here.</a></video>
+  <figcaption>The same hockey goal in 2D, on the first night of 3D, and now. I never released the first-night version. The uniforms have changed since.</figcaption>
 </figure>
 
 <h2>The first 3D version took seven minutes</h2>
 
-<p>Anthropic launched Claude Opus 5.6 on December 21. I'd been told it was much better at building games, including in 3D, so I switched that night and asked it to go through all seven games and make them much better.</p>
+<p>Anthropic launched Claude Opus 5.6 on December 21. I'd heard it was much better at building games, including in 3D, so that night I switched over from Opus 5, the Claude model I'd been using. I asked it to go through all seven games and make them much better.</p>
 
-<p>Seven minutes later it had a first 3D version of all seven. By the next evening, 19 hours after I asked, 3D was live. It was an immediate unlock.</p>
+<p>Seven minutes later, you could watch a match in 3D in every one of them. It was rough. The players were tiny, and the hockey and basketball arenas were empty. By the next evening, 19 hours after I asked, a better version was live for anyone to play.</p>
 
 <h2>It looked bad, but you could see the potential</h2>
 
-<p>Quite a lot of things looked wrong. The players looked very unrealistic, their faces in particular. The physics were totally off. The ball would veer in different directions, people would stand still, and it didn't feel like a real game.</p>
+<p>Quite a lot of things looked wrong. The physics were totally off. The ball would veer in different directions, people would stand still, and it didn't feel like a real game. The faces were the worst part. In my first notes I asked for players who "look like actual people not barbies".</p>
 
-<figure class="clip">
-  <video controls muted loop playsinline preload="metadata" poster="hockey.jpg" aria-label="The same hockey goal in 2D, in the first 3D version and now"><source src="hockey.mp4" type="video/mp4">Your browser can't play this clip. <a href="hockey.mp4">Download it here.</a></video>
-  <figcaption>The same hockey goal three times: in 2D, on the first night of 3D, and now. The first-night version was never released. The uniforms have changed since.</figcaption>
+<figure class="shot">
+  <img src="faces.jpg" alt="Four basketball players in close-up, shown twice. On December 22 they look like plastic dolls in front of a cartoon crowd. On December 25 they have realistic skin, hair and expressions.">
+  <figcaption>The same four basketball players in the first 3D release and three days later.</figcaption>
 </figure>
 
-<h2>Free libraries of real movement helped fix it</h2>
+<h2>My job was mostly saying what looked wrong</h2>
 
-<p>We found free libraries of real movement and built them in. The walks, runs, throws and swings are recordings of real people, from Carnegie Mellon's motion capture library. The soccer is based on tracking data from 20 real A-League matches, and the basketball on 600 real possessions, both from <a href="https://github.com/SkillCorner/opendata">SkillCorner's</a> open data. The faces are built from <a href="http://www.makehumancommunity.org/">MakeHuman</a>, a free library of human models.</p>
+<p>I played the games and sent back notes, 91 of them on December 27 alone. These are from the first two days:</p>
+
+<ul>
+<li>"The quarterback turns around after hiking the ball for some reason"</li>
+<li>"The wrong team is celebrating after a touchdown"</li>
+<li>"My team punted from the opponents 15 yard line"</li>
+<li>The crowd "sounds like wind"</li>
+</ul>
+
+<p>I also kept sending the games to Instinct, Muse and Grok Bot, three other AIs I have play and score them, with a focus on realism.</p>
 
 <figure class="clip">
-  <video controls muted loop playsinline preload="metadata" poster="soccer.jpg" aria-label="The same soccer goal in 2D, in the first 3D version and now"><source src="soccer.mp4" type="video/mp4">Your browser can't play this clip. <a href="soccer.mp4">Download it here.</a></video>
-  <figcaption>The same soccer goal, from 2D to now.</figcaption>
+  <video controls muted loop playsinline preload="metadata" poster="football.jpg" aria-label="The same touchdown run in 2D, on the first night of 3D and now"><source src="football.mp4" type="video/mp4">Your browser can't play this clip. <a href="football.mp4">Download it here.</a></video>
+  <figcaption>The same 64-yard touchdown run in 2D, on the first night of 3D, and now.</figcaption>
 </figure>
 
-<p>The rest was iteration. I played the games and sent back what looked wrong, 91 numbered notes on December 27 alone. I asked for players who "look like actual people not barbies". The crowd "sounds like wind". "The wrong team is celebrating after a touchdown." I also kept sending the games to my three AI testers, Instinct, Muse and Grok Bot, with a focus on realism.</p>
+<h2>Claude found real movement for the players to copy</h2>
 
-<p>Then there are all the plays that weren't built in. I suggested some and had Claude look for others that were missing. So now there are slap shots, and-ones, tip-ins, Hail Marys, bicycle kicks and own goals.</p>
+<p>What helped a lot was real movement. Claude found free recordings of real people walking, running and throwing, and built them into the games. The way soccer players move around the field is now based on 20 real matches. I suggested plays that were missing too, and had it look for others, so now you'll see things like Hail Marys and bicycle kicks.</p>
 
 <figure class="clip">
-  <video controls muted loop playsinline preload="metadata" poster="football.jpg" aria-label="The same touchdown run in 2D, in the first 3D version and now"><source src="football.mp4" type="video/mp4">Your browser can't play this clip. <a href="football.mp4">Download it here.</a></video>
-  <figcaption>The same 64-yard touchdown run, from 2D to now.</figcaption>
+  <video controls muted loop playsinline preload="metadata" poster="soccer.jpg" aria-label="The same soccer goal in 2D, on the first night of 3D and now"><source src="soccer.mp4" type="video/mp4">Your browser can't play this clip. <a href="soccer.mp4">Download it here.</a></video>
+  <figcaption>The same soccer goal in 2D, on the first night of 3D, and now.</figcaption>
 </figure>
 
-<h2>I sent a third as many messages for about the same amount of work</h2>
+<h2>I sent a third as many messages, and it made nearly as many updates</h2>
 
-<p>Beyond the 3D, the big change is how independently it works. Before, it felt like I had to be constantly making decisions. Now I can give it a clear objective and it can go at length on its own.</p>
+<p>Beyond the 3D, the big change is how much it can do on its own. Before, it felt like I had to be constantly making decisions. Now I can give it a clear objective and leave it. On Christmas night I asked it to find real movement data for the other sports. It worked through the night and into the next afternoon without hearing from me again.</p>
 
-<p>In my last six days with Opus 5, I sent 109 messages and it made 449 changes to the games. In my first six days with Opus 5.6, I sent 36 messages and it made 399. Some of that is because it was Christmas week and I was around less. But on Christmas night I told it to find real movement data for all the sports, and it was still making changes 19 hours later.</p>
+<p>In my last six days with Opus 5, I sent 109 messages and it saved 449 updates to the games. In my first six days with Opus 5.6, I sent 36 messages and it saved 399. The updates aren't all the same size, and it was Christmas week, so I was around less.</p>
 
-<h2>I'd now call them 7 out of 10 games</h2>
+<h2>I'd now give them at least a 7 out of 10</h2>
 
-<p>Two weeks ago I called them 6/10. In their latest reviews, Muse scores the seven games between 7.5 and 8.5, and Instinct between 7.4 and 8.4. Grok Bot, the hardest marker, was at about 6 last time and gave them 7 to 7.5 on Christmas Day.</p>
+<p>Two weeks ago I called them 6/10. For me they're now at least a 7. The faces still aren't at the level of the big games on the market, though they're pretty good from a distance. What's left is making them more realistic and more exciting.</p>
 
-<p>For me they're now at least a 7. The faces still aren't at the level of the big games on the market, but they're pretty good. What's left is making them fully realistic, and making them exciting.</p>
+<p>The AI testers don't all see a jump. Grok Bot, the hardest marker, went from about 6 to between 7 and 7.5 on Christmas Day. Muse had them at about 8 before 3D, and still does.</p>
 
-<h2>Many more people will be able to build software next year</h2>
+<h2>I expect many more people to build software next year</h2>
 
-<p>On the same day Opus 5.6 came out, Boris Cherny, who created Claude Code, wrote that we're entering <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">the software singularity</a>, "the point at which software becomes faster to build than to plan." He points out that in March 2025 a model could finish a task of about fifty minutes on its own, measured in how long it would take a skilled person. Now it's thirty to forty hours.</p>
+<p>The day Opus 5.6 came out, Boris Cherny, who created Claude Code at Anthropic, wrote that we're entering <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">the software singularity</a>, where software is faster to build than to plan. Getting seven games into 3D in seven minutes felt like that.</p>
 
-<p>That matches what I've seen. The first 3D version took seven minutes. Making it good has taken ten days of playing, testing and sending notes, and it's not finished. But I expect many people to be able to build software in the next year with relative ease.</p>
+<p>Getting them from there to a 7 has taken ten days, and my part was mostly playing them and noticing what was wrong. I expect many more people to be able to build software next year. They'll still have to do that part.</p>
 
-<h2>Next I need people to play them</h2>
+<h2>Now I need people to play them</h2>
 
-<p>It's a crowded market, with a lot of people making games. But I feel these are ahead of most of what I've seen, and there's clearly a gap between what's out there and what's possible with enough iteration. I'm starting to test out marketing them on X.</p>
+<figure class="clip">
+  <video controls playsinline preload="metadata" poster="https://ianbott1.github.io/coach/media/coach-trailer.jpg" aria-label="The Coach trailer"><source src="https://ianbott1.github.io/coach/media/coach-trailer.mp4" type="video/mp4">Your browser can't play this clip. <a href="https://ianbott1.github.io/coach/media/coach-trailer.mp4">Download it here.</a></video>
+  <figcaption>The Coach trailer. 65 seconds, with sound.</figcaption>
+</figure>
 
-<p>These links open the games in 3D, and they're best on a laptop: <a href="https://ianbott1.github.io/coach/football-coach-pro.html?3d=1">pro football</a>, <a href="https://ianbott1.github.io/coach/football-coach.html?3d=1">college football</a>, <a href="https://ianbott1.github.io/coach/basketball-coach-pro.html?3d=1">pro basketball</a>, <a href="https://ianbott1.github.io/coach/basketball-coach.html?3d=1">college basketball</a>, <a href="https://ianbott1.github.io/coach/hockey-coach-pro.html?3d=1">hockey</a>, <a href="https://ianbott1.github.io/coach/soccer-coach.html?3d=1">soccer</a> and <a href="https://ianbott1.github.io/coach/baseball-coach-pro.html?3d=1">baseball</a>. Tell me what looks wrong.</p>
+<p>They're free, they run in your browser, and they're best on a laptop. I'd start with <strong><a href="https://ianbott1.github.io/coach/hockey-coach-pro.html?3d=1">hockey</a></strong>. The others are <a href="https://ianbott1.github.io/coach/football-coach-pro.html?3d=1">pro football</a>, <a href="https://ianbott1.github.io/coach/football-coach.html?3d=1">college football</a>, <a href="https://ianbott1.github.io/coach/basketball-coach-pro.html?3d=1">pro basketball</a>, <a href="https://ianbott1.github.io/coach/basketball-coach.html?3d=1">college basketball</a>, <a href="https://ianbott1.github.io/coach/soccer-coach.html?3d=1">soccer</a> and <a href="https://ianbott1.github.io/coach/baseball-coach-pro.html?3d=1">baseball</a>. These links open in 3D, and you can still switch back to the dots.</p>
+
+<p>Play a match and tell me what looks wrong.</p>
 
 <p><em>Claude Opus 5.6 helped me write this post too, from my answers to its questions.</em></p>
 </article>
@@ -144,7 +158,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
   }
 })();
 </script>
-<div class="endnote"><p>Motion data from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), created with funding from NSF EIA-0196217. Tracking data from SkillCorner. Heads and faces from MakeHuman.</p></div>
+<div class="endnote"><p>Motion data from the CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu), created with funding from NSF EIA-0196217. Tracking data from SkillCorner: <a href="https://github.com/SkillCorner/opendata">20 A-League soccer matches</a> and <a href="https://github.com/SkillCorner/opendata-basketball">10 Spanish league basketball games</a>. Heads and faces built from MakeHuman.</p></div>
 
 <footer><span>© 2026 Ian Bott</span><a href="../../">More from Bott's Bots</a></footer>
 </body>
