@@ -48,7 +48,7 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 </div>
 
 <article>
-<p class="lede">Two weeks ago I wrote about <a href="../seven-games-ai/">using AI to build Coach</a>, my seven sports games. You run a team: you pick the lineup, set the game plan and watch the match play out. The players were previously dots on a diagram. Now they're in 3D, and I've been blown away by how quickly it's been possible to make progress.</p>
+<p class="lede">Two weeks ago I wrote about <a href="../seven-games-ai/">using AI to build Coach</a>, my seven sports games. You run a team: you pick the lineup, set the game plan and watch the match play out. The players were previously dots on a diagram. Ten days later they're in 3D, and I've been blown away by how quickly it's been possible to make progress.</p>
 
 <figure class="clip">
   <video controls playsinline preload="metadata" poster="https://ianbott1.github.io/coach/media/coach-trailer.jpg" aria-label="The Coach trailer"><source src="https://ianbott1.github.io/coach/media/coach-trailer.mp4" type="video/mp4">Your browser can't play this clip. <a href="https://ianbott1.github.io/coach/media/coach-trailer.mp4">Download it here.</a></video>
@@ -57,9 +57,9 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <h2>Opus 5.6 is far better at building in 3D</h2>
 
-<p>Anthropic launched Claude Opus 5.6 on December 21. I'd heard it was far better at building 3D games, so I switched over from Opus 5 that night and asked it to test out 3D.</p>
+<p>I'd tried 3D with Opus 5, and it wasn't really capable of it. Then Anthropic launched Claude Opus 5.6 on December 21. I'd heard it was far better at building 3D games, so I switched over that night and asked it to test out 3D.</p>
 
-<p>Within the hour, you could watch a match in 3D in all seven games. It was rough. The players were tiny, and the hockey and basketball arenas were empty. Over the next 24 hours, through iteration, a better version was live.</p>
+<p>Within the hour, you could watch a match in 3D in all seven games. It was rough. The players were tiny, and the hockey and basketball arenas were empty. Over the next 24 hours, through iteration, a better version went live.</p>
 
 <figure class="clip">
   <video controls muted loop playsinline preload="metadata" poster="hockey.jpg" aria-label="The same hockey goal in 2D, on the first night of 3D, and now."><source src="hockey.mp4" type="video/mp4">Your browser can't play this clip. <a href="hockey.mp4">Download it here.</a></video>
@@ -68,13 +68,13 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 
 <h2>The first versions defied the laws of physics</h2>
 
-<p>You could see the potential, but quite a lot of things looked wrong. The ball would float through the air, or make weird moves out of nowhere. Quarterbacks looked like they were throwing underhand. A pitcher's head appeared to come off while he was pitching. Soccer players would stand still for a few seconds for no apparent reason, or wait with the ball by the corner flag with nobody closing them down. They really didn't feel like good games.</p>
+<p>You could see the potential, but quite a lot of things looked wrong. The ball would float through the air, or make weird moves out of nowhere. Quarterbacks looked like they were throwing underhand. A pitcher's head appeared to come off while he was pitching. Soccer players would stand still for a few seconds for no apparent reason, or wait with the ball by the corner flag with nobody closing them down. They really didn't feel like real games.</p>
 
-<p>The faces were the worst part. They looked very strange, more like Barbies than actual people. They're still far from perfect, but they've improved, as you can see.</p>
+<p>The faces were the worst part. The day the first version went live, I told Claude they "should be improved to look like actual people not barbies." Three days later they had new skin, hair and expressions. They're still far from perfect, but they've improved, as you can see.</p>
 
 <figure class="shot">
-  <img src="faces.jpg" alt="Four basketball players in close-up, shown twice. On December 22 they look like plastic dolls in front of a cartoon crowd. On December 25 they have more realistic skin, hair and expressions.">
-  <figcaption>The same four basketball players in the first 3D release and three days later.</figcaption>
+  <img src="faces.jpg?v=2" alt="Four basketball players in close-up, shown three times. On December 22 they look like plastic dolls in front of a cartoon crowd. On December 25 they have more realistic skin, hair and expressions. On December 31 they are shown in their player photos, with finer hair and skin.">
+  <figcaption>The same four basketball players in the first 3D release, three days later, and in their player photos today.</figcaption>
 </figure>
 
 <h2>AI testers are limited when it comes to 3D</h2>
@@ -98,30 +98,34 @@ article code { font-size: 0.86em; font-feature-settings: "liga" 0; background: #
 <li><strong><a href="http://www.makehumancommunity.org/">MakeHuman</a></strong>, for heads, skin and faces</li>
 </ul>
 
-<p>You can see the improvement it unlocked in the way the players run, turn and celebrate:</p>
+<p>You can see the difference in how the players run, turn and celebrate:</p>
 
 <figure class="clip">
   <video controls muted loop playsinline preload="metadata" poster="soccer.jpg" aria-label="The same soccer goal in 2D, on the first night of 3D, and now."><source src="soccer.mp4" type="video/mp4">Your browser can't play this clip. <a href="soccer.mp4">Download it here.</a></video>
   <figcaption>The same soccer goal in 2D, on the first night of 3D, and now.</figcaption>
 </figure>
 
-<p>We also kept adding plays and moves that were missing. Football now has flea flickers, fake punts and Hail Marys. Basketball has euro steps, putbacks and poster dunks. Hockey has toe drags, hip checks and hats on the ice after a hat trick. Soccer has diving headers, overhead kicks and scissors kicks. Baseball has broken bats, bat flips and home runs taken back at the wall.</p>
+<p>We also kept adding plays that were missing, from flea flickers in football and euro steps in basketball to overhead kicks in soccer and hats on the ice after a hockey hat trick.</p>
 
 <h2>I can hand off far more of the work</h2>
 
-<p>Beyond the 3D, the biggest change is how independently it works. With Opus 5 it felt like I needed to constantly be making decisions. Now I can give it a clear objective and it can go at length without me. On Christmas night I asked it to find real movement data for the other sports, and it was still working the next afternoon.</p>
+<p>In my last post I said that a year from now, the models would be able to take on far more independently. A big part of that came six days later.</p>
 
-<p>In my first six days with Opus 5.6, I sent about a third as many messages as in the six days before. That's in large part because it can take on more independent work.</p>
+<p>With Opus 5 it felt like I needed to constantly be making decisions. Now I can give it a clear objective and it can keep going for hours without me. On Christmas night I told Claude to "try to find data out there wherever you can to improve it for all sports I believe in you." By the next afternoon, basketball possessions followed real ones, hockey players skated at real speeds, and the baseball park was the right size.</p>
 
-<h2>Two of the three testers raised their scores, and so did I</h2>
+<p>In my first six days with Opus 5.6, I sent about a third as many messages as in the six days before. Some of that was Christmas, but a lot of it is that the AI can take on more independent work.</p>
 
-<p>Two weeks ago I called these 6 out of 10 games. For me they're now at least a 7. Muse had the seven games between 6 and 7.5 before 3D, and now has them between 7.5 and 8.5. Grok Bot, the hardest marker, went from between 6 and 7 to between 7 and 7.5. Instinct stayed at about 8, which isn't surprising, since it says its scores largely miss the 3D.</p>
+<h2>I now have them at 7 out of 10</h2>
 
-<p>What's left is making them fully realistic, and making them exciting.</p>
+<p>Two weeks ago I called these 6 out of 10 games. For me they're now at least a 7. Two of the three testers raised their scores too. Muse went from between 6 and 7.5 to between 7.5 and 8.5. Grok Bot, the hardest marker, went from between 6 and 7 to between 7 and 7.5 on Christmas Day, the last time it scored them. Instinct stayed at about 8.</p>
+
+<p>What's left is making them fully realistic. On December 30 I told Claude that the hockey puck "still quite often defies physics." It was changing direction on its own about six times a minute. Now it's about once a minute, and it should be zero.</p>
 
 <h2>The software explosion ahead</h2>
 
-<p>I have no doubt there's a software explosion ahead. If I can do this, anyone can. Boris Cherny, who created Claude Code at Anthropic, says we're entering <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">the software singularity</a>, where software is faster to build than to plan. Watching all seven games in 3D within the hour felt like that. A lot more people are going to be making their own software next year.</p>
+<p>I have no doubt there's a software explosion ahead. I've been a math teacher, a school founder and a sales leader. A year ago I couldn't have imagined making one of these games on my own, let alone seven. If you have an idea for a game or an app, and the patience to keep saying what looks wrong, you can make it too.</p>
+
+<p>Boris Cherny, who created Claude Code at Anthropic, says we're entering <a href="https://borischerny.com/ai/2026/12/21/software-singularity.html">the software singularity</a>, where software is faster to build than to plan. Watching all seven games in 3D within the hour felt like that.</p>
 
 <h2>Pick a sport and play</h2>
 
